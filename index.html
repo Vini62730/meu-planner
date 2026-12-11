@@ -530,7 +530,7 @@ function vHoje(){
 
   h += card("Agenda do dia", `<div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div><button class="btn sm" data-act="newEv" data-d="${k}" style="margin-top:8px">+ novo evento</button>`, {c:"var(--azul)"});
   h += card("Foco do dia",
-    inp(`${p}.palavra`, "Palavra do dia", "Uma palavra para guiar o dia") +
+    inp(`${p}.palavra`, "Palavra do dia", "Uma palavra para hoje") +
     box("roxo", ta(`${p}.umaCoisa`, "⭐ Prioridade número um", "O que faria o dia valer a pena, mesmo que fosse a única coisa feita?", 2)) +
     ta(`${p}.intencao`, "Como quero viver o dia", "", 2), {c:"var(--roxo)"});
 
