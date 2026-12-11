@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f1e9">
+<title>Meu Planner</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Planner">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>.modal{position:fixed;inset:0;background:rgba(40,32,26,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}.modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}.modal p{margin:0 0 16px;line-height:1.45}.modal .row{justify-content:flex-end}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}#st{font-size:.75rem;color:var(--faint);text-align:right}
+:root{--tinta:#1f3a5f;--hand:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive}
+input[type=text],textarea{font-family:var(--hand);color:var(--tinta);font-size:23px;letter-spacing:.2px}
+input[type=text]{padding:4px 2px 2px;line-height:1.3}
+textarea{line-height:34px;padding:2px 10px;background-image:repeating-linear-gradient(transparent,transparent 33px,#ece3d4 33px,#ece3d4 34px)}
+input[type=text]::placeholder,textarea::placeholder{font-family:var(--sans);font-size:15px;letter-spacing:0}
+.stat input,.mini td input{font-family:var(--sans)}
+.evl{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #f0e8dc}
+.evl:last-child{border-bottom:0}.evl .t{width:62px;flex:none;font-size:.82rem;color:var(--soft)}
+.evl .c{width:8px;height:8px;border-radius:50%;flex:none;align-self:center}.evl a{color:var(--ink);text-decoration:none}
+.evd{font-family:var(--serif);font-size:1.05rem;margin:12px 0 2px}.evd:first-child{margin-top:0}
+code{font-size:.8rem;background:#f1eadf;padding:2px 6px;border-radius:6px;word-break:break-all}#st.ok{color:var(--salvia)}</style>
+<style>
+:root{
+  --bg:#f6f1e9;--card:#fffdf9;--line:#e6dccd;--ink:#2f2a26;--soft:#7a6f64;--faint:#b3a797;
+  --roxo:#7a5ea8;--roxo-l:#ece6f5;--salvia:#6f9a7a;--salvia-l:#e6efe7;--ocre:#d39a2f;--ocre-l:#f8edd6;
+  --terra:#e07b4f;--terra-l:#fbe6dc;--rosa:#c96f7e;--rosa-l:#f7e3e6;--azul:#4f8fc0;--azul-l:#e2eef7;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-text-size-adjust:100%}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 6px;max-width:780px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+header h1{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0}
+header h1 em{color:var(--terra)}
+#saved{font-size:.75rem;color:var(--faint);transition:opacity .4s;opacity:0}
+#saved.on{opacity:1}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs .in{max-width:780px;margin:0 auto;padding:6px 10px;display:flex;gap:4px}
+nav.tabs button{border:0;background:none;font:inherit;font-size:.92rem;color:var(--soft);padding:9px 12px;border-radius:20px;cursor:pointer;flex:none}
+nav.tabs button.on{background:var(--ink);color:#fff}
+main{max-width:780px;margin:0 auto;padding:12px 12px calc(60px + env(safe-area-inset-bottom))}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 14px}
+.pnav h2{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:0;text-align:center;flex:1;text-transform:none}
+.pnav h2 small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:8px 14px;border-radius:12px;cursor:pointer}
+.btn.round{width:40px;height:40px;padding:0;border-radius:50%;font-size:1.1rem}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.ghost{border:0;background:none;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.card>summary{list-style:none;cursor:pointer;padding:14px 16px;font-family:var(--serif);font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary::after{content:"›";margin-left:auto;color:var(--faint);transform:rotate(90deg);transition:transform .2s;font-family:var(--sans)}
+.card:not([open])>summary::after{transform:rotate(0)}
+.card .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c,var(--faint))}
+.cb{padding:0 16px 16px}
+.hint{font-family:var(--serif);font-style:italic;color:var(--soft);font-size:.9rem;margin:-4px 0 12px}
+.f{display:block;margin:0 0 14px}
+.f>span,.lbl{display:block;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--soft);margin-bottom:5px;font-weight:600}
+.f small{display:block;font-family:var(--serif);font-style:italic;color:var(--faint);font-size:.82rem;margin:-2px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=email],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed var(--line);padding:7px 2px;border-radius:0;outline:none}
+textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fffefb;resize:vertical;line-height:1.45;
+  background-image:repeating-linear-gradient(transparent,transparent 22.7px,#f1eadf 23.2px);background-attachment:local}
+input:focus,textarea:focus,select:focus{border-color:var(--roxo)}
+input::placeholder,textarea::placeholder{color:#cbbfae}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--salvia);flex:none;margin:0;cursor:pointer}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:520px){.g2.st{grid-template-columns:1fr}}
+.row{display:flex;align-items:center;gap:8px}
+.ln{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.ln .mk{color:var(--faint);width:16px;text-align:center;flex:none;font-size:.9rem}
+.ln .mk.x{color:var(--terra)}
+.ln .mk.n{font-family:var(--serif);font-size:1.3rem;color:var(--faint);font-style:italic}
+.scale{display:flex;gap:5px;flex-wrap:wrap}
+.scale button{flex:1;min-width:30px;height:34px;border:1px solid var(--line);background:#fffefb;border-radius:9px;font:inherit;font-size:.85rem;color:var(--soft);cursor:pointer}
+.scale button.on{background:var(--c,var(--roxo));border-color:var(--c,var(--roxo));color:#fff}
+.ends{display:flex;justify-content:space-between;font-family:var(--serif);font-style:italic;font-size:.78rem;color:var(--faint);margin-top:3px}
+.box{border-radius:12px;padding:12px 12px 2px;margin-bottom:12px;background:var(--b,#faf6ef)}
+.box.roxo{--b:var(--roxo-l)}.box.ocre{--b:var(--ocre-l)}.box.terra{--b:var(--terra-l)}.box.salvia{--b:var(--salvia-l)}.box.rosa{--b:var(--rosa-l)}.box.azul{--b:var(--azul-l)}
+.task{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.task .head{display:flex;align-items:center;gap:8px}
+.task .head input[type=text]{font-weight:600}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.06em;background:var(--ocre);color:#fff;border-radius:6px;padding:3px 7px;flex:none}
+.step{display:flex;align-items:center;gap:8px;padding-left:6px}
+.step input[type=checkbox]{width:17px;height:17px}
+.step input[type=number]{width:58px;flex:none;text-align:right}
+.step .u{font-size:.75rem;color:var(--faint);flex:none}
+.remind{background:#eadcc0;border-left:4px solid var(--ink);border-radius:12px;padding:16px;text-align:center;margin:4px 0 14px}
+.remind .lbl{margin-bottom:6px}
+.remind p{font-family:var(--serif);font-style:italic;font-size:1.1rem;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:.9rem;background:#fffefb;cursor:pointer;user-select:none}
+.chip.on{background:var(--c,var(--salvia));border-color:var(--c,var(--salvia));color:#fff}
+.chip input{display:none}
+.day{border-top:1px solid var(--line);padding:10px 0 4px}
+.day:first-child{border-top:0}
+.day .dh{display:flex;align-items:baseline;justify-content:space-between}
+.day .dh b{font-family:var(--serif);font-weight:400;font-size:1.1rem}
+.day .dh b span{color:var(--faint);font-size:.9rem;margin-left:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:center;padding:4px 0}
+.cal button{aspect-ratio:1/1;border:1px solid var(--line);background:#fffefb;border-radius:9px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer;position:relative;padding:0}
+.cal button.today{border-color:var(--terra);color:var(--terra);font-weight:700}
+.cal button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--roxo)}
+.cal .empty{visibility:hidden}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+table.hab{border-collapse:separate;border-spacing:3px;font-size:.78rem}
+table.hab th{font-weight:500;color:var(--faint);min-width:24px}
+table.hab td.n,table.hab th.n{position:sticky;left:0;background:var(--card);text-align:left;min-width:110px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem;color:var(--ink);padding-right:6px}
+table.hab td{text-align:center}
+table.hab td input{width:20px;height:20px}
+table.hab td.pct{font-weight:600;color:var(--salvia);min-width:40px}
+table.hab .wk{background:#f4ede2;border-radius:4px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line);padding-top:6px}
+.bars div{flex:1;background:var(--line);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars-x{display:flex;gap:2px;font-size:.6rem;color:var(--faint)}
+.bars-x span{flex:1;text-align:center}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.75rem;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mini{width:100%;border-collapse:collapse;font-size:.85rem}
+.mini td,.mini th{padding:6px 4px;border-bottom:1px solid #f0e8dc;text-align:left}
+.mini th{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.mini td.r,.mini th.r{text-align:right}
+.mini td input{border:0;padding:2px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--ocre);margin-top:4px;word-break:break-all}
+.stat input{font-family:var(--serif);font-size:1.15rem;color:var(--ocre);padding:2px 0}
+.bar{height:8px;background:#f1eadf;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--salvia);border-radius:6px}
+.bar i.over{background:var(--terra)}
+.buy{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.buy .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.buy .q{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.buy .q label{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.status{font-size:.85rem;font-weight:600;border-radius:8px;padding:6px 10px;display:inline-block}
+.status.wait{background:var(--ocre-l);color:#946812}.status.ok{background:var(--salvia-l);color:#3f6b4b}.status.no{background:var(--rosa-l);color:#9c4555}
+.area-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 12px}
+.area-chips button{flex:none;border:1px solid var(--line);background:var(--card);font:inherit;font-size:.88rem;border-radius:20px;padding:8px 13px;cursor:pointer;color:var(--soft)}
+.area-chips button.on{background:var(--c);border-color:var(--c);color:#fff}
+.area-title{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin:4px 2px 2px}
+.area-title em{color:var(--c)}
+.proj{margin-bottom:12px}
+.proj .row input[type=range]{flex:1;accent-color:var(--roxo)}
+.proj .row b{width:44px;text-align:right;font-weight:600;color:var(--roxo);font-size:.9rem}
+.banner{background:var(--ocre-l);border:1px solid #edd6a6;border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.banner.err{background:var(--rosa-l);border-color:#ebc3ca}
+iframe.gcal{width:100%;height:620px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.muted{color:var(--soft);font-size:.88rem;line-height:1.5}
+.del{border:0;background:none;color:var(--faint);font-size:1.1rem;cursor:pointer;padding:2px 6px}
+.list-item{display:flex;align-items:center;gap:8px}
+.meal{border-top:1px solid var(--line);padding:8px 0}
+.meal:first-child{border-top:0}
+.meal b{font-family:var(--serif);font-weight:400}
+.meal .g4{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.sum{font-family:var(--serif);font-style:italic;color:var(--soft);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><h1>Meu <em>Planner</em></h1><span id="st">salvo neste aparelho</span><span id="saved" hidden></span></header><div id="toast"></div><div id="modal"></div>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<main id="app"></main>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+<script>
+"use strict";
+/* ================= DADOS ================= */
+const KEY = "meu-planner-v1";
+let S = {}, storageOK = true;
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { storageOK = false; S = {}; }
+function defaults(){
+  S.v = 1;
+  S.settings = Object.assign({ name:"", hourly:"", gcal:"", gmode:"WEEK", habits:["Beber água","Movimento","Leitura"], meds:[], lastBackup:"" }, S.settings||{});
+  ["days","weeks","months","areas","ciclo"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+  if (!Array.isArray(S.buy)) S.buy = [];
+  if (!S._t || typeof S._t !== "object") S._t = {};
+}
+defaults();
+
+/* ================= GOOGLE: login, Drive e Agenda ================= */
+let syncState = "local", pendingRender = false, pushT, syncing = false, again = false, fileId = null;
+const dirty = new Set();
+const COLS = { d:"days", w:"weeks", m:"months" };
+function chunkOf(p){
+  const [a,b] = p.split(".");
+  if ((a === "days" || a === "weeks" || a === "months") && b) return a[0] + "_" + b;
+  if (["settings","ciclo","areas","buy"].includes(a)) return a;
+  return null;
+}
+function getChunk(k){ return k[1] === "_" ? S[COLS[k[0]]][k.slice(2)] : S[k]; }
+function chunkFrom(R, k){ if (!R) return undefined; return k[1] === "_" ? (R[COLS[k[0]]] || {})[k.slice(2)] : R[k]; }
+function putChunk(k, v){
+  if (k[1] === "_"){ const c = S[COLS[k[0]]]; if (v == null) delete c[k.slice(2)]; else c[k.slice(2)] = v; }
+  else S[k] = v;
+  defaults();
+}
+function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
+function allChunks(){ return chunksOf(S); }
+function markDirty(k){ if (!k) return; S._t[k] = Date.now(); dirty.add(k); schedulePush(); }
+function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(sync, 2500); }
+function setSync(s){
+  syncState = s;
+  const el = document.getElementById("st"); if (!el) return;
+  el.className = s === "ok" ? "ok" : "";
+  el.textContent = { ok:"☁︎ sincronizado", busy:"☁︎ sincronizando…", off:"Google desconectado · salvo aqui", err:"falha ao sincronizar · salvo aqui", offline:"sem internet · salvo aqui", local:"salvo neste aparelho" }[s] || "";
+}
+const editing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest("#app") && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); };
+document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender && !editing()){ pendingRender = false; render(); } }, 60));
+
+const GK = KEY + "-google";
+const SCOPES = "https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly";
+let G = {}; try { G = JSON.parse(localStorage.getItem(GK)) || {}; } catch (e){}
+const saveG = () => { try { localStorage.setItem(GK, JSON.stringify(G)); } catch (e){} };
+const tokenOK = () => !!G.tok && G.exp > Date.now() + 60000;
+const redirectUri = () => location.origin + location.pathname;
+const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Sao_Paulo"; } catch (e){ return "America/Sao_Paulo"; } })();
+
+function login(silent){
+  const ci = document.getElementById("cid");
+  if (ci && /\.apps\.googleusercontent\.com$/.test(ci.value.trim())){ G.cid = ci.value.trim(); saveG(); }
+  if (!G.cid){ toast("Cole o Client ID em Ajustes primeiro."); ui.view = "config"; render(false); return; }
+  flush();
+  const st = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  try { localStorage.setItem(GK + "-st", st); } catch (e){}
+  const q = { client_id:G.cid, redirect_uri:redirectUri(), response_type:"token", scope:SCOPES, include_granted_scopes:"true", state:st };
+  if (silent) q.prompt = "none";
+  location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams(q);
+}
+function handleRedirect(){
+  if (!location.hash || location.hash.length < 2) return;
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.has("access_token") && !h.has("error")) return;
+  let st = ""; try { st = localStorage.getItem(GK + "-st") || ""; } catch (e){}
+  history.replaceState(null, "", location.pathname + location.search);
+  if (!st || h.get("state") !== st) return;
+  if (h.has("access_token")){
+    G.tok = h.get("access_token"); G.exp = Date.now() + (+h.get("expires_in") || 3600) * 1000;
+    G.connected = true; G.needLogin = false; G.err = ""; saveG();
+  } else {
+    G.needLogin = true; G.err = h.get("error") || ""; saveG();
+  }
+}
+async function gapi(url, opts = {}){
+  if (!tokenOK()){ G.needLogin = true; saveG(); throw { auth:true }; }
+  const r = await fetch(url, Object.assign({}, opts, { headers: Object.assign({ Authorization: "Bearer " + G.tok }, opts.headers || {}) }));
+  if (r.status === 401){ G.tok = ""; G.needLogin = true; saveG(); throw { auth:true }; }
+  if (!r.ok) throw { status:r.status };
+  return r.status === 204 ? null : r.json();
+}
+
+/* --- Drive: um arquivo oculto (appDataFolder) com todos os dados --- */
+const DRIVE = "https://www.googleapis.com/drive/v3", UPL = "https://www.googleapis.com/upload/drive/v3", FNAME = "meu-planner.json";
+async function findFile(){
+  if (fileId) return fileId;
+  const r = await gapi(`${DRIVE}/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent(`name='${FNAME}'`)}`);
+  fileId = r.files && r.files[0] ? r.files[0].id : null;
+  return fileId;
+}
+async function download(){ const id = await findFile(); return id ? gapi(`${DRIVE}/files/${id}?alt=media`) : null; }
+async function upload(){
+  const body = JSON.stringify(S), id = await findFile();
+  if (id) return gapi(`${UPL}/files/${id}?uploadType=media`, { method:"PATCH", headers:{ "Content-Type":"application/json" }, body });
+  const bnd = "mp" + Date.now(), meta = { name:FNAME, parents:["appDataFolder"], mimeType:"application/json" };
+  const mp = `--${bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bnd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bnd}--`;
+  const r = await gapi(`${UPL}/files?uploadType=multipart&fields=id`, { method:"POST", headers:{ "Content-Type":`multipart/related; boundary=${bnd}` }, body:mp });
+  fileId = r.id;
+}
+async function sync(){
+  if (!G.connected){ setSync("local"); return; }
+  if (!navigator.onLine){ setSync("offline"); return; }
+  if (!tokenOK()){ G.needLogin = true; saveG(); setSync("off"); maybeRender(); return; }
+  if (syncing){ again = true; return; }
+  syncing = true; setSync("busy");
+  try {
+    const R = await download();
+    const rt = (R && R._t) || {};
+    let changed = false, needUp = !R;
+    const keys = new Set([...chunksOf(S), ...chunksOf(R), ...Object.keys(rt), ...Object.keys(S._t)]);
+    for (const k of keys){
+      const r = rt[k] || 0, l = S._t[k] || 0;
+      if (r > l){ putChunk(k, chunkFrom(R, k) ?? null); S._t[k] = r; changed = true; }
+      else if (l > r) needUp = true;
+      else if (!l && hasContent(getChunk(k)) && !hasContent(chunkFrom(R, k))){ S._t[k] = Date.now(); needUp = true; }
+    }
+    dirty.clear();
+    if (needUp) await upload();
+    flush(); G.last = Date.now(); saveG(); setSync("ok");
+    if (changed) maybeRender();
+  } catch (e){
+    if (e && e.auth){ setSync("off"); maybeRender(); }
+    else { if (e && e.status === 404) fileId = null; setSync("err"); }
+  } finally {
+    syncing = false;
+    if (again){ again = false; schedulePush(); }
+  }
+}
+function maybeRender(){ if (editing()) pendingRender = true; else render(); }
+function startGoogle(){
+  if (!G.connected){ setSync("local"); return; }
+  if (tokenOK()){ sync(); return; }
+  let tried = false; try { tried = sessionStorage.getItem(GK + "-silent") === "1"; } catch (e){}
+  if (navigator.onLine && !G.needLogin && !tried){
+    try { sessionStorage.setItem(GK + "-silent", "1"); } catch (e){}
+    login(true); return;
+  }
+  setSync(navigator.onLine ? "off" : "offline");
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tokenOK()) sync(); });
+addEventListener("online", () => { if (tokenOK()) sync(); else setSync(G.connected ? "off" : "local"); });
+addEventListener("offline", () => { if (G.connected) setSync("offline"); });
+
+/* --- Google Agenda --- */
+const CAL = "https://www.googleapis.com/calendar/v3";
+let cals = null; const evCache = {};
+async function getCals(){
+  if (cals) return cals;
+  const r = await gapi(`${CAL}/users/me/calendarList?minAccessRole=reader&fields=items(id,summary,backgroundColor,selected,primary)`);
+  cals = (r.items || []).filter(c => c.selected || c.primary);
+  return cals;
+}
+const evStart = e => e.start.dateTime ? new Date(e.start.dateTime) : parse(e.start.date);
+async function loadEvents(fromKey, days){
+  const k = fromKey + "|" + days, c = evCache[k];
+  if (c && Date.now() - c.t < 120000) return c.data;
+  const from = parse(fromKey), to = addDays(from, days), out = [];
+  const cs = await getCals();
+  await Promise.all(cs.map(async cl => {
+    const r = await gapi(`${CAL}/calendars/${encodeURIComponent(cl.id)}/events?` + new URLSearchParams({ timeMin:from.toISOString(), timeMax:to.toISOString(), singleEvents:"true", orderBy:"startTime", maxResults:"250", fields:"items(id,summary,start,end,htmlLink,location)" }));
+    (r.items || []).forEach(e => out.push(Object.assign({ color:cl.backgroundColor || "#4f8fc0" }, e)));
+  }));
+  out.sort((a,b) => evStart(a) - evStart(b));
+  evCache[k] = { t:Date.now(), data:out };
+  return out;
+}
+function evRow(e){
+  const t = e.start.dateTime ? new Date(e.start.dateTime).toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" }) : "dia todo";
+  const title = esc(e.summary || "(sem título)");
+  const color = /^#[0-9a-f]{3,8}$/i.test(e.color || "") ? e.color : "#4f8fc0";
+  const link = /^https:\/\//.test(e.htmlLink || "") ? `<a href="${esc(e.htmlLink)}" target="_blank" rel="noopener">${title}</a>` : title;
+  return `<div class="evl"><span class="t">${t}</span><span class="c" style="background:${color}"></span><span>${link}${e.location ? `<br><span class="sum">${esc(e.location)}</span>` : ""}</span></div>`;
+}
+async function fillEvents(){
+  const box = document.getElementById("evbox"); if (!box) return;
+  const from = box.dataset.from, days = +box.dataset.days;
+  if (!G.connected){ box.innerHTML = `<p class="muted">Conecte sua conta Google em <a href="#" data-act="tab" data-v="config">Ajustes</a> para ver seus compromissos aqui.</p>`; return; }
+  if (!tokenOK()){ box.innerHTML = `<p class="muted">A conexão com o Google expirou. <a href="#" data-act="login">Reconectar</a></p>`; return; }
+  if (!navigator.onLine){ box.innerHTML = `<p class="muted">Sem internet agora.</p>`; return; }
+  try {
+    const evs = await loadEvents(from, days);
+    if (!document.body.contains(box)) return;
+    if (days === 1){ box.innerHTML = evs.length ? evs.map(evRow).join("") : `<p class="muted">Nenhum compromisso neste dia.</p>`; return; }
+    let h = "";
+    for (let i = 0; i < days; i++){
+      const d = addDays(parse(from), i), k = dkey(d);
+      const list = evs.filter(e => dkey(evStart(e)) === k);
+      const wd = fmt(d, { weekday:"long", day:"numeric" });
+      h += `<div class="evd">${wd.charAt(0).toUpperCase() + wd.slice(1)}</div>` + (list.length ? list.map(evRow).join("") : `<p class="sum" style="margin:2px 0 6px">livre</p>`);
+    }
+    box.innerHTML = h;
+  } catch (e){
+    box.innerHTML = e && e.auth ? `<p class="muted">A conexão com o Google expirou. <a href="#" data-act="login">Reconectar</a></p>` : `<p class="muted">Não foi possível carregar a agenda agora.</p>`;
+  }
+}
+async function createEvent(){
+  const ev = Object.assign({ d: ui.day }, tmpEv);
+  if (!ev.t){ const i = document.querySelector('[data-k="_ev.t"]'); if (i) i.focus(); toast("Dê um título ao evento."); return; }
+  const day = ev.d || ui.day, body = { summary:ev.t };
+  if (ev.l) body.location = ev.l;
+  if (ev.n) body.description = ev.n;
+  if (ev.s){
+    let en = ev.e;
+    if (!en){ const [hh,mm] = ev.s.split(":").map(Number); const t = new Date(2000,0,1,hh+1,mm); en = pad(t.getHours()) + ":" + pad(t.getMinutes()); }
+    body.start = { dateTime:`${day}T${ev.s}:00`, timeZone:TZ }; body.end = { dateTime:`${day}T${en}:00`, timeZone:TZ };
+  } else { body.start = { date:day }; body.end = { date:dkey(addDays(parse(day), 1)) }; }
+  try {
+    await gapi(`${CAL}/calendars/primary/events`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
+    Object.keys(evCache).forEach(k => delete evCache[k]);
+    tmpEv = {}; toast("Evento criado no Google Agenda."); render();
+  } catch (e){ toast(e && e.auth ? "Reconecte o Google em Ajustes e tente de novo." : "Não foi possível criar o evento."); }
+}
+
+/* ================= AVISOS (sem alert/confirm) ================= */
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 3200); }
+function ask(msg, ok="Confirmar"){
+  return new Promise(res => {
+    const m = document.getElementById("modal");
+    m.innerHTML = `<div class="modal"><div><p>${esc(msg)}</p><div class="row"><button class="btn" id="m-no">Cancelar</button><button class="btn pri" id="m-ok">${esc(ok)}</button></div></div></div>`;
+    const done = v => { m.innerHTML = ""; res(v); };
+    document.getElementById("m-no").onclick = () => done(false);
+    document.getElementById("m-ok").onclick = () => done(true);
+  });
+}
+
+let saveT;
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(flush, 300);
+}
+function flush(){
+  clearTimeout(saveT);
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true;
+    const s = document.getElementById("saved"); s.classList.add("on"); clearTimeout(s._t); s._t = setTimeout(()=>s.classList.remove("on"), 1200);
+  } catch (e) { storageOK = false; }
+}
+addEventListener("pagehide", flush);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+
+function get(p){ return p.split(".").reduce((o,k) => (o == null ? undefined : o[k]), S); }
+function set(p, v){
+  const ks = p.split("."); let o = S;
+  for (let i = 0; i < ks.length - 1; i++){
+    if (o[ks[i]] == null || typeof o[ks[i]] !== "object") o[ks[i]] = {};
+    o = o[ks[i]];
+  }
+  o[ks[ks.length-1]] = v; save(); markDirty(chunkOf(p));
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = p => esc(get(p) ?? "");
+const num = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isNaN(n) ? 0 : n; };
+const brl = n => n.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+
+/* ================= DATAS ================= */
+const pad = n => String(n).padStart(2, "0");
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d); };
+const mkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+const daysIn = d => new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y = t.getUTCFullYear(); const w = Math.ceil(((t - Date.UTC(y,0,1)) / 864e5 + 1) / 7);
+  return `${y}-W${pad(w)}`;
+}
+const monday = d => { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay()+6)%7)); return m; };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const fmt = (d,o) => d.toLocaleDateString("pt-BR", o);
+const todayKey = () => dkey(new Date());
+
+/* ================= ESTADO DE TELA ================= */
+const TABS = [["hoje","Hoje"],["semana","Semana"],["mes","Mês"],["areas","Áreas"],["track","Rastreadores"],["fin","Finanças"],["agenda","Agenda"],["config","⚙︎ Ajustes"]];
+let ui = { view:"hoje", day: todayKey(), area:"trabalho" };
+try { Object.assign(ui, JSON.parse(localStorage.getItem(KEY+"-ui")) || {}); ui.day = todayKey(); } catch(e){}
+const saveUI = () => { try { localStorage.setItem(KEY+"-ui", JSON.stringify({view:ui.view, area:ui.area})); } catch(e){} };
+
+const AREAS = [
+  {id:"trabalho", n:"Trabalho", c:"var(--roxo)", ic:"💼", t:"Minha vida profissional", dims:["Foco","Entregas","Comunicação","Energia","Equilíbrio"]},
+  {id:"saude", n:"Saúde", c:"var(--salvia)", ic:"🌿", t:"Minha saúde", dims:["Sono","Movimento","Alimentação","Hidratação","Saúde mental","Autocuidado"]},
+  {id:"rel", n:"Relacionamentos", c:"var(--rosa)", ic:"🤝", t:"Minhas conexões", dims:["Presença","Escuta","Comunicação","Limites","Cuidado","Autenticidade"]},
+  {id:"lazer", n:"Lazer", c:"var(--terra)", ic:"☀️", t:"Meu descanso", dims:["Descanso","Diversão","Presença","Espontaneidade","Equilíbrio","Sem culpa"]},
+  {id:"fin", n:"Finanças", c:"var(--ocre)", ic:"💰", t:"Minha vida financeira", dims:["Controle","Consciência","Economia","Planejamento","Impulsos","Organização"]},
+  {id:"dev", n:"Desenvolvimento", c:"var(--azul)", ic:"🌱", t:"Meu crescimento", dims:["Consistência","Curiosidade","Aplicação","Foco","Abertura","Autoconhecimento"]},
+];
+const CATS = ["Moradia","Alimentação","Transporte","Saúde","Lazer","Educação","Outros"];
+const LEMBRETES = [
+  "Progresso não precisa ser perfeito para contar.",
+  "Começar pequeno ainda é começar.",
+  "Um dia difícil não apaga a sua semana.",
+  "Dá para recomeçar a qualquer hora do dia.",
+  "Descansar também faz parte do plano.",
+  "Feito com calma vale mais que perfeito e atrasado.",
+  "Você não precisa dar conta de tudo hoje.",
+  "Olhe para o que você já fez, não só para o que falta."
+];
+
+/* ================= COMPONENTES ================= */
+const card = (title, body, {open=true, c="", id=""}={}) =>
+  `<details class="card" ${open?"open":""} ${id?`data-id="${id}"`:""}><summary>${c?`<span class="dot" style="--c:${c}"></span>`:""}${title}</summary><div class="cb">${body}</div></details>`;
+const inp = (p, label, ph="", type="text", extra="") =>
+  `<label class="f">${label?`<span>${label}</span>`:""}<input type="${type}" data-k="${p}" value="${val(p)}" placeholder="${esc(ph)}" ${type==="number"?'inputmode="decimal"':""} ${extra}></label>`;
+const ta = (p, label, hint="", rows=3, ph="") =>
+  `<label class="f">${label?`<span>${label}</span>`:""}${hint?`<small>${hint}</small>`:""}<textarea data-k="${p}" rows="${rows}" placeholder="${esc(ph)}">${val(p)}</textarea></label>`;
+const lines = (p, label, n, mark="•", ph=[]) =>
+  `<div class="f">${label?`<span class="lbl">${label}</span>`:""}${Array.from({length:n},(_,i)=>
+    `<div class="ln"><span class="mk ${mark==="✕"?"x":mark==="#"?"n":""}">${mark==="#"?i+1:mark}</span><input type="text" data-k="${p}.${i}" value="${val(p+"."+i)}" placeholder="${esc(ph[i]||"")}"></div>`).join("")}</div>`;
+const checks = (p, label, n, ph="") =>
+  `<div class="f">${label?`<span class="lbl">${label}</span>`:""}${Array.from({length:n},(_,i)=>
+    `<div class="ln"><input type="checkbox" data-k="${p}.${i}.d" ${get(p+"."+i+".d")?"checked":""}><input type="text" data-k="${p}.${i}.t" value="${val(p+"."+i+".t")}" placeholder="${esc(ph)}"></div>`).join("")}</div>`;
+const scale = (p, label, n, lo="", hi="", c="", from=1) =>
+  `<div class="f">${label?`<span class="lbl">${label}</span>`:""}<div class="scale" ${c?`style="--c:${c}"`:""}>${Array.from({length:n-from+1},(_,i)=>{const v=i+from;return `<button type="button" data-scale="${p}" data-v="${v}" class="${String(get(p))===String(v)?"on":""}">${v}</button>`}).join("")}</div>${lo||hi?`<div class="ends"><span>${lo}</span><span>${hi}</span></div>`:""}</div>`;
+const g2 = (...a) => `<div class="g2 st">${a.join("")}</div>`;
+const box = (cls, html) => `<div class="box ${cls}">${html}</div>`;
+const pnav = (small, title) =>
+  `<div class="pnav"><button class="btn round" data-act="prev" aria-label="Anterior">‹</button><h2><small>${small}</small>${title}</h2><button class="btn round" data-act="next" aria-label="Próximo">›</button></div>`;
+const dynList = (p, label, ph="Novo item", withCheck=true) => {
+  const arr = get(p) || [];
+  return `<div class="f">${label?`<span class="lbl">${label}</span>`:""}${arr.map((it,i)=>
+    `<div class="list-item">${withCheck?`<input type="checkbox" data-k="${p}.${i}.d" ${it&&it.d?"checked":""}>`:""}<input type="text" data-k="${p}.${i}.t" value="${esc(it&&it.t)}" placeholder="${esc(ph)}"><button class="del" data-act="delItem" data-arr="${p}" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}
+    <button class="btn sm" data-act="addItem" data-arr="${p}" style="margin-top:6px">+ adicionar</button></div>`;
+};
+const strList = (p, label, ph) => {
+  const arr = get(p) || [];
+  return `<div class="f">${label?`<span class="lbl">${label}</span>`:""}${arr.map((t,i)=>
+    `<div class="list-item"><span class="mk" style="color:var(--faint)">•</span><input type="text" data-k="${p}.${i}" data-rr="1" value="${esc(t)}" placeholder="${esc(ph)}"><button class="del" data-act="delStr" data-arr="${p}" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}
+    <button class="btn sm" data-act="addStr" data-arr="${p}" style="margin-top:6px">+ adicionar</button></div>`;
+};
+function hasContent(o){
+  if (o == null) return false;
+  if (typeof o === "object") return Object.values(o).some(hasContent);
+  return o !== "" && o !== false;
+}
+
+/* ================= TELAS ================= */
+function vHoje(){
+  const d = parse(ui.day), k = ui.day, p = `days.${k}`, mk = mkey(d), dn = d.getDate();
+  const isToday = k === todayKey();
+  let h = "";
+  // backup lembrete
+  const lb = S.settings.lastBackup ? Math.floor((Date.now() - new Date(S.settings.lastBackup)) / 864e5) : null;
+  if (G.connected && G.needLogin && !tokenOK()) h += `<div class="banner"><span>Sua conexão com o Google expirou.</span><button class="btn sm" data-act="login">Reconectar</button></div>`;
+  if (syncState === "ok") {}
+  else if (!storageOK && syncState !== "wait" && syncState !== "busy") h += `<div class="banner err">⚠️ Não foi possível salvar neste navegador. Faça um backup em Ajustes antes de fechar.</div>`;
+  else if (hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"Você ainda não fez nenhum backup.":`Último backup há ${lb} dias.`}</span><button class="btn sm" data-act="export">Fazer backup</button></div>`;
+
+  h += pnav(isToday ? "Hoje" : fmt(d,{weekday:"long"}), fmt(d,{day:"numeric",month:"long"}) + (isToday?"":` <button class="btn sm ghost" data-act="today">voltar a hoje</button>`));
+  if (S.settings.name && isToday) h += `<p class="hint" style="text-align:center;margin-top:-6px">${saudacao()}, ${esc(S.settings.name)}.</p>`;
+
+  h += card("Agenda do dia", `<div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div><button class="btn sm" data-act="newEv" data-d="${k}" style="margin-top:8px">+ novo evento</button>`, {c:"var(--azul)"});
+  h += card("Foco do dia",
+    inp(`${p}.palavra`, "Palavra do dia", "Uma palavra para guiar o dia") +
+    box("roxo", ta(`${p}.umaCoisa`, "⭐ Uma coisa só", "Se só der para fazer uma coisa hoje, qual é?", 2)) +
+    ta(`${p}.intencao`, "Minha intenção para hoje", "", 2), {c:"var(--roxo)"});
+
+  let mp = box("ocre", inp(`${p}.mit`, "⭐ A tarefa mais importante de hoje", "")) +
+    `<p class="hint">Quebre cada tarefa em passos de até 10 minutos. O primeiro passo deve ser tão pequeno que fique ridículo não fazer.</p>`;
+  for (let t = 0; t < 3; t++){
+    const tp = `${p}.tk.${t}`;
+    mp += `<div class="task"><div class="head"><input type="checkbox" data-k="${tp}.d" ${get(tp+".d")?"checked":""}><input type="text" data-k="${tp}.t" value="${val(tp+".t")}" placeholder="Tarefa ${t+1}"><span class="tag">TAREFA ${t+1}</span></div>`;
+    for (let s = 0; s < 5; s++){
+      const sp = `${tp}.s.${s}`;
+      mp += `<div class="step"><input type="checkbox" data-k="${sp}.d" ${get(sp+".d")?"checked":""}><input type="text" data-k="${sp}.t" value="${val(sp+".t")}" placeholder="${s+1}º passo"><input type="number" data-k="${sp}.m" value="${val(sp+".m")}" placeholder="—" inputmode="numeric"><span class="u">min</span></div>`;
+    }
+    mp += `</div>`;
+  }
+  mp += g2(ta(`${p}.ficou`, "O que ficou para amanhã", "", 2), ta(`${p}.conquista`, "Conquista do dia", "", 2));
+  h += card("Micro passos", mp, {c:"var(--ocre)"});
+
+  // rastreadores do dia
+  let tr = "";
+  const habs = S.settings.habits.filter(x => x && x.trim());
+  tr += `<span class="lbl">Hábitos</span>`;
+  tr += habs.length ? `<div class="chips" style="margin-bottom:14px">${S.settings.habits.map((n,i)=> n&&n.trim() ? (()=>{const hp=`months.${mk}.hab.${i}.${dn}`;return `<label class="chip ${get(hp)?"on":""}"><input type="checkbox" data-k="${hp}" ${get(hp)?"checked":""}>${get(hp)?"✓ ":""}${esc(n)}</label>`})() : "").join("")}</div>`
+    : `<p class="muted">Cadastre seus hábitos em <a href="#" data-act="tab" data-v="track">Rastreadores</a>.</p>`;
+  tr += g2(inp(`months.${mk}.sleep.${dn}.h`, "Horas de sono", "ex.: 7.5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energia", 5, "baixa", "alta", "var(--salvia)"));
+  const meds = S.settings.meds.filter(x => x && x.trim());
+  if (meds.length){
+    tr += `<span class="lbl">Medicação</span><table class="mini"><tr><th></th><th>Manhã</th><th>Tarde</th><th>Noite</th></tr>`;
+    S.settings.meds.forEach((n,i) => { if (!n || !n.trim()) return;
+      tr += `<tr><td>${esc(n)}</td>${["m","t","n"].map(per=>{const mp2=`${p}.med.${i}.${per}`;return `<td><div class="row"><input type="checkbox" data-k="${mp2}.ok" ${get(mp2+".ok")?"checked":""}><input type="time" data-k="${mp2}.h" value="${val(mp2+".h")}" style="font-size:14px;padding:2px;min-width:0"></div></td>`}).join("")}</tr>`;
+    });
+    tr += `</table>`;
+  }
+  h += card("Rastreadores de hoje", tr, {c:"var(--salvia)"});
+
+  h += card("Limites, vitória e gratidão",
+    lines(`${p}.naoVou`, "Não vou fazer hoje", 3, "✕") +
+    g2(ta(`${p}.vitoria`, "♡ Vitória do dia", "", 2), ta(`${p}.gratidao`, "Gratidão do dia", "", 2)), {c:"var(--rosa)"});
+
+  h += card("Espaço livre", ta(`${p}.livre`, "", "", 7, "Ideias, anotações, o que estiver na cabeça…"), {open:false});
+
+  h += card("Revisão do dia",
+    scale(`${p}.fechei`, "Como fechei o dia", 5, "pesado", "leve", "var(--terra)") +
+    g2(ta(`${p}.fizBem`, "O que fiz bem hoje?", "", 2), ta(`${p}.maiorVit`, "Qual foi minha maior vitória?", "", 2)) +
+    g2(ta(`${p}.aprendi`, "O que aprendi hoje?", "", 2), ta(`${p}.pendente`, "O que ficou pendente?", "", 2)) +
+    ta(`${p}.naoSaiu`, "O que não saiu como esperado?", "Sem julgamento. Apenas observe.", 2) +
+    box("terra", ta(`${p}.intAmanha`, "Intenção para amanhã", "", 2)) +
+    lines(`${p}.boas`, "3 coisas boas de hoje", 3, "#") +
+    scale(`${p}.nota`, "Nota do dia", 10, "", "", "var(--roxo)"), {open:false, c:"var(--terra)"});
+
+  const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
+  h += `<div class="remind"><span class="lbl">Lembrete gentil</span><p>${li}</p></div>`;
+  return h;
+}
+function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
+
+function vSemana(){
+  const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6), wk = isoWeek(d), p = `weeks.${wk}`;
+  const title = `${mon.getDate()}${mon.getMonth()!==sun.getMonth()?" "+fmt(mon,{month:"short"}).replace(".",""):""} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`;
+  let h = pnav("Semana com intenção", title);
+  h += card("Intenção da semana",
+    inp(`${p}.intencao`, "Minha intenção para esta semana") + g2(inp(`${p}.palavra`, "Palavra da semana"), inp(`${p}.foco`, "Foco principal")), {c:"var(--roxo)"});
+  let dias = "";
+  for (let i = 0; i < 7; i++){
+    const dd = addDays(mon, i), k = dkey(dd), wd = fmt(dd,{weekday:"short"}).replace(".","");
+    dias += `<div class="day"><div class="dh"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}<span>${dd.getDate()}</span></b><button class="btn sm ghost" data-act="goday" data-d="${k}">abrir dia ›</button></div>
+      <div class="ln"><span class="mk" style="color:var(--ocre)">★</span><input type="text" data-k="${p}.d.${i}.mit" value="${val(`${p}.d.${i}.mit`)}" placeholder="Tarefa mais importante (MIT)"></div>
+      <textarea data-k="${p}.d.${i}.n" rows="2" placeholder="Compromissos e anotações">${val(`${p}.d.${i}.n`)}</textarea></div>`;
+  }
+  h += card("Os dias da semana", dias, {c:"var(--ocre)"});
+  h += card("Dump da semana", ta(`${p}.dump`, "", "Solte aqui o que está na cabeça antes de começar.", 5), {open:false, c:"var(--ocre)"});
+  h += card("Planejamento",
+    lines(`${p}.fixos`, "Compromissos fixos da semana", 4) +
+    scale(`${p}.energia`, "Nível de energia previsto", 5, "baixo", "alto", "var(--salvia)") +
+    ta(`${p}.autocuidado`, "Autocuidado planejado", "", 2) +
+    g2(ta(`${p}.vitAnterior`, "Vitória da semana passada", "", 2), ta(`${p}.melhorar`, "O que quero melhorar", "", 2)), {open:false, c:"var(--salvia)"});
+  // refeições
+  const MEALS = [["c","Café da manhã"],["a","Almoço"],["j","Jantar"],["l","Lanches"]];
+  let ref = `<p class="hint">É difícil se sentir bem com fome ou comendo besteira.</p>`;
+  for (let i = 0; i < 7; i++){
+    const dd = addDays(mon, i), wd = fmt(dd,{weekday:"long"});
+    ref += `<div class="meal"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}</b><div class="meal g4">${MEALS.map(([m,n])=>`<input type="text" data-k="${p}.ref.${i}.${m}" value="${val(`${p}.ref.${i}.${m}`)}" placeholder="${n}">`).join("")}</div></div>`;
+  }
+  h += card("Refeições da semana", ref, {open:false, c:"var(--terra)"});
+  h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {open:false, c:"var(--terra)"});
+  h += card("Revisão da semana",
+    `<p class="hint">Com honestidade, e sem cobrança.</p>` +
+    g2(ta(`${p}.rv.funcionou`, "O que funcionou bem?", "", 2), ta(`${p}.rv.conquista`, "Qual foi minha maior conquista?", "", 2)) +
+    g2(ta(`${p}.rv.energia`, "O que me deu mais energia?", "", 2), ta(`${p}.rv.pendente`, "O que ficou pendente?", "", 2)) +
+    g2(ta(`${p}.rv.travou`, "O que travou ou não saiu como esperado?", "Sem julgamento.", 2), ta(`${p}.rv.diferente`, "O que quero fazer diferente?", "", 2)) +
+    lines(`${p}.rv.boas`, "3 coisas boas desta semana", 3, "#") +
+    scale(`${p}.rv.nota`, "Nota da semana", 10, "", "", "var(--roxo)") +
+    g2(inp(`${p}.rv.palavra`, "Uma palavra para esta semana"), inp(`${p}.rv.intProx`, "Intenção para a próxima")), {open:false, c:"var(--roxo)"});
+  return h;
+}
+
+function vMes(){
+  const d = parse(ui.day), mk = mkey(d), p = `months.${mk}`;
+  const mes = fmt(d,{month:"long"}); const Mes = mes.charAt(0).toUpperCase()+mes.slice(1);
+  let h = pnav("Bloco mensal", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  // calendário
+  const first = new Date(d.getFullYear(), d.getMonth(), 1), off = first.getDay(), n = daysIn(d), tk = todayKey();
+  let cal = `<div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
+  for (let i = 0; i < off; i++) cal += `<button class="empty" tabindex="-1"></button>`;
+  for (let i = 1; i <= n; i++){
+    const k = `${mk}-${pad(i)}`;
+    cal += `<button data-act="goday" data-d="${k}" class="${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}">${i}</button>`;
+  }
+  cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo marca dias com anotações.</p>`;
+  h += card("Calendário do mês", cal, {c:"var(--terra)"});
+  let ev = `<div class="f">`;
+  for (let i = 0; i < 6; i++) ev += `<div class="ln"><input type="number" data-k="${p}.ev.${i}.d" value="${val(`${p}.ev.${i}.d`)}" placeholder="dia" style="width:58px;flex:none" min="1" max="31"><input type="text" data-k="${p}.ev.${i}.t" value="${val(`${p}.ev.${i}.t`)}" placeholder="Evento ou compromisso importante"></div>`;
+  ev += `</div>`;
+  h += card("Eventos e compromissos importantes", ev, {open:false, c:"var(--terra)"});
+  h += card("Metas e intenção do mês",
+    inp(`${p}.palavra`, "Palavra do mês", "Uma palavra que vai guiar o mês") +
+    lines(`${p}.metas`, "Metas do mês", 3, "#", ["Meta principal","Meta secundária","Meta de bem-estar"]) +
+    checks(`${p}.foco`, "Foco do mês · as 5 coisas mais importantes", 5) +
+    lines(`${p}.naoVou`, "O que não vou fazer este mês", 3, "✕") +
+    box("ocre", ta(`${p}.intencao`, "Minha intenção para este mês", "Por que este mês importa para mim?", 2)) +
+    `<span class="lbl">Como quero cuidar da minha energia</span>` +
+    g2(inp(`${p}.en.corpo`, "", "Corpo"), inp(`${p}.en.mente`, "", "Mente")) + g2(inp(`${p}.en.rel`, "", "Relações"), inp(`${p}.en.desc`, "", "Descanso")) +
+    g2(ta(`${p}.gratAntecipada`, "Gratidão antecipada", "Pelo que serei grato no fim deste mês?", 2), ta(`${p}.compromisso`, "Meu compromisso do mês", "", 2)), {c:"var(--roxo)"});
+  h += card(`Revisão de ${Mes}`,
+    g2(ta(`${p}.rv.funcionou`, "O que funcionou bem?", "", 2), ta(`${p}.rv.naoCorreu`, "O que não correu como esperado?", "Sem autopunição. Só observe com curiosidade.", 2)) +
+    g2(ta(`${p}.rv.energia`, "O que me deu mais energia?", "", 2), ta(`${p}.rv.diferente`, "O que quero fazer diferente no próximo mês?", "", 2)) +
+    g2(ta(`${p}.rv.drenou`, "O que me drenou ou travou?", "", 2), ta(`${p}.rv.vitoria`, "Minha maior vitória do mês", "Algo que me orgulha, grande ou pequeno.", 2)) +
+    ta(`${p}.rv.grato`, "Pelo que sou grato neste mês", "", 2) +
+    scale(`${p}.rv.nota`, "Nota do mês", 10, "", "", "var(--roxo)") +
+    g2(inp(`${p}.rv.palavra`, "Uma palavra para este mês"), inp(`${p}.rv.intProx`, "Intenção para o próximo mês")), {open:false, c:"var(--roxo)"});
+  return h;
+}
+
+function vAreas(){
+  const p = "ciclo";
+  let h = `<div class="pnav"><h2><small>Visão do ciclo</small>O que quero viver neste período</h2></div>`;
+  h += card("Meu ciclo",
+    g2(inp(`${p}.inicio`, "Início do ciclo", "", "date"), inp(`${p}.fim`, "Fim do ciclo", "", "date")) +
+    inp(`${p}.palavra`, "Minha palavra-guia", "Uma palavra para orientar minhas escolhas") +
+    lines(`${p}.metas`, "Minhas 3 metas do ciclo", 3, "#", ["Meta principal","Meta secundária","Meta pessoal ou de bem-estar"]) +
+    box("ocre", ta(`${p}.porque`, "Por que este ciclo importa", "O motivo real por trás das metas. Vai te reconectar nos dias difíceis.", 3)) +
+    `<span class="lbl">Como quero me sentir em cada área</span>` +
+    `<div class="g2">${AREAS.map(a=>inp(`${p}.sentir.${a.id}`, "", a.n)).join("")}</div>` +
+    ta(`${p}.compromisso`, "♡ Meu compromisso comigo", "Uma frase de intenção, escrita na primeira pessoa.", 2), {open:false, c:"var(--ocre)"});
+
+  h += `<div class="area-chips">${AREAS.map(a=>`<button data-act="area" data-v="${a.id}" class="${ui.area===a.id?"on":""}" style="--c:${a.c}">${a.ic} ${a.n}</button>`).join("")}</div>`;
+  const a = AREAS.find(x => x.id === ui.area) || AREAS[0], ap = `areas.${a.id}`;
+  h += `<h3 class="area-title" style="--c:${a.c}">${a.t} <em>com intenção.</em></h3><p class="hint" style="margin:0 2px 12px">Clareza sobre o que importa nesta área durante o ciclo.</p>`;
+  h += card("Visão da área",
+    inp(`${ap}.palavra`, "Palavra-guia desta área") +
+    lines(`${ap}.metas`, "Metas do ciclo", 3, "#") +
+    box("", ta(`${ap}.porque`, "Por que esta área importa para mim", "", 2)) +
+    checks(`${ap}.foco`, "Foco do ciclo · prioridades", 5) +
+    lines(`${ap}.largar`, "O que preciso largar", 3, "✕") +
+    ta(`${ap}.obst`, "Obstáculos que posso encontrar", "E como vou lidar com eles?", 2) +
+    ta(`${ap}.compromisso`, "Meu compromisso com esta área", "Uma frase na primeira pessoa.", 2), {c:a.c});
+  if (a.id === "trabalho"){
+    let pj = `<p class="hint">Acompanhe o progresso e mantenha o foco.</p>`;
+    for (let i = 0; i < 4; i++){
+      const pp = `${ap}.proj.${i}`, pct = get(pp+".pct") || 0;
+      pj += `<div class="proj"><input type="text" data-k="${pp}.n" value="${val(pp+".n")}" placeholder="Projeto ${i+1}"><div class="row"><input type="range" min="0" max="100" step="5" data-k="${pp}.pct" value="${pct}"><b>${pct}%</b></div></div>`;
+    }
+    pj += g2(ta(`${ap}.aprendendo`, "O que estou aprendendo", "", 2), ta(`${ap}.ajustes`, "Ajustes necessários", "", 2));
+    h += card("Projetos na prática", pj, {c:a.c});
+  }
+  let ck = "";
+  for (let w = 0; w < 4; w++) ck += `<div class="day"><div class="dh"><b>Semana ${w+1}</b></div>${scale(`${ap}.ck.${w}.e`, "Energia", 5, "", "", a.c)}${inp(`${ap}.ck.${w}.t`, "", "Como foi? Uma frase.")}</div>`;
+  h += card("Check-in semanal", ck, {open:false, c:a.c});
+  h += card("Revisão do ciclo",
+    g2(ta(`${ap}.rv.funcionou`, "O que funcionou?", "", 2), ta(`${ap}.rv.dificil`, "O que foi mais difícil?", "Sem julgamento.", 2)) +
+    ta(`${ap}.rv.aprendi`, "O que aprendi?", "", 2) +
+    `<span class="lbl">Como me avalio neste ciclo</span>` +
+    a.dims.map((dm,j)=>`<div class="row" style="margin-bottom:6px"><span style="width:120px;font-size:.88rem;flex:none">${dm}</span><div style="flex:1">${scale(`${ap}.av.${j}`, "", 5, "", "", a.c).replace('class="f"','class="f" style="margin:0"')}</div></div>`).join("") +
+    `<div style="height:10px"></div>` +
+    scale(`${ap}.rv.nota`, "Nota do ciclo", 10, "", "", a.c) +
+    lines(`${ap}.rv.conquistas`, "Minhas 3 maiores conquistas", 3, "#") +
+    lines(`${ap}.rv.mudar`, "O que quero fazer diferente · 3 mudanças concretas", 3) +
+    g2(inp(`${ap}.rv.palavra`, "Uma palavra para este ciclo"), inp(`${ap}.rv.intProx`, "Intenção para o próximo ciclo")), {open:false, c:a.c});
+  return h;
+}
+
+function vTrack(){
+  const d = parse(ui.day), mk = mkey(d), n = daysIn(d), p = `months.${mk}`;
+  const mes = fmt(d,{month:"long"});
+  let h = pnav("Rastreadores", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  // hábitos
+  let hb = `<div class="scroll"><table class="hab"><tr><th class="n">Hábito</th>${Array.from({length:n},(_,i)=>{const wd=new Date(d.getFullYear(),d.getMonth(),i+1).getDay();return `<th class="${wd===0||wd===6?"wk":""}">${i+1}</th>`}).join("")}<th>%</th></tr>`;
+  S.settings.habits.forEach((name,i) => {
+    if (!name || !name.trim()) return;
+    let c = 0; const cells = Array.from({length:n},(_,j)=>{const on = get(`${p}.hab.${i}.${j+1}`); if (on) c++; return `<td><input type="checkbox" data-k="${p}.hab.${i}.${j+1}" data-hp="${i}" ${on?"checked":""}></td>`}).join("");
+    hb += `<tr><td class="n" title="${esc(name)}">${esc(name)}</td>${cells}<td class="pct" id="hp-${i}">${Math.round(c/n*100)}%</td></tr>`;
+  });
+  hb += `</table></div>`;
+  hb += `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">✎ Editar lista de hábitos</summary><div style="padding-top:8px">${strList("settings.habits", "", "Nome do hábito")}</div></details>`;
+  hb += g2(ta(`${p}.habRef1`, "Qual hábito foi mais difícil? Por quê?", "", 2), ta(`${p}.habRef2`, "O que quero ajustar no próximo mês?", "", 2));
+  h += card("Hábitos do mês", hb, {c:"var(--salvia)"});
+  // sono
+  const EC = ["#e6dccd","#c96f7e","#e07b4f","#d39a2f","#8fb08a","#6f9a7a"];
+  let tot = 0, cnt = 0, sl = `<div class="bars">`;
+  for (let i = 1; i <= n; i++){
+    const hh = num(get(`${p}.sleep.${i}.h`)), e = +get(`${p}.sleep.${i}.e`) || 0;
+    if (hh){ tot += hh; cnt++; }
+    sl += `<div style="height:${Math.min(hh,12)/12*100}%;background:${EC[e]}" title="Dia ${i}: ${hh||"—"} h"></div>`;
+  }
+  sl += `</div><div class="bars-x">${Array.from({length:n},(_,i)=>`<span>${(i+1)%5===0||i===0?i+1:""}</span>`).join("")}</div>`;
+  sl += `<div class="legend"><span>Energia:</span>${[1,2,3,4,5].map(e=>`<span><i style="background:${EC[e]}"></i>${e}</span>`).join("")}</div>`;
+  sl += `<p class="sum" style="margin:10px 0 4px">${cnt?`Média do mês: ${(tot/cnt).toFixed(1).replace(".",",")} h em ${cnt} noites registradas.`:"Registre seu sono na tela Hoje."}</p>`;
+  let rows = ""; for (let i = 1; i <= n; i++) rows += `<tr><td>${i}</td><td><input type="number" step="0.5" inputmode="decimal" data-k="${p}.sleep.${i}.h" value="${val(`${p}.sleep.${i}.h`)}" placeholder="h"></td><td><select data-k="${p}.sleep.${i}.e">${["","1","2","3","4","5"].map(o=>`<option ${String(get(`${p}.sleep.${i}.e`)??"")===o?"selected":""}>${o}</option>`).join("")}</select></td></tr>`;
+  sl += `<details><summary class="muted" style="cursor:pointer">✎ Editar registros do mês</summary><table class="mini"><tr><th>Dia</th><th>Horas</th><th>Energia</th></tr>${rows}</table><button class="btn sm" data-act="rerender" style="margin-top:8px">Atualizar gráfico</button></details>`;
+  h += card("Sono", sl, {c:"var(--azul)"});
+  // medicação
+  let md = strList("settings.meds", "Meus medicamentos", "Nome e dose");
+  const meds = S.settings.meds.map((x,i)=>[x,i]).filter(([x])=>x&&x.trim());
+  if (meds.length){
+    md += `<span class="lbl">Registro do mês</span><div class="scroll"><table class="mini"><tr><th>Dia</th>${meds.map(([x])=>`<th>${esc(x)}</th>`).join("")}</tr>`;
+    for (let i = 1; i <= n; i++){
+      const k = `${mk}-${pad(i)}`;
+      const cells = meds.map(([,mi]) => ["m","t","n"].map(per => {const r = get(`days.${k}.med.${mi}.${per}`); return r&&r.ok ? `<span title="${per==="m"?"manhã":per==="t"?"tarde":"noite"} ${esc(r.h||"")}" style="color:var(--salvia)">●</span>` : `<span style="color:#e6dccd">○</span>`}).join(" ")).map(x=>`<td>${x}</td>`).join("");
+      md += `<tr><td><a href="#" data-act="goday" data-d="${k}">${i}</a></td>${cells}</tr>`;
+    }
+    md += `</table></div><p class="muted">Cada linha mostra manhã · tarde · noite. Marque as doses na tela Hoje.</p>`;
+  } else md += `<p class="muted">Adicione seus medicamentos acima. Depois, marque as doses e horários na tela Hoje.</p>`;
+  h += card("Medicação", md, {open:false, c:"var(--roxo)"});
+  return h;
+}
+
+function vFin(){
+  const d = parse(ui.day), mk = mkey(d), p = `months.${mk}.fin`;
+  const mes = fmt(d,{month:"long"});
+  let h = pnav("Como está meu dinheiro", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  const exp = get(`${p}.exp`) || [];
+  const total = exp.reduce((s,e)=>s+num(e.v),0), renda = num(get(`${p}.renda`));
+  let s = `<div class="stat"><div><span class="lbl">Renda do mês</span><input type="number" inputmode="decimal" data-k="${p}.renda" data-rr="1" value="${val(p+".renda")}" placeholder="R$"></div><div><span class="lbl">Total gasto</span><b>${brl(total)}</b></div><div><span class="lbl">Sobra</span><b style="color:${renda-total<0?"var(--terra)":"var(--salvia)"}">${brl(renda-total)}</b></div></div>`;
+  h += card("Resumo", s, {c:"var(--ocre)"});
+  let f = `<div class="g2"><label class="f"><span>Data</span><input type="date" id="fx-d" value="${ui.day}"></label><label class="f"><span>Valor (R$)</span><input type="number" inputmode="decimal" id="fx-v" placeholder="0,00"></label></div>
+    <label class="f"><span>Descrição</span><input type="text" id="fx-desc" placeholder="Ex.: mercado"></label>
+    <label class="f"><span>Categoria</span><select id="fx-c">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+    <button class="btn pri" data-act="addExp">Registrar gasto</button>`;
+  if (exp.length){
+    f += `<table class="mini" style="margin-top:14px"><tr><th>Data</th><th>Descrição</th><th class="r">Valor</th><th></th></tr>`;
+    exp.map((e,i)=>[e,i]).sort((a,b)=>String(b[0].d).localeCompare(String(a[0].d))).forEach(([e,i]) => {
+      f += `<tr><td>${e.d?e.d.slice(8,10)+"/"+e.d.slice(5,7):""}</td><td>${esc(e.desc)}<br><span class="sum">${esc(e.cat)}</span></td><td class="r">${brl(num(e.v))}</td><td><button class="del" data-act="delExp" data-i="${i}">×</button></td></tr>`;
+    });
+    f += `</table>`;
+  }
+  h += card("Registrar gastos", f, {c:"var(--ocre)"});
+  let cat = `<p class="hint">Coloque quanto planeja gastar em cada categoria e compare com o real.</p>`;
+  CATS.forEach(c => {
+    const real = exp.filter(e=>e.cat===c).reduce((s,e)=>s+num(e.v),0), plan = num(get(`${p}.plan.${c}`));
+    const pct = plan ? Math.min(real/plan*100, 100) : (real ? 100 : 0);
+    cat += `<div class="row" style="justify-content:space-between"><span style="font-size:.9rem">${c}</span><span class="sum">${brl(real)} de <input type="number" inputmode="decimal" data-k="${p}.plan.${c}" data-rr="1" value="${val(`${p}.plan.${c}`)}" placeholder="planejado" style="width:90px;display:inline-block;padding:2px;font-size:14px"></span></div><div class="bar"><i class="${plan&&real>plan?"over":""}" style="width:${pct}%"></i></div>`;
+  });
+  h += card("Gastos por categoria", cat, {open:false, c:"var(--ocre)"});
+  h += card("Reflexão financeira",
+    g2(ta(`${p}.funcionando`, "O que está funcionando", "", 2), ta(`${p}.ajustes`, "Ajustes necessários", "", 2)) +
+    lines(`${p}.conquistas`, "Conquistas financeiras", 3, "#") +
+    box("ocre", ta(`${p}.vitoria`, "Vitória financeira deste mês", "Cada decisão consciente conta.", 2)), {open:false, c:"var(--ocre)"});
+  // 24h
+  const hr = num(S.settings.hourly);
+  let b = `<p class="hint">Quer comprar algo? Anote aqui e espere 24 horas. Se responder SIM para as três perguntas, a compra é para você.</p>`;
+  b += `<div class="g2"><label class="f"><span>Produto</span><input type="text" id="b-n" placeholder="O que quero comprar"></label><label class="f"><span>Preço (R$)</span><input type="number" inputmode="decimal" id="b-p" placeholder="0,00"></label></div><button class="btn pri" data-act="addBuy">Começar as 24h</button>`;
+  b += `<div style="margin:14px 0 6px">${inp("settings.hourly", "Quanto vale 1 hora do seu trabalho (R$)", "Para calcular o custo em horas", "number", 'data-rr="1"')}</div>`;
+  S.buy.forEach((it,i) => {
+    const left = 24 - (Date.now() - it.ts) / 36e5;
+    const all = it.q1 && it.q2 && it.q3;
+    const st = left > 0 ? `<span class="status wait">⏳ Faltam ${left>=1?Math.ceil(left)+" h":Math.ceil(left*60)+" min"}</span>` : all ? `<span class="status ok">✓ Pode comprar</span>` : `<span class="status no">Talvez não seja agora</span>`;
+    b += `<div class="buy"><div class="top"><div><b>${esc(it.n)}</b><div class="sum">${it.p?brl(num(it.p)):""}${hr&&it.p?` · ≈ ${(num(it.p)/hr).toFixed(1).replace(".",",")} h de trabalho`:""}</div></div><button class="del" data-act="delBuy" data-i="${i}">×</button></div>
+      <div class="q">${[["q1","Eu realmente preciso disso?"],["q2","Vale o custo?"],["q3","Isso vai melhorar minha vida?"]].map(([q,t])=>`<label><input type="checkbox" data-k="buy.${i}.${q}" data-rr="1" ${it[q]?"checked":""}>${t}</label>`).join("")}</div>${st}</div>`;
+  });
+  h += card("Antes de comprar · regra das 24h", b, {open:false, c:"var(--rosa)"});
+  return h;
+}
+
+function vAgenda(){
+  const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6);
+  let h = pnav("Google Agenda", `${mon.getDate()} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`);
+  h += card("Compromissos da semana", `<div id="evbox" data-from="${dkey(mon)}" data-days="7"><p class="muted">Carregando…</p></div>`, {c:"var(--azul)"});
+  const f = (k, label, type="text", ph="") => `<label class="f"><span>${label}</span><input type="${type}" data-k="_ev.${k}" value="${esc(tmpEv[k] || (k==="d" ? ui.day : ""))}" placeholder="${esc(ph)}"></label>`;
+  h += card("Criar evento",
+    f("t", "Título", "text", "Observação de aula") + g2(f("d", "Data", "date"), f("l", "Local")) + g2(f("s", "Início", "time"), f("e", "Fim", "time")) +
+    `<label class="f"><span>Descrição</span><textarea data-k="_ev.n" rows="2">${esc(tmpEv.n || "")}</textarea></label>` +
+    `<button class="btn pri" data-act="mkEvent">Criar no Google Agenda</button><p class="muted" style="margin-top:8px">Sem horário, o evento fica como dia inteiro. Ele vai para a sua agenda principal.</p>`, {open:false, c:"var(--azul)"});
+  h += `<p style="text-align:center"><a class="btn sm" href="https://calendar.google.com/calendar/r/week" target="_blank" rel="noopener" style="text-decoration:none">Abrir o Google Agenda ↗</a></p>`;
+  return h;
+}
+
+function vConfig(){
+  let h = `<div class="pnav"><h2><small>Ajustes</small>Seu planner, seu jeito</h2></div>`;
+  h += card("Sobre mim", inp("settings.name", "Meu nome", "Como quer ser chamado") , {c:"var(--roxo)"});
+  const last = G.last ? new Date(G.last).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : "ainda não";
+  let g = "";
+  if (G.connected && tokenOK()){
+    g += `<p class="muted">✓ Conectado. Seus dados ficam numa pasta oculta do seu Google Drive e aparecem em todos os aparelhos em que você entrar com a mesma conta.</p><p class="sum">Última sincronização: ${last}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="syncNow">Sincronizar agora</button><button class="btn" data-act="logout">Desconectar</button></div>`;
+  } else if (G.connected){
+    g += `<p class="muted">A conexão com o Google expirou (isso acontece a cada hora, por segurança). Seus dados continuam salvos aqui.</p><button class="btn pri" data-act="login">Reconectar</button> <button class="btn ghost" data-act="logout">Desconectar</button>`;
+  } else {
+    g += `<p class="muted">Conecte sua conta Google para sincronizar entre aparelhos e ver sua agenda. Primeiro cole aqui o Client ID que você criou no Google Cloud.</p>
+      <label class="f"><span>Client ID do Google</span><input type="email" id="cid" value="${esc(G.cid || "")}" placeholder="123…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="saveCid">Salvar Client ID</button><button class="btn pri" data-act="login">Conectar com Google</button></div>`;
+    if (G.err) g += `<p class="sum" style="margin-top:8px">O Google recusou a última tentativa (${esc(G.err)}). Confira os passos do Google Cloud.</p>`;
+  }
+  g += `<details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Endereços para o Google Cloud</summary><div style="padding-top:8px" class="muted">
+      <p>Origem JavaScript autorizada:<br><code>${esc(location.origin)}</code> <button class="btn sm" data-act="copyTxt" data-txt="${esc(location.origin)}">Copiar</button></p>
+      <p>URI de redirecionamento autorizado:<br><code>${esc(redirectUri())}</code> <button class="btn sm" data-act="copyTxt" data-txt="${esc(redirectUri())}">Copiar</button></p></div></details>`;
+  h += card("Conta Google", g, {c:"var(--azul)"});
+  const lb = S.settings.lastBackup ? new Date(S.settings.lastBackup).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : "nunca";
+  h += card("Backup",
+    `<p class="muted">Uma cópia extra em arquivo. Serve também para trazer os dados da versão anterior do planner.</p>
+     <p class="sum">Último backup: ${lb}</p>
+     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="export">⬇ Baixar backup</button><button class="btn" data-act="copy">Copiar backup</button><button class="btn" data-act="import">⬆ Importar arquivo</button></div>
+     <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Importar colando o texto</summary><textarea id="paste" rows="4" placeholder="Cole aqui o texto do backup" style="margin-top:8px;font-family:var(--sans);font-size:14px"></textarea><button class="btn sm" data-act="pasteImp" style="margin-top:6px">Importar</button></details>`, {open:false, c:"var(--salvia)"});
+  h += card("Como usar",
+    `<div class="muted"><p><b>Hoje</b>: agenda do dia, foco, micro passos, hábitos, sono, medicação e revisão do fim do dia.</p><p><b>Semana</b>: intenção, tarefa principal de cada dia, refeições, lista de compras e revisão semanal.</p><p><b>Mês</b>: calendário, metas, foco e revisão do mês.</p><p><b>Áreas</b>: o seu ciclo e as 6 áreas da vida, com metas, check-ins e revisão.</p><p><b>Rastreadores</b>: o mês inteiro de hábitos, sono e medicação.</p><p><b>Finanças</b>: renda, gastos por categoria e a regra das 24h antes de comprar.</p><p><b>Agenda</b>: sua semana no Google Agenda e criação de eventos.</p><p>Tudo salva sozinho enquanto você digita, inclusive sem internet.</p></div>`, {open:false});
+  h += card("Apagar tudo", `<p class="muted">Remove todos os dados do planner, em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
+  return h;
+}
+
+/* ================= RENDER ================= */
+const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, areas:vAreas, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig };
+function render(keepScroll=true){
+  const y = scrollY;
+  // lembra quais cards estão abertos/fechados
+  const openState = {};
+  document.querySelectorAll("#app details.card").forEach((el,i) => openState[i] = el.open);
+  const sameView = render._last === ui.view + ui.day + ui.area;
+  document.getElementById("tabs").innerHTML = TABS.map(([k,t]) => `<button data-act="tab" data-v="${k}" class="${ui.view===k?"on":""}">${t}</button>`).join("");
+  document.getElementById("app").innerHTML = (VIEWS[ui.view] || vHoje)();
+  if (sameView) document.querySelectorAll("#app details.card").forEach((el,i) => { if (i in openState) el.open = openState[i]; });
+  render._last = ui.view + ui.day + ui.area;
+  if (keepScroll) scrollTo(0, y);
+  fillEvents();
+  const t = document.querySelector("#tabs .on"); if (t && t.scrollIntoView) t.scrollIntoView({block:"nearest", inline:"nearest"});
+}
+
+/* ================= EVENTOS ================= */
+document.addEventListener("input", e => {
+  const t = e.target, k = t.dataset && t.dataset.k;
+  if (!k || t.type === "checkbox") return;
+  if (k.startsWith("_ev.")) { tmpEv[k.slice(4)] = t.value; return; }
+  set(k, t.value);
+  if (t.type === "range" && t.nextElementSibling) t.nextElementSibling.textContent = t.value + "%";
+});
+document.addEventListener("change", e => {
+  const t = e.target, k = t.dataset && t.dataset.k;
+  if (!k) return;
+  if (t.type === "checkbox"){
+    set(k, t.checked);
+    const chip = t.closest(".chip");
+    if (chip){ chip.classList.toggle("on", t.checked); chip.lastChild.textContent = (t.checked?"✓ ":"") + chip.lastChild.textContent.replace(/^✓ /,""); }
+    if (t.dataset.hp !== undefined){
+      const mk = mkey(parse(ui.day)), n = daysIn(parse(ui.day)); let c = 0;
+      for (let j = 1; j <= n; j++) if (get(`months.${mk}.hab.${t.dataset.hp}.${j}`)) c++;
+      const el = document.getElementById("hp-" + t.dataset.hp); if (el) el.textContent = Math.round(c/n*100) + "%";
+    }
+  }
+  if (t.tagName === "SELECT") set(k, t.value);
+  if (t.dataset.rr) { flush(); render(); }
+});
+let tmpEv = {};
+document.addEventListener("click", e => {
+  const sb = e.target.closest("[data-scale]");
+  if (sb){
+    const p = sb.dataset.scale, v = sb.dataset.v, cur = String(get(p) ?? "");
+    set(p, cur === v ? "" : v);
+    sb.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === sb && cur !== v));
+    return;
+  }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  e.preventDefault();
+  const act = a.dataset.act, d = parse(ui.day);
+  switch (act){
+    case "tab": ui.view = a.dataset.v; saveUI(); render(false); scrollTo(0,0); break;
+    case "prev": case "next": {
+      const s = act === "prev" ? -1 : 1;
+      if (ui.view === "hoje") ui.day = dkey(addDays(d, s));
+      else if (ui.view === "semana" || ui.view === "agenda") ui.day = dkey(addDays(d, 7*s));
+      else { const x = new Date(d.getFullYear(), d.getMonth()+s, 1); const t = new Date(); ui.day = dkey(x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth()?t:x); }
+      render(false); break; }
+    case "today": ui.day = todayKey(); render(false); break;
+    case "goday": ui.day = a.dataset.d; ui.view = "hoje"; saveUI(); render(false); scrollTo(0,0); break;
+    case "area": ui.area = a.dataset.v; saveUI(); render(); break;
+    case "addItem": { const arr = (get(a.dataset.arr) || []).slice(); arr.push({t:"",d:false}); set(a.dataset.arr, arr); render();
+      const ins = document.querySelectorAll(`[data-k^="${a.dataset.arr}.${arr.length-1}.t"]`); if (ins[0]) ins[0].focus(); break; }
+    case "delItem": case "delStr": { const arr = (get(a.dataset.arr) || []).slice(); arr.splice(+a.dataset.i, 1); set(a.dataset.arr, arr); render(); break; }
+    case "addStr": { const arr = (get(a.dataset.arr) || []).slice(); arr.push(""); set(a.dataset.arr, arr); render();
+      const ins = document.querySelector(`[data-k="${a.dataset.arr}.${arr.length-1}"]`); if (ins) ins.focus(); break; }
+    case "addExp": {
+      const v = document.getElementById("fx-v").value, dd = document.getElementById("fx-d").value || ui.day;
+      if (!num(v)) { document.getElementById("fx-v").focus(); break; }
+      const mk = dd.slice(0,7), p = `months.${mk}.fin.exp`;
+      const arr = (get(p) || []).slice();
+      arr.push({ d:dd, desc:document.getElementById("fx-desc").value, cat:document.getElementById("fx-c").value, v });
+      set(p, arr); flush(); render(); break; }
+    case "delExp": { const p = `months.${mkey(d)}.fin.exp`; const arr = (get(p) || []).slice(); arr.splice(+a.dataset.i, 1); set(p, arr); render(); break; }
+    case "addBuy": { const n = document.getElementById("b-n").value.trim(); if (!n) { document.getElementById("b-n").focus(); break; }
+      S.buy.unshift({ n, p:document.getElementById("b-p").value, ts:Date.now(), q1:false, q2:false, q3:false }); save(); markDirty("buy"); render(); break; }
+    case "delBuy": S.buy.splice(+a.dataset.i, 1); save(); markDirty("buy"); render(); break;
+    case "export": exportBackup(); break;
+    case "copy": {
+      const txt = JSON.stringify(stripT(S));
+      try { navigator.clipboard.writeText(txt).then(() => { S.settings.lastBackup = new Date().toISOString(); save(); markDirty("settings"); toast("Backup copiado. Cole num arquivo ou nota no seu Drive."); render(); }, () => toast("Não deu para copiar neste aparelho.")); }
+      catch (err) { toast("Não deu para copiar neste aparelho."); }
+      break; }
+    case "import": document.getElementById("imp").click(); break;
+    case "pasteImp": importText(document.getElementById("paste").value); break;
+    case "wipe":
+      ask("Apagar todos os dados deste planner, em todos os aparelhos? Isso não pode ser desfeito.", "Apagar tudo").then(ok => {
+        if (!ok) return;
+        const old = allChunks(); S = {}; defaults(); old.forEach(k => { S._t[k] = Date.now(); dirty.add(k); }); schedulePush(); flush(); render(false); toast("Dados apagados.");
+      });
+      break;
+    case "rerender": render(); break;
+    case "login": login(false); break;
+    case "logout": ask("Desconectar a conta Google deste aparelho? Seus dados continuam salvos aqui e no Drive.", "Desconectar").then(ok => { if (!ok) return; G.tok = ""; G.connected = false; G.needLogin = false; saveG(); fileId = null; cals = null; setSync("local"); render(); }); break;
+    case "saveCid": { const v = (document.getElementById("cid").value || "").trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { toast("Esse não parece um Client ID do Google. Ele termina em .apps.googleusercontent.com"); break; } G.cid = v; G.err = ""; saveG(); toast("Client ID salvo. Agora toque em Conectar."); break; }
+    case "syncNow": sync(); break;
+    case "mkEvent": createEvent(); break;
+    case "newEv": tmpEv = { d:a.dataset.d }; ui.view = "agenda"; ui.day = a.dataset.d; saveUI(); render(false); scrollTo(0,0); { const c = document.querySelectorAll("#app details.card")[1]; if (c){ c.open = true; c.scrollIntoView(); } } break;
+    case "copyTxt": try { navigator.clipboard.writeText(a.dataset.txt).then(() => toast("Copiado.")); } catch (err) { toast("Não deu para copiar."); } break;
+  }
+});
+function stripT(o){ const c = Object.assign({}, o); delete c._t; return c; }
+async function exportBackup(){
+  const data = JSON.stringify(stripT(S), null, 1), filename = `meu-planner-backup-${todayKey()}.json`;
+  let ok = false;
+    if (!ok){
+    try { const blob = new Blob([data], { type:"application/json" }), u = URL.createObjectURL(blob), l = document.createElement("a");
+      l.href = u; l.download = filename; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); ok = true; } catch (err) {}
+  }
+  if (ok){ S.settings.lastBackup = new Date().toISOString(); save(); markDirty("settings"); render(); }
+  else toast("Não deu para baixar aqui. Use “Copiar backup”.");
+}
+function importText(txt){
+  let data;
+  try { data = JSON.parse(txt); if (!data || typeof data !== "object" || !data.settings) throw 0; }
+  catch (err) { toast("Esse texto não parece um backup do Meu Planner."); return; }
+  ask("Substituir os dados atuais pelos dados do backup?", "Substituir").then(ok => {
+    if (!ok) return;
+    const old = allChunks(); S = data; defaults(); S._t = {};
+    new Set([...old, ...allChunks()]).forEach(k => { S._t[k] = Date.now(); dirty.add(k); });
+    schedulePush(); flush(); render(false); toast("Backup importado.");
+  });
+}
+document.getElementById("imp").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { importText(r.result); e.target.value = ""; };
+  r.readAsText(f);
+});
+
+handleRedirect();
+render(false);
+startGoogle();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
