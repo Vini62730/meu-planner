@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f6f1e9">
@@ -12,8 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="Planner">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <style>.modal{position:fixed;inset:0;background:rgba(40,32,26,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}.modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}.modal p{margin:0 0 16px;line-height:1.45}.modal .row{justify-content:flex-end}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}#st{font-size:.75rem;color:var(--faint);text-align:right}
 
@@ -162,11 +161,11 @@ iframe.gcal{width:100%;height:620px;border:1px solid var(--line);border-radius:1
 </style>
 <style>
 /* letra de mão: fica por último para valer sobre as outras regras */
-:root{--tinta:#1f3a5f;--hand:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive}
-#app input[type=text],#app textarea,input[type=text],textarea{font-family:var(--hand);color:var(--tinta);font-size:23px;letter-spacing:.2px}
+:root{--tinta:#1f3a5f;--hand:var(--serif)}
+#app input[type=text],#app textarea,input[type=text],textarea{font-family:var(--hand);font-style:italic;color:var(--tinta);font-size:19px;letter-spacing:0}
 #app input[type=text]{padding:4px 2px 2px;line-height:1.3}
 #app textarea{line-height:34px;padding:2px 10px;background-image:repeating-linear-gradient(transparent,transparent 33px,#ece3d4 33px,#ece3d4 34px)}
-#app input[type=text]::placeholder,#app textarea::placeholder{font-family:var(--sans);font-size:15px;letter-spacing:0}
+#app input[type=text]::placeholder,#app textarea::placeholder{font-family:var(--sans);font-style:normal;font-size:15px;letter-spacing:0}
 #app .stat input,#app .mini td input{font-family:var(--sans)}
 </style>
 </head>
@@ -458,23 +457,23 @@ try { Object.assign(ui, JSON.parse(localStorage.getItem(KEY+"-ui")) || {}); ui.d
 const saveUI = () => { try { localStorage.setItem(KEY+"-ui", JSON.stringify({view:ui.view, area:ui.area})); } catch(e){} };
 
 const AREAS = [
-  {id:"trabalho", n:"Trabalho", c:"var(--roxo)", ic:"💼", t:"Minha vida profissional", dims:["Foco","Entregas","Comunicação","Energia","Equilíbrio"]},
-  {id:"saude", n:"Saúde", c:"var(--salvia)", ic:"🌿", t:"Minha saúde", dims:["Sono","Movimento","Alimentação","Hidratação","Saúde mental","Autocuidado"]},
-  {id:"rel", n:"Relacionamentos", c:"var(--rosa)", ic:"🤝", t:"Minhas conexões", dims:["Presença","Escuta","Comunicação","Limites","Cuidado","Autenticidade"]},
-  {id:"lazer", n:"Lazer", c:"var(--terra)", ic:"☀️", t:"Meu descanso", dims:["Descanso","Diversão","Presença","Espontaneidade","Equilíbrio","Sem culpa"]},
-  {id:"fin", n:"Finanças", c:"var(--ocre)", ic:"💰", t:"Minha vida financeira", dims:["Controle","Consciência","Economia","Planejamento","Impulsos","Organização"]},
-  {id:"dev", n:"Desenvolvimento", c:"var(--azul)", ic:"🌱", t:"Meu crescimento", dims:["Consistência","Curiosidade","Aplicação","Foco","Abertura","Autoconhecimento"]},
+  {id:"trabalho", n:"Trabalho", c:"var(--roxo)", ic:"💼", t:"Minha vida profissional", dims:["Organização","Prazos","Parcerias","Aprendizado","Satisfação"]},
+  {id:"saude", n:"Saúde", c:"var(--salvia)", ic:"🌿", t:"Minha saúde", dims:["Dormir bem","Exercício","Comer bem","Consultas em dia","Ânimo"]},
+  {id:"rel", n:"Relacionamentos", c:"var(--rosa)", ic:"🤝", t:"Minhas conexões", dims:["Família","Amizades","Tempo junto","Conversas","Apoio"]},
+  {id:"lazer", n:"Lazer", c:"var(--terra)", ic:"☀️", t:"Meu descanso", dims:["Hobbies","Passeios","Desligar do trabalho","Novidades","Diversão"]},
+  {id:"fin", n:"Finanças", c:"var(--ocre)", ic:"💰", t:"Minha vida financeira", dims:["Contas em dia","Reserva","Gastos sob controle","Planos futuros","Registro"]},
+  {id:"dev", n:"Desenvolvimento", c:"var(--azul)", ic:"🌱", t:"Meu crescimento", dims:["Leitura","Cursos","Prática","Novos interesses","Reflexão"]},
 ];
 const CATS = ["Moradia","Alimentação","Transporte","Saúde","Lazer","Educação","Outros"];
 const LEMBRETES = [
-  "Progresso não precisa ser perfeito para contar.",
-  "Começar pequeno ainda é começar.",
-  "Um dia difícil não apaga a sua semana.",
-  "Dá para recomeçar a qualquer hora do dia.",
-  "Descansar também faz parte do plano.",
-  "Feito com calma vale mais que perfeito e atrasado.",
-  "Você não precisa dar conta de tudo hoje.",
-  "Olhe para o que você já fez, não só para o que falta."
+  "Pouco a pouco também chega lá.",
+  "Feito é melhor que perfeito.",
+  "Amanhã é outra chance.",
+  "Uma pausa também é produtiva.",
+  "Uma coisa de cada vez.",
+  "Você está fazendo mais do que imagina.",
+  "Cuidar de si é parte do trabalho.",
+  "Respire antes de responder."
 ];
 
 /* ================= COMPONENTES ================= */
@@ -532,22 +531,22 @@ function vHoje(){
   h += card("Agenda do dia", `<div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div><button class="btn sm" data-act="newEv" data-d="${k}" style="margin-top:8px">+ novo evento</button>`, {c:"var(--azul)"});
   h += card("Foco do dia",
     inp(`${p}.palavra`, "Palavra do dia", "Uma palavra para guiar o dia") +
-    box("roxo", ta(`${p}.umaCoisa`, "⭐ Uma coisa só", "Se só der para fazer uma coisa hoje, qual é?", 2)) +
-    ta(`${p}.intencao`, "Minha intenção para hoje", "", 2), {c:"var(--roxo)"});
+    box("roxo", ta(`${p}.umaCoisa`, "⭐ Prioridade número um", "O que faria o dia valer a pena, mesmo que fosse a única coisa feita?", 2)) +
+    ta(`${p}.intencao`, "Como quero viver o dia", "", 2), {c:"var(--roxo)"});
 
-  let mp = box("ocre", inp(`${p}.mit`, "⭐ A tarefa mais importante de hoje", "")) +
-    `<p class="hint">Quebre cada tarefa em passos de até 10 minutos. O primeiro passo deve ser tão pequeno que fique ridículo não fazer.</p>`;
+  let mp = box("ocre", inp(`${p}.mit`, "⭐ Tarefa principal", "")) +
+    `<p class="hint">Divida a tarefa em etapas curtas. Comece pela mais fácil: depois que a primeira sai, as outras vêm.</p>`;
   for (let t = 0; t < 3; t++){
     const tp = `${p}.tk.${t}`;
     mp += `<div class="task"><div class="head"><input type="checkbox" data-k="${tp}.d" ${get(tp+".d")?"checked":""}><input type="text" data-k="${tp}.t" value="${val(tp+".t")}" placeholder="Tarefa ${t+1}"><span class="tag">TAREFA ${t+1}</span></div>`;
     for (let s = 0; s < 5; s++){
       const sp = `${tp}.s.${s}`;
-      mp += `<div class="step"><input type="checkbox" data-k="${sp}.d" ${get(sp+".d")?"checked":""}><input type="text" data-k="${sp}.t" value="${val(sp+".t")}" placeholder="${s+1}º passo"><input type="number" data-k="${sp}.m" value="${val(sp+".m")}" placeholder="—" inputmode="numeric"><span class="u">min</span></div>`;
+      mp += `<div class="step"><input type="checkbox" data-k="${sp}.d" ${get(sp+".d")?"checked":""}><input type="text" data-k="${sp}.t" value="${val(sp+".t")}" placeholder="Etapa ${s+1}"><input type="number" data-k="${sp}.m" value="${val(sp+".m")}" placeholder="—" inputmode="numeric"><span class="u">min</span></div>`;
     }
     mp += `</div>`;
   }
-  mp += g2(ta(`${p}.ficou`, "O que ficou para amanhã", "", 2), ta(`${p}.conquista`, "Conquista do dia", "", 2));
-  h += card("Micro passos", mp, {c:"var(--ocre)"});
+  mp += g2(ta(`${p}.ficou`, "Passa para amanhã", "", 2), ta(`${p}.conquista`, "O que saiu do papel", "", 2));
+  h += card("Tarefas em etapas", mp, {c:"var(--ocre)"});
 
   // rastreadores do dia
   let tr = "";
@@ -566,23 +565,23 @@ function vHoje(){
   }
   h += card("Rastreadores de hoje", tr, {c:"var(--salvia)"});
 
-  h += card("Limites, vitória e gratidão",
-    lines(`${p}.naoVou`, "Não vou fazer hoje", 3, "✕") +
-    g2(ta(`${p}.vitoria`, "♡ Vitória do dia", "", 2), ta(`${p}.gratidao`, "Gratidão do dia", "", 2)), {c:"var(--rosa)"});
+  h += card("Escolhas e gratidão",
+    lines(`${p}.naoVou`, "Hoje eu deixo de lado", 3, "✕") +
+    g2(ta(`${p}.vitoria`, "♡ Um bom momento", "", 2), ta(`${p}.gratidao`, "Sou grato por", "", 2)), {c:"var(--rosa)"});
 
-  h += card("Espaço livre", ta(`${p}.livre`, "", "", 7, "Ideias, anotações, o que estiver na cabeça…"), {open:false});
+  h += card("Espaço livre", ta(`${p}.livre`, "", "", 7, "Escreva o que quiser"), {open:false});
 
-  h += card("Revisão do dia",
-    scale(`${p}.fechei`, "Como fechei o dia", 5, "pesado", "leve", "var(--terra)") +
-    g2(ta(`${p}.fizBem`, "O que fiz bem hoje?", "", 2), ta(`${p}.maiorVit`, "Qual foi minha maior vitória?", "", 2)) +
-    g2(ta(`${p}.aprendi`, "O que aprendi hoje?", "", 2), ta(`${p}.pendente`, "O que ficou pendente?", "", 2)) +
-    ta(`${p}.naoSaiu`, "O que não saiu como esperado?", "Sem julgamento. Apenas observe.", 2) +
-    box("terra", ta(`${p}.intAmanha`, "Intenção para amanhã", "", 2)) +
-    lines(`${p}.boas`, "3 coisas boas de hoje", 3, "#") +
-    scale(`${p}.nota`, "Nota do dia", 10, "", "", "var(--roxo)"), {open:false, c:"var(--terra)"});
+  h += card("Fechamento do dia",
+    scale(`${p}.fechei`, "Energia ao fim do dia", 5, "esgotado", "disposto", "var(--terra)") +
+    g2(ta(`${p}.fizBem`, "Do que me orgulho hoje?", "", 2), ta(`${p}.maiorVit`, "O ponto alto do dia", "", 2)) +
+    g2(ta(`${p}.aprendi`, "Uma lição do dia", "", 2), ta(`${p}.pendente`, "O que não deu tempo?", "", 2)) +
+    ta(`${p}.naoSaiu`, "O que me atrapalhou?", "Só registre, sem se cobrar.", 2) +
+    box("terra", ta(`${p}.intAmanha`, "Amanhã eu quero", "", 2)) +
+    lines(`${p}.boas`, "Três coisas que deram certo", 3, "#") +
+    scale(`${p}.nota`, "Como avalio o dia", 10, "", "", "var(--roxo)"), {open:false, c:"var(--terra)"});
 
   const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
-  h += `<div class="remind"><span class="lbl">Lembrete gentil</span><p>${li}</p></div>`;
+  h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
   return h;
 }
 function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
@@ -590,47 +589,47 @@ function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" 
 function vSemana(){
   const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6), wk = isoWeek(d), p = `weeks.${wk}`;
   const title = `${mon.getDate()}${mon.getMonth()!==sun.getMonth()?" "+fmt(mon,{month:"short"}).replace(".",""):""} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`;
-  let h = pnav("Semana com intenção", title);
-  h += card("Intenção da semana",
-    inp(`${p}.intencao`, "Minha intenção para esta semana") + g2(inp(`${p}.palavra`, "Palavra da semana"), inp(`${p}.foco`, "Foco principal")), {c:"var(--roxo)"});
+  let h = pnav("Minha semana", title);
+  h += card("Rumo da semana",
+    inp(`${p}.intencao`, "O que quero desta semana") + g2(inp(`${p}.palavra`, "Palavra da semana"), inp(`${p}.foco`, "Prioridade da semana")), {c:"var(--roxo)"});
   let dias = "";
   for (let i = 0; i < 7; i++){
     const dd = addDays(mon, i), k = dkey(dd), wd = fmt(dd,{weekday:"short"}).replace(".","");
     dias += `<div class="day"><div class="dh"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}<span>${dd.getDate()}</span></b><button class="btn sm ghost" data-act="goday" data-d="${k}">abrir dia ›</button></div>
-      <div class="ln"><span class="mk" style="color:var(--ocre)">★</span><input type="text" data-k="${p}.d.${i}.mit" value="${val(`${p}.d.${i}.mit`)}" placeholder="Tarefa mais importante (MIT)"></div>
+      <div class="ln"><span class="mk" style="color:var(--ocre)">★</span><input type="text" data-k="${p}.d.${i}.mit" value="${val(`${p}.d.${i}.mit`)}" placeholder="Principal tarefa do dia"></div>
       <textarea data-k="${p}.d.${i}.n" rows="2" placeholder="Compromissos e anotações">${val(`${p}.d.${i}.n`)}</textarea></div>`;
   }
-  h += card("Os dias da semana", dias, {c:"var(--ocre)"});
-  h += card("Dump da semana", ta(`${p}.dump`, "", "Solte aqui o que está na cabeça antes de começar.", 5), {open:false, c:"var(--ocre)"});
+  h += card("Dia a dia", dias, {c:"var(--ocre)"});
+  h += card("Esvaziar a cabeça", ta(`${p}.dump`, "", "Liste tudo o que está pendente; depois decida o que entra na semana.", 5), {open:false, c:"var(--ocre)"});
   h += card("Planejamento",
     lines(`${p}.fixos`, "Compromissos fixos da semana", 4) +
-    scale(`${p}.energia`, "Nível de energia previsto", 5, "baixo", "alto", "var(--salvia)") +
-    ta(`${p}.autocuidado`, "Autocuidado planejado", "", 2) +
-    g2(ta(`${p}.vitAnterior`, "Vitória da semana passada", "", 2), ta(`${p}.melhorar`, "O que quero melhorar", "", 2)), {open:false, c:"var(--salvia)"});
+    scale(`${p}.energia`, "Como espero estar de energia", 5, "baixo", "alto", "var(--salvia)") +
+    ta(`${p}.autocuidado`, "Um tempo para mim", "", 2) +
+    g2(ta(`${p}.vitAnterior`, "O que trouxe da semana anterior", "", 2), ta(`${p}.melhorar`, "Onde quero avançar", "", 2)), {open:false, c:"var(--salvia)"});
   // refeições
   const MEALS = [["c","Café da manhã"],["a","Almoço"],["j","Jantar"],["l","Lanches"]];
-  let ref = `<p class="hint">É difícil se sentir bem com fome ou comendo besteira.</p>`;
+  let ref = `<p class="hint">Planejar as refeições poupa tempo e decisões durante a semana.</p>`;
   for (let i = 0; i < 7; i++){
     const dd = addDays(mon, i), wd = fmt(dd,{weekday:"long"});
     ref += `<div class="meal"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}</b><div class="meal g4">${MEALS.map(([m,n])=>`<input type="text" data-k="${p}.ref.${i}.${m}" value="${val(`${p}.ref.${i}.${m}`)}" placeholder="${n}">`).join("")}</div></div>`;
   }
   h += card("Refeições da semana", ref, {open:false, c:"var(--terra)"});
   h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {open:false, c:"var(--terra)"});
-  h += card("Revisão da semana",
-    `<p class="hint">Com honestidade, e sem cobrança.</p>` +
-    g2(ta(`${p}.rv.funcionou`, "O que funcionou bem?", "", 2), ta(`${p}.rv.conquista`, "Qual foi minha maior conquista?", "", 2)) +
-    g2(ta(`${p}.rv.energia`, "O que me deu mais energia?", "", 2), ta(`${p}.rv.pendente`, "O que ficou pendente?", "", 2)) +
-    g2(ta(`${p}.rv.travou`, "O que travou ou não saiu como esperado?", "Sem julgamento.", 2), ta(`${p}.rv.diferente`, "O que quero fazer diferente?", "", 2)) +
-    lines(`${p}.rv.boas`, "3 coisas boas desta semana", 3, "#") +
-    scale(`${p}.rv.nota`, "Nota da semana", 10, "", "", "var(--roxo)") +
-    g2(inp(`${p}.rv.palavra`, "Uma palavra para esta semana"), inp(`${p}.rv.intProx`, "Intenção para a próxima")), {open:false, c:"var(--roxo)"});
+  h += card("Balanço da semana",
+    `<p class="hint">Um olhar rápido para trás antes de começar a próxima.</p>` +
+    g2(ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${p}.rv.conquista`, "Do que mais me orgulho?", "", 2)) +
+    g2(ta(`${p}.rv.energia`, "O que me fez bem?", "", 2), ta(`${p}.rv.pendente`, "O que ficou por fazer?", "", 2)) +
+    g2(ta(`${p}.rv.travou`, "O que atrapalhou?", "", 2), ta(`${p}.rv.diferente`, "O que vou mudar?", "", 2)) +
+    lines(`${p}.rv.boas`, "Três coisas boas da semana", 3, "#") +
+    scale(`${p}.rv.nota`, "Como avalio a semana", 10, "", "", "var(--roxo)") +
+    g2(inp(`${p}.rv.palavra`, "A semana em uma palavra"), inp(`${p}.rv.intProx`, "Para a próxima semana")), {open:false, c:"var(--roxo)"});
   return h;
 }
 
 function vMes(){
   const d = parse(ui.day), mk = mkey(d), p = `months.${mk}`;
   const mes = fmt(d,{month:"long"}); const Mes = mes.charAt(0).toUpperCase()+mes.slice(1);
-  let h = pnav("Bloco mensal", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  let h = pnav("Meu mês", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
   // calendário
   const first = new Date(d.getFullYear(), d.getMonth(), 1), off = first.getDay(), n = daysIn(d), tk = todayKey();
   let cal = `<div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
@@ -639,76 +638,76 @@ function vMes(){
     const k = `${mk}-${pad(i)}`;
     cal += `<button data-act="goday" data-d="${k}" class="${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}">${i}</button>`;
   }
-  cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo marca dias com anotações.</p>`;
+  cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo indica dias com algo escrito.</p>`;
   h += card("Calendário do mês", cal, {c:"var(--terra)"});
   let ev = `<div class="f">`;
-  for (let i = 0; i < 6; i++) ev += `<div class="ln"><input type="number" data-k="${p}.ev.${i}.d" value="${val(`${p}.ev.${i}.d`)}" placeholder="dia" style="width:58px;flex:none" min="1" max="31"><input type="text" data-k="${p}.ev.${i}.t" value="${val(`${p}.ev.${i}.t`)}" placeholder="Evento ou compromisso importante"></div>`;
+  for (let i = 0; i < 6; i++) ev += `<div class="ln"><input type="number" data-k="${p}.ev.${i}.d" value="${val(`${p}.ev.${i}.d`)}" placeholder="dia" style="width:58px;flex:none" min="1" max="31"><input type="text" data-k="${p}.ev.${i}.t" value="${val(`${p}.ev.${i}.t`)}" placeholder="O que acontece neste dia"></div>`;
   ev += `</div>`;
-  h += card("Eventos e compromissos importantes", ev, {open:false, c:"var(--terra)"});
-  h += card("Metas e intenção do mês",
-    inp(`${p}.palavra`, "Palavra do mês", "Uma palavra que vai guiar o mês") +
-    lines(`${p}.metas`, "Metas do mês", 3, "#", ["Meta principal","Meta secundária","Meta de bem-estar"]) +
-    checks(`${p}.foco`, "Foco do mês · as 5 coisas mais importantes", 5) +
-    lines(`${p}.naoVou`, "O que não vou fazer este mês", 3, "✕") +
-    box("ocre", ta(`${p}.intencao`, "Minha intenção para este mês", "Por que este mês importa para mim?", 2)) +
-    `<span class="lbl">Como quero cuidar da minha energia</span>` +
-    g2(inp(`${p}.en.corpo`, "", "Corpo"), inp(`${p}.en.mente`, "", "Mente")) + g2(inp(`${p}.en.rel`, "", "Relações"), inp(`${p}.en.desc`, "", "Descanso")) +
-    g2(ta(`${p}.gratAntecipada`, "Gratidão antecipada", "Pelo que serei grato no fim deste mês?", 2), ta(`${p}.compromisso`, "Meu compromisso do mês", "", 2)), {c:"var(--roxo)"});
-  h += card(`Revisão de ${Mes}`,
-    g2(ta(`${p}.rv.funcionou`, "O que funcionou bem?", "", 2), ta(`${p}.rv.naoCorreu`, "O que não correu como esperado?", "Sem autopunição. Só observe com curiosidade.", 2)) +
-    g2(ta(`${p}.rv.energia`, "O que me deu mais energia?", "", 2), ta(`${p}.rv.diferente`, "O que quero fazer diferente no próximo mês?", "", 2)) +
-    g2(ta(`${p}.rv.drenou`, "O que me drenou ou travou?", "", 2), ta(`${p}.rv.vitoria`, "Minha maior vitória do mês", "Algo que me orgulha, grande ou pequeno.", 2)) +
-    ta(`${p}.rv.grato`, "Pelo que sou grato neste mês", "", 2) +
-    scale(`${p}.rv.nota`, "Nota do mês", 10, "", "", "var(--roxo)") +
-    g2(inp(`${p}.rv.palavra`, "Uma palavra para este mês"), inp(`${p}.rv.intProx`, "Intenção para o próximo mês")), {open:false, c:"var(--roxo)"});
+  h += card("Datas do mês", ev, {open:false, c:"var(--terra)"});
+  h += card("Planos do mês",
+    inp(`${p}.palavra`, "Palavra do mês", "Uma palavra para o mês") +
+    lines(`${p}.metas`, "Objetivos do mês", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"]) +
+    checks(`${p}.foco`, "Prioridades do mês", 5) +
+    lines(`${p}.naoVou`, "Este mês eu deixo de lado", 3, "✕") +
+    box("ocre", ta(`${p}.intencao`, "Por que esses objetivos importam", "", 2)) +
+    `<span class="lbl">Cuidados do mês</span>` +
+    g2(inp(`${p}.en.corpo`, "", "Saúde"), inp(`${p}.en.mente`, "", "Estudos")) + g2(inp(`${p}.en.rel`, "", "Pessoas"), inp(`${p}.en.desc`, "", "Pausas")) +
+    g2(ta(`${p}.gratAntecipada`, "Como quero terminar o mês", "", 2), ta(`${p}.compromisso`, "Uma promessa para mim", "", 2)), {c:"var(--roxo)"});
+  h += card(`Balanço de ${Mes}`,
+    g2(ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${p}.rv.naoCorreu`, "O que não saiu como planejei?", "", 2)) +
+    g2(ta(`${p}.rv.energia`, "O que me fez bem?", "", 2), ta(`${p}.rv.diferente`, "O que vou mudar no próximo mês?", "", 2)) +
+    g2(ta(`${p}.rv.drenou`, "O que me cansou?", "", 2), ta(`${p}.rv.vitoria`, "O destaque do mês", "", 2)) +
+    ta(`${p}.rv.grato`, "Sou grato por", "", 2) +
+    scale(`${p}.rv.nota`, "Como avalio o mês", 10, "", "", "var(--roxo)") +
+    g2(inp(`${p}.rv.palavra`, "O mês em uma palavra"), inp(`${p}.rv.intProx`, "Para o próximo mês")), {open:false, c:"var(--roxo)"});
   return h;
 }
 
 function vAreas(){
   const p = "ciclo";
-  let h = `<div class="pnav"><h2><small>Visão do ciclo</small>O que quero viver neste período</h2></div>`;
-  h += card("Meu ciclo",
-    g2(inp(`${p}.inicio`, "Início do ciclo", "", "date"), inp(`${p}.fim`, "Fim do ciclo", "", "date")) +
-    inp(`${p}.palavra`, "Minha palavra-guia", "Uma palavra para orientar minhas escolhas") +
-    lines(`${p}.metas`, "Minhas 3 metas do ciclo", 3, "#", ["Meta principal","Meta secundária","Meta pessoal ou de bem-estar"]) +
-    box("ocre", ta(`${p}.porque`, "Por que este ciclo importa", "O motivo real por trás das metas. Vai te reconectar nos dias difíceis.", 3)) +
-    `<span class="lbl">Como quero me sentir em cada área</span>` +
+  let h = `<div class="pnav"><h2><small>Áreas da vida</small>Planos para este período</h2></div>`;
+  h += card("Este período",
+    g2(inp(`${p}.inicio`, "Começa em", "", "date"), inp(`${p}.fim`, "Termina em", "", "date")) +
+    inp(`${p}.palavra`, "Palavra do período", "") +
+    lines(`${p}.metas`, "Objetivos do período", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"]) +
+    box("ocre", ta(`${p}.porque`, "Por que isso importa para mim", "", 3)) +
+    `<span class="lbl">Uma frase para cada área</span>` +
     `<div class="g2">${AREAS.map(a=>inp(`${p}.sentir.${a.id}`, "", a.n)).join("")}</div>` +
-    ta(`${p}.compromisso`, "♡ Meu compromisso comigo", "Uma frase de intenção, escrita na primeira pessoa.", 2), {open:false, c:"var(--ocre)"});
+    ta(`${p}.compromisso`, "♡ Lembrete para mim", "", 2), {open:false, c:"var(--ocre)"});
 
   h += `<div class="area-chips">${AREAS.map(a=>`<button data-act="area" data-v="${a.id}" class="${ui.area===a.id?"on":""}" style="--c:${a.c}">${a.ic} ${a.n}</button>`).join("")}</div>`;
   const a = AREAS.find(x => x.id === ui.area) || AREAS[0], ap = `areas.${a.id}`;
-  h += `<h3 class="area-title" style="--c:${a.c}">${a.t} <em>com intenção.</em></h3><p class="hint" style="margin:0 2px 12px">Clareza sobre o que importa nesta área durante o ciclo.</p>`;
-  h += card("Visão da área",
-    inp(`${ap}.palavra`, "Palavra-guia desta área") +
-    lines(`${ap}.metas`, "Metas do ciclo", 3, "#") +
-    box("", ta(`${ap}.porque`, "Por que esta área importa para mim", "", 2)) +
-    checks(`${ap}.foco`, "Foco do ciclo · prioridades", 5) +
-    lines(`${ap}.largar`, "O que preciso largar", 3, "✕") +
-    ta(`${ap}.obst`, "Obstáculos que posso encontrar", "E como vou lidar com eles?", 2) +
-    ta(`${ap}.compromisso`, "Meu compromisso com esta área", "Uma frase na primeira pessoa.", 2), {c:a.c});
+  h += `<h3 class="area-title" style="--c:${a.c}"><em>${a.n}</em></h3><p class="hint" style="margin:0 2px 12px">Objetivos, prioridades e acompanhamento desta área.</p>`;
+  h += card("Planos da área",
+    inp(`${ap}.palavra`, "Palavra da área") +
+    lines(`${ap}.metas`, "Objetivos", 3, "#") +
+    box("", ta(`${ap}.porque`, "Por que isso importa", "", 2)) +
+    checks(`${ap}.foco`, "Prioridades", 5) +
+    lines(`${ap}.largar`, "O que vou deixar de lado", 3, "✕") +
+    ta(`${ap}.obst`, "O que pode atrapalhar e o meu plano B", "", 2) +
+    ta(`${ap}.compromisso`, "Lembrete para mim", "", 2), {c:a.c});
   if (a.id === "trabalho"){
-    let pj = `<p class="hint">Acompanhe o progresso e mantenha o foco.</p>`;
+    let pj = `<p class="hint">Quanto de cada projeto já foi feito.</p>`;
     for (let i = 0; i < 4; i++){
       const pp = `${ap}.proj.${i}`, pct = get(pp+".pct") || 0;
       pj += `<div class="proj"><input type="text" data-k="${pp}.n" value="${val(pp+".n")}" placeholder="Projeto ${i+1}"><div class="row"><input type="range" min="0" max="100" step="5" data-k="${pp}.pct" value="${pct}"><b>${pct}%</b></div></div>`;
     }
-    pj += g2(ta(`${ap}.aprendendo`, "O que estou aprendendo", "", 2), ta(`${ap}.ajustes`, "Ajustes necessários", "", 2));
-    h += card("Projetos na prática", pj, {c:a.c});
+    pj += g2(ta(`${ap}.aprendendo`, "Aprendizados", "", 2), ta(`${ap}.ajustes`, "Próximos passos", "", 2));
+    h += card("Projetos", pj, {c:a.c});
   }
   let ck = "";
   for (let w = 0; w < 4; w++) ck += `<div class="day"><div class="dh"><b>Semana ${w+1}</b></div>${scale(`${ap}.ck.${w}.e`, "Energia", 5, "", "", a.c)}${inp(`${ap}.ck.${w}.t`, "", "Como foi? Uma frase.")}</div>`;
-  h += card("Check-in semanal", ck, {open:false, c:a.c});
-  h += card("Revisão do ciclo",
-    g2(ta(`${ap}.rv.funcionou`, "O que funcionou?", "", 2), ta(`${ap}.rv.dificil`, "O que foi mais difícil?", "Sem julgamento.", 2)) +
-    ta(`${ap}.rv.aprendi`, "O que aprendi?", "", 2) +
-    `<span class="lbl">Como me avalio neste ciclo</span>` +
+  h += card("Acompanhamento semanal", ck, {open:false, c:a.c});
+  h += card("Balanço do período",
+    g2(ta(`${ap}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${ap}.rv.dificil`, "O que foi difícil?", "", 2)) +
+    ta(`${ap}.rv.aprendi`, "Aprendizados", "", 2) +
+    `<span class="lbl">De 1 a 5, como estou em</span>` +
     a.dims.map((dm,j)=>`<div class="row" style="margin-bottom:6px"><span style="width:120px;font-size:.88rem;flex:none">${dm}</span><div style="flex:1">${scale(`${ap}.av.${j}`, "", 5, "", "", a.c).replace('class="f"','class="f" style="margin:0"')}</div></div>`).join("") +
     `<div style="height:10px"></div>` +
-    scale(`${ap}.rv.nota`, "Nota do ciclo", 10, "", "", a.c) +
-    lines(`${ap}.rv.conquistas`, "Minhas 3 maiores conquistas", 3, "#") +
-    lines(`${ap}.rv.mudar`, "O que quero fazer diferente · 3 mudanças concretas", 3) +
-    g2(inp(`${ap}.rv.palavra`, "Uma palavra para este ciclo"), inp(`${ap}.rv.intProx`, "Intenção para o próximo ciclo")), {open:false, c:a.c});
+    scale(`${ap}.rv.nota`, "Como avalio o período", 10, "", "", a.c) +
+    lines(`${ap}.rv.conquistas`, "Destaques", 3, "#") +
+    lines(`${ap}.rv.mudar`, "O que vou mudar", 3) +
+    g2(inp(`${ap}.rv.palavra`, "O período em uma palavra"), inp(`${ap}.rv.intProx`, "Para o próximo período")), {open:false, c:a.c});
   return h;
 }
 
@@ -725,7 +724,7 @@ function vTrack(){
   });
   hb += `</table></div>`;
   hb += `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">✎ Editar lista de hábitos</summary><div style="padding-top:8px">${strList("settings.habits", "", "Nome do hábito")}</div></details>`;
-  hb += g2(ta(`${p}.habRef1`, "Qual hábito foi mais difícil? Por quê?", "", 2), ta(`${p}.habRef2`, "O que quero ajustar no próximo mês?", "", 2));
+  hb += g2(ta(`${p}.habRef1`, "Observações sobre os hábitos", "", 2), ta(`${p}.habRef2`, "Mudanças para o próximo mês", "", 2));
   h += card("Hábitos do mês", hb, {c:"var(--salvia)"});
   // sono
   const EC = ["#e6dccd","#c96f7e","#e07b4f","#d39a2f","#8fb08a","#6f9a7a"];
@@ -760,7 +759,7 @@ function vTrack(){
 function vFin(){
   const d = parse(ui.day), mk = mkey(d), p = `months.${mk}.fin`;
   const mes = fmt(d,{month:"long"});
-  let h = pnav("Como está meu dinheiro", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  let h = pnav("Finanças", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
   const exp = get(`${p}.exp`) || [];
   const total = exp.reduce((s,e)=>s+num(e.v),0), renda = num(get(`${p}.renda`));
   let s = `<div class="stat"><div><span class="lbl">Renda do mês</span><input type="number" inputmode="decimal" data-k="${p}.renda" data-rr="1" value="${val(p+".renda")}" placeholder="R$"></div><div><span class="lbl">Total gasto</span><b>${brl(total)}</b></div><div><span class="lbl">Sobra</span><b style="color:${renda-total<0?"var(--terra)":"var(--salvia)"}">${brl(renda-total)}</b></div></div>`;
@@ -784,23 +783,23 @@ function vFin(){
     cat += `<div class="row" style="justify-content:space-between"><span style="font-size:.9rem">${c}</span><span class="sum">${brl(real)} de <input type="number" inputmode="decimal" data-k="${p}.plan.${c}" data-rr="1" value="${val(`${p}.plan.${c}`)}" placeholder="planejado" style="width:90px;display:inline-block;padding:2px;font-size:14px"></span></div><div class="bar"><i class="${plan&&real>plan?"over":""}" style="width:${pct}%"></i></div>`;
   });
   h += card("Gastos por categoria", cat, {open:false, c:"var(--ocre)"});
-  h += card("Reflexão financeira",
-    g2(ta(`${p}.funcionando`, "O que está funcionando", "", 2), ta(`${p}.ajustes`, "Ajustes necessários", "", 2)) +
-    lines(`${p}.conquistas`, "Conquistas financeiras", 3, "#") +
-    box("ocre", ta(`${p}.vitoria`, "Vitória financeira deste mês", "Cada decisão consciente conta.", 2)), {open:false, c:"var(--ocre)"});
+  h += card("Balanço financeiro",
+    g2(ta(`${p}.funcionando`, "Pontos positivos", "", 2), ta(`${p}.ajustes`, "Onde posso economizar", "", 2)) +
+    lines(`${p}.conquistas`, "Metas de dinheiro", 3, "#") +
+    box("ocre", ta(`${p}.vitoria`, "Anotações do mês", "", 2)), {open:false, c:"var(--ocre)"});
   // 24h
   const hr = num(S.settings.hourly);
-  let b = `<p class="hint">Quer comprar algo? Anote aqui e espere 24 horas. Se responder SIM para as três perguntas, a compra é para você.</p>`;
-  b += `<div class="g2"><label class="f"><span>Produto</span><input type="text" id="b-n" placeholder="O que quero comprar"></label><label class="f"><span>Preço (R$)</span><input type="number" inputmode="decimal" id="b-p" placeholder="0,00"></label></div><button class="btn pri" data-act="addBuy">Começar as 24h</button>`;
-  b += `<div style="margin:14px 0 6px">${inp("settings.hourly", "Quanto vale 1 hora do seu trabalho (R$)", "Para calcular o custo em horas", "number", 'data-rr="1"')}</div>`;
+  let b = `<p class="hint">Deu vontade de comprar? Registre aqui, espere um dia e, depois, responda às perguntas com calma.</p>`;
+  b += `<div class="g2"><label class="f"><span>Produto</span><input type="text" id="b-n" placeholder="Produto"></label><label class="f"><span>Preço (R$)</span><input type="number" inputmode="decimal" id="b-p" placeholder="0,00"></label></div><button class="btn pri" data-act="addBuy">Registrar</button>`;
+  b += `<div style="margin:14px 0 6px">${inp("settings.hourly", "Quanto você ganha por hora (R$)", "Mostra o preço em horas de trabalho", "number", 'data-rr="1"')}</div>`;
   S.buy.forEach((it,i) => {
     const left = 24 - (Date.now() - it.ts) / 36e5;
     const all = it.q1 && it.q2 && it.q3;
-    const st = left > 0 ? `<span class="status wait">⏳ Faltam ${left>=1?Math.ceil(left)+" h":Math.ceil(left*60)+" min"}</span>` : all ? `<span class="status ok">✓ Pode comprar</span>` : `<span class="status no">Talvez não seja agora</span>`;
+    const st = left > 0 ? `<span class="status wait">⏳ Faltam ${left>=1?Math.ceil(left)+" h":Math.ceil(left*60)+" min"}</span>` : all ? `<span class="status ok">✓ Três sins: decisão tomada</span>` : `<span class="status no">Melhor esperar mais</span>`;
     b += `<div class="buy"><div class="top"><div><b>${esc(it.n)}</b><div class="sum">${it.p?brl(num(it.p)):""}${hr&&it.p?` · ≈ ${(num(it.p)/hr).toFixed(1).replace(".",",")} h de trabalho`:""}</div></div><button class="del" data-act="delBuy" data-i="${i}">×</button></div>
-      <div class="q">${[["q1","Eu realmente preciso disso?"],["q2","Vale o custo?"],["q3","Isso vai melhorar minha vida?"]].map(([q,t])=>`<label><input type="checkbox" data-k="buy.${i}.${q}" data-rr="1" ${it[q]?"checked":""}>${t}</label>`).join("")}</div>${st}</div>`;
+      <div class="q">${[["q1","Vou usar com frequência?"],["q2","Cabe no orçamento deste mês?"],["q3","Ainda quero depois de um dia?"]].map(([q,t])=>`<label><input type="checkbox" data-k="buy.${i}.${q}" data-rr="1" ${it[q]?"checked":""}>${t}</label>`).join("")}</div>${st}</div>`;
   });
-  h += card("Antes de comprar · regra das 24h", b, {open:false, c:"var(--rosa)"});
+  h += card("Pausa antes de comprar", b, {open:false, c:"var(--rosa)"});
   return h;
 }
 
@@ -844,7 +843,7 @@ function vConfig(){
      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="export">⬇ Baixar backup</button><button class="btn" data-act="copy">Copiar backup</button><button class="btn" data-act="import">⬆ Importar arquivo</button></div>
      <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Importar colando o texto</summary><textarea id="paste" rows="4" placeholder="Cole aqui o texto do backup" style="margin-top:8px;font-family:var(--sans);font-size:14px"></textarea><button class="btn sm" data-act="pasteImp" style="margin-top:6px">Importar</button></details>`, {open:false, c:"var(--salvia)"});
   h += card("Como usar",
-    `<div class="muted"><p><b>Hoje</b>: agenda do dia, foco, micro passos, hábitos, sono, medicação e revisão do fim do dia.</p><p><b>Semana</b>: intenção, tarefa principal de cada dia, refeições, lista de compras e revisão semanal.</p><p><b>Mês</b>: calendário, metas, foco e revisão do mês.</p><p><b>Áreas</b>: o seu ciclo e as 6 áreas da vida, com metas, check-ins e revisão.</p><p><b>Rastreadores</b>: o mês inteiro de hábitos, sono e medicação.</p><p><b>Finanças</b>: renda, gastos por categoria e a regra das 24h antes de comprar.</p><p><b>Agenda</b>: sua semana no Google Agenda e criação de eventos.</p><p>Tudo salva sozinho enquanto você digita, inclusive sem internet.</p></div>`, {open:false});
+    `<div class="muted"><p><b>Hoje</b>: agenda, prioridade, tarefas em etapas, hábitos, sono, medicação e fechamento do dia.</p><p><b>Semana</b>: rumo da semana, tarefa principal de cada dia, refeições, compras e balanço.</p><p><b>Mês</b>: calendário, objetivos, prioridades e balanço.</p><p><b>Áreas</b>: objetivos para um período e as 6 áreas da vida, com acompanhamento semanal.</p><p><b>Rastreadores</b>: o mês inteiro de hábitos, sono e medicação.</p><p><b>Finanças</b>: renda, gastos por categoria e uma pausa antes de comprar.</p><p><b>Agenda</b>: sua semana no Google Agenda e criação de eventos.</p><p>Tudo salva sozinho enquanto você digita, inclusive sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Remove todos os dados do planner, em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
   return h;
 }
