@@ -499,7 +499,7 @@ const LEMBRETES = [
 
 /* ================= COMPONENTES ================= */
 const card = (title, body, {open=true, c="", id=""}={}) =>
-  `<details class="card" ${open?"open":""} ${id?`data-id="${id}"`:""}><summary>${c?`<span class="dot" style="--c:${c}"></span>`:""}${title}</summary><div class="cb">${body}</div></details>`;
+  `<details class="card" ${id?`data-id="${id}"`:""}><summary>${c?`<span class="dot" style="--c:${c}"></span>`:""}${title}</summary><div class="cb">${body}</div></details>`;
 const inp = (p, label, ph="", type="text", extra="") =>
   `<label class="f">${label?`<span>${label}</span>`:""}<input type="${type}" data-k="${p}" value="${val(p)}" placeholder="${esc(ph)}" ${type==="number"?'inputmode="decimal"':""} ${extra}></label>`;
 const ta = (p, label, hint="", rows=3, ph="") =>
