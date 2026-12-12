@@ -238,6 +238,7 @@ function login(silent){
   try { localStorage.setItem(GK + "-st", st); } catch (e){}
   const q = { client_id:G.cid, redirect_uri:redirectUri(), response_type:"token", scope:SCOPES, include_granted_scopes:"true", state:st };
   if (silent) q.prompt = "none";
+  if (G.email) q.login_hint = G.email;
   location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams(q);
 }
 function handleRedirect(){
@@ -251,7 +252,7 @@ function handleRedirect(){
     G.tok = h.get("access_token"); G.exp = Date.now() + (+h.get("expires_in") || 3600) * 1000;
     G.connected = true; G.needLogin = false; G.err = ""; saveG();
   } else {
-    G.needLogin = true; G.err = h.get("error") || ""; saveG();
+    G.needLogin = true; G.err = h.get("error") || ""; G.silentAt = Date.now(); saveG();
   }
 }
 async function gapi(url, opts = {}){
@@ -282,7 +283,7 @@ async function upload(){
 async function sync(){
   if (!G.connected){ setSync("local"); return; }
   if (!navigator.onLine){ setSync("offline"); return; }
-  if (!tokenOK()){ G.needLogin = true; saveG(); setSync("off"); maybeRender(); return; }
+  if (!tokenOK()){ if (renew()) return; G.needLogin = true; saveG(); setSync("off"); maybeRender(); return; }
   if (syncing){ again = true; return; }
   syncing = true; setSync("busy");
   try {
@@ -299,27 +300,47 @@ async function sync(){
     dirty.clear();
     if (needUp) await upload();
     flush(); G.last = Date.now(); saveG(); setSync("ok");
+    if (!G.email) fetchEmail();
     if (changed) maybeRender();
   } catch (e){
-    if (e && e.auth){ setSync("off"); maybeRender(); }
+    if (e && e.auth){ if (!renew()){ setSync("off"); maybeRender(); } }
     else { if (e && e.status === 404) fileId = null; setSync("err"); }
   } finally {
     syncing = false;
     if (again){ again = false; schedulePush(); }
   }
 }
+/* Renova o acesso sozinho: ao abrir, ao voltar para o app ou quando a hora vence.
+   Nunca enquanto você digita, e sem repetir em seguida se o Google recusar. */
+function renew(){
+  if (!G.connected || tokenOK() || !navigator.onLine || editing()) return false;
+  const gap = G.needLogin ? 30 * 60000 : 2 * 60000;
+  if (Date.now() - (G.silentAt || 0) < gap) return false;
+  G.silentAt = Date.now(); saveG();
+  login(true);
+  return true;
+}
+async function fetchEmail(){
+  try { const r = await gapi(`${DRIVE}/about?fields=user(emailAddress)`); if (r && r.user && r.user.emailAddress){ G.email = r.user.emailAddress; saveG(); } } catch (e){}
+}
+let expT;
+function watchExpiry(){
+  clearTimeout(expT);
+  if (!tokenOK()) return;
+  expT = setTimeout(function tick(){
+    if (document.visibilityState !== "visible") return;
+    if (editing()) { expT = setTimeout(tick, 20000); return; }
+    renew();
+  }, Math.max(G.exp - Date.now() - 60000, 1000));
+}
 function maybeRender(){ if (editing()) pendingRender = true; else render(); }
 function startGoogle(){
   if (!G.connected){ setSync("local"); return; }
-  if (tokenOK()){ sync(); return; }
-  let tried = false; try { tried = sessionStorage.getItem(GK + "-silent") === "1"; } catch (e){}
-  if (navigator.onLine && !G.needLogin && !tried){
-    try { sessionStorage.setItem(GK + "-silent", "1"); } catch (e){}
-    login(true); return;
-  }
+  if (tokenOK()){ sync(); watchExpiry(); return; }
+  if (renew()) return;
   setSync(navigator.onLine ? "off" : "offline");
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tokenOK()) sync(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (tokenOK()){ sync(); watchExpiry(); } else renew(); });
 addEventListener("online", () => { if (tokenOK()) sync(); else setSync(G.connected ? "off" : "local"); });
 addEventListener("offline", () => { if (G.connected) setSync("offline"); });
 
