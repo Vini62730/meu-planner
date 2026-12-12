@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 
-<style>.modal{position:fixed;inset:0;background:rgba(40,32,26,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}.modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}.modal p{margin:0 0 16px;line-height:1.45}.modal .row{justify-content:flex-end}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}#st{font-size:.75rem;color:var(--faint);text-align:right}
+<style>.modal{position:fixed;inset:0;background:rgba(40,32,26,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}.modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}.modal p{margin:0 0 16px;line-height:1.45}.modal .row{justify-content:flex-end}#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}#st{font-size:.75rem;color:var(--faint);text-align:right}
 
 .evl{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #f0e8dc}
 .evl:last-child{border-bottom:0}.evl .t{width:62px;flex:none;font-size:.82rem;color:var(--soft)}
@@ -167,11 +167,71 @@ iframe.gcal{width:100%;height:620px;border:1px solid var(--line);border-radius:1
 #app textarea{line-height:34px;padding:2px 10px;background-image:repeating-linear-gradient(transparent,transparent 33px,#ece3d4 33px,#ece3d4 34px)}
 #app input[type=text]::placeholder,#app textarea::placeholder{font-family:var(--sans);font-style:normal;font-size:15px;letter-spacing:0}
 #app .stat input,#app .mini td input{font-family:var(--sans)}
+
+/* ===== navegação e painéis (v9) ===== */
+nav.tabs{display:none}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 20px));z-index:20;background:#fffdf9;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 24px rgba(47,42,38,.13);display:flex;padding:6px;gap:2px}
+nav.bottom button{flex:1;border:0;background:none;font:inherit;font-size:.68rem;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border-radius:16px;cursor:pointer}
+nav.bottom svg{width:22px;height:22px}
+nav.bottom button.on{background:var(--ink);color:#fff}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(47,42,38,.04)}
+.seg{display:flex;background:#ece4d6;border-radius:14px;padding:4px;gap:4px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;font:inherit;font-size:.86rem;color:var(--soft);padding:9px 10px;border-radius:11px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600}
+.hello{font-family:var(--serif);font-size:1.55rem;margin:4px 2px 12px}
+.wk-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;gap:8px}
+.wk-head h2{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0}
+.wk-nav{display:flex;align-items:center;gap:2px}
+.wk-nav button{border:0;background:none;font:inherit;color:var(--ink);padding:6px 9px;border-radius:10px;cursor:pointer;font-size:.9rem}
+.wk-nav button.arw{font-size:1.2rem}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.strip button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 0 12px;font:inherit;cursor:pointer;color:var(--ink);position:relative}
+.strip small{display:block;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.strip b{font-size:1.1rem;font-weight:600}
+.strip button.sel{background:var(--terra);border-color:var(--terra);color:#fff}.strip button.sel small{color:#fff}
+.strip button.today:not(.sel){border-color:var(--terra);color:var(--terra)}
+.strip button.has::after{content:"";position:absolute;bottom:5px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--salvia)}
+.strip button.sel.has::after{background:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.panel h3{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin:0 0 8px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.panel h3 b{color:var(--salvia);font-size:.85rem;letter-spacing:0}
+.prog{height:8px;background:#f1eadf;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--salvia);border-radius:8px}
+.hrow{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer;font-size:1rem;border-bottom:1px solid #f1eadf;user-select:none}.hrow:last-child{border-bottom:0}
+.hrow input{display:none}.hrow .ck{width:24px;height:24px;border-radius:50%;border:2px solid #cbbfae;flex:none;display:flex;align-items:center;justify-content:center}
+.hrow.on .ck{background:var(--salvia);border-color:var(--salvia)}.hrow.on .ck::after{content:"✓";color:#fff;font-size:14px;font-weight:700}
+.hrow.on .nm{color:var(--soft);text-decoration:line-through}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 16px}
+.tile{border:0;border-radius:18px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:var(--b,#f3ece1);min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tile svg{width:24px;height:24px}.tile b{font-weight:600;font-size:.95rem;display:block}.tile small{color:var(--soft);font-size:.75rem;overflow-wrap:anywhere}
+.habc{border:1.5px solid var(--c);background:var(--b);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.habc .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.habc .hd b{font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.habc .pc{background:var(--c);color:#fff;border-radius:10px;padding:2px 9px;font-size:.78rem;font-weight:700;flex:none}
+.dots{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.dots button{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--c);opacity:.2;cursor:pointer}
+.dots button.on{opacity:1}.dots button.td{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.dots button.fut{opacity:.08;cursor:default}
+.money{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
+.money .lbl{margin:0}.money .big{font-family:var(--serif);font-size:2rem;margin-top:6px;word-break:break-all}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mgrid .money{margin:0;padding:14px}.mgrid input{font-size:1.25rem;font-family:var(--serif);padding:4px 0 0}.mgrid b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-top:6px;word-break:break-all}
+.bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:600;font-size:1rem;background:var(--terra);color:#fff;cursor:pointer;margin-bottom:14px}
+.back{border:0;background:none;font:inherit;color:var(--soft);padding:4px 2px 8px;cursor:pointer;font-size:.95rem}
+.mais{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mais .tile{min-height:120px}
+.th-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.th-ck{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--soft);margin-top:8px;cursor:pointer}
+/* campos de texto: quebram a linha e crescem, sem rolagem lateral */
+#app textarea{overflow:hidden;resize:none;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+#app textarea.one{border:0;border-radius:0;padding:0 2px;min-height:34px;background-color:transparent;background-image:repeating-linear-gradient(transparent,transparent 33px,#e6dccd 33px,#e6dccd 34px)}
+#app textarea.one:focus{background-image:repeating-linear-gradient(transparent,transparent 33px,var(--roxo) 33px,var(--roxo) 34px)}
 </style>
 </head>
 <body>
 <header><h1>Meu <em>Planner</em></h1><span id="st">salvo neste aparelho</span><span id="saved" hidden></span></header><div id="toast"></div><div id="modal"></div>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
+<nav class="bottom" id="bnav" aria-label="Seções"></nav>
 <main id="app"></main>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -185,6 +245,7 @@ function defaults(){
   S.settings = Object.assign({ name:"", hourly:"", gcal:"", gmode:"WEEK", habits:["Beber água","Movimento","Leitura"], meds:[], lastBackup:"" }, S.settings||{});
   ["days","weeks","months","areas","ciclo"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
   if (!Array.isArray(S.buy)) S.buy = [];
+  if (!Array.isArray(S.therapy)) S.therapy = [];
   if (!S._t || typeof S._t !== "object") S._t = {};
 }
 defaults();
@@ -196,7 +257,7 @@ const COLS = { d:"days", w:"weeks", m:"months" };
 function chunkOf(p){
   const [a,b] = p.split(".");
   if ((a === "days" || a === "weeks" || a === "months") && b) return a[0] + "_" + b;
-  if (["settings","ciclo","areas","buy"].includes(a)) return a;
+  if (["settings","ciclo","areas","buy","therapy"].includes(a)) return a;
   return null;
 }
 function getChunk(k){ return k[1] === "_" ? S[COLS[k[0]]][k.slice(2)] : S[k]; }
@@ -206,7 +267,7 @@ function putChunk(k, v){
   else S[k] = v;
   defaults();
 }
-function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
+function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
 function allChunks(){ return chunksOf(S); }
 function markDirty(k){ if (!k) return; S._t[k] = Date.now(); dirty.add(k); schedulePush(); }
 function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(sync, 2500); }
@@ -473,10 +534,71 @@ const todayKey = () => dkey(new Date());
 
 /* ================= ESTADO DE TELA ================= */
 const TABS = [["hoje","Hoje"],["semana","Semana"],["mes","Mês"],["areas","Áreas"],["track","Rastreadores"],["fin","Finanças"],["agenda","Agenda"],["config","⚙︎ Ajustes"]];
-let ui = { view:"hoje", day: todayKey(), area:"trabalho" };
+let ui = { view:"hoje", day: todayKey(), area:"trabalho", seg:{} };
 try { Object.assign(ui, JSON.parse(localStorage.getItem(KEY+"-ui")) || {}); ui.day = todayKey(); } catch(e){}
-const saveUI = () => { try { localStorage.setItem(KEY+"-ui", JSON.stringify({view:ui.view, area:ui.area})); } catch(e){} };
+const saveUI = () => { try { localStorage.setItem(KEY+"-ui", JSON.stringify({view:ui.view, area:ui.area, seg:ui.seg})); } catch(e){} };
 
+
+const ICO = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  habit:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h13a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-1"/><path d="M6 6l9-3 1.5 3"/>',
+  more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  month:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/>',
+  areas:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>',
+  chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||""}</svg>`;
+const NAV = [["hoje","Hoje","home"],["semana","Semana","week"],["track","Hábitos","habit"],["fin","Finanças","wallet"],["mais","Mais","more"]];
+const UNDER_MAIS = ["mes","areas","agenda","config","terapia","mais"];
+function segBar(view, opts){
+  const cur = (ui.seg && ui.seg[view] && opts.some(o => o[0] === ui.seg[view])) ? ui.seg[view] : opts[0][0];
+  return { cur, html:`<div class="seg" role="tablist">${opts.map(([k,t]) => `<button role="tab" data-act="seg" data-view="${view}" data-v="${k}" class="${cur===k?"on":""}">${t}</button>`).join("")}</div>` };
+}
+function weekStrip(){
+  const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6), tk = todayKey();
+  const lab = `${mon.getDate()}${mon.getMonth()!==sun.getMonth()?" "+fmt(mon,{month:"short"}).replace(".",""):""} — ${sun.getDate()} de ${fmt(sun,{month:"short"}).replace(".","")}`;
+  let h = `<div class="wk-head"><h2>${lab}</h2><div class="wk-nav"><button class="arw" data-act="wk" data-s="-1" aria-label="Semana anterior">‹</button><button data-act="today">Hoje</button><button class="arw" data-act="wk" data-s="1" aria-label="Próxima semana">›</button></div></div><div class="strip">`;
+  for (let i = 0; i < 7; i++){
+    const dd = addDays(mon, i), k = dkey(dd);
+    h += `<button data-act="pickday" data-d="${k}" class="${k===ui.day?"sel":""} ${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}"><small>${fmt(dd,{weekday:"short"}).replace(".","").slice(0,3)}</small><b>${dd.getDate()}</b></button>`;
+  }
+  return h + `</div>`;
+}
+function weekProgress(){
+  const mon = monday(parse(ui.day)); let done = 0, total = 0;
+  const habs = S.settings.habits.map((n,i) => [n,i]).filter(([n]) => n && n.trim());
+  for (let i = 0; i < 7; i++){
+    const dd = addDays(mon, i), mk = mkey(dd), dn = dd.getDate(), k = dkey(dd);
+    habs.forEach(([,hi]) => { total++; if (get(`months.${mk}.hab.${hi}.${dn}`)) done++; });
+    for (let t = 0; t < 3; t++) if (get(`days.${k}.tk.${t}.t`)){ total++; if (get(`days.${k}.tk.${t}.d`)) done++; }
+  }
+  return { pct: total ? Math.round(done / total * 100) : 0, done, total };
+}
+const HC = [["#6f9a7a","#eef4ef"],["#4f8fc0","#e9f2f9"],["#d39a2f","#fbf3e2"],["#7a5ea8","#f2eef8"],["#e07b4f","#fcefe8"],["#c96f7e","#f9ecee"]];
+/* todo campo de texto vira uma caixa que quebra a linha e cresce */
+function autosize(el){ if (!el || el.tagName !== "TEXTAREA" || !el.offsetParent) return; el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; }
+function upgradeInputs(root){
+  root.querySelectorAll('input[type="text"]').forEach(inp => {
+    const ta = document.createElement("textarea");
+    for (const at of inp.attributes){ if (at.name !== "type" && at.name !== "value") ta.setAttribute(at.name, at.value); }
+    ta.rows = 1; ta.classList.add("one"); ta.value = inp.value;
+    inp.replaceWith(ta);
+  });
+  root.querySelectorAll("textarea").forEach(autosize);
+}
+document.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") autosize(e.target); });
+document.addEventListener("toggle", e => { if (e.target.tagName === "DETAILS") e.target.querySelectorAll("textarea").forEach(autosize); }, true);
+addEventListener("resize", () => document.querySelectorAll("#app textarea").forEach(autosize));
 const AREAS = [
   {id:"trabalho", n:"Trabalho", c:"var(--roxo)", ic:"💼", t:"Minha vida profissional", dims:["Organização","Prazos","Parcerias","Aprendizado","Satisfação"]},
   {id:"saude", n:"Saúde", c:"var(--salvia)", ic:"🌿", t:"Minha saúde", dims:["Dormir bem","Exercício","Comer bem","Consultas em dia","Ânimo"]},
@@ -546,14 +668,22 @@ function vHoje(){
   else if (!storageOK && syncState !== "wait" && syncState !== "busy") h += `<div class="banner err">⚠️ Não foi possível salvar neste navegador. Faça um backup em Ajustes antes de fechar.</div>`;
   else if (hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"Você ainda não fez nenhum backup.":`Último backup há ${lb} dias.`}</span><button class="btn sm" data-act="export">Fazer backup</button></div>`;
 
-  h += pnav(isToday ? "Hoje" : fmt(d,{weekday:"long"}), fmt(d,{day:"numeric",month:"long"}) + (isToday?"":` <button class="btn sm ghost" data-act="today">voltar a hoje</button>`));
-  if (S.settings.name && isToday) h += `<p class="hint" style="text-align:center;margin-top:-6px">${saudacao()}, ${esc(S.settings.name)}.</p>`;
-
-  h += card("Agenda do dia", `<div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div><button class="btn sm" data-act="newEv" data-d="${k}" style="margin-top:8px">+ novo evento</button>`, {c:"var(--azul)"});
+  h += `<div class="hello">${saudacao()}${S.settings.name ? ", " + esc(S.settings.name.trim()) : ""}</div>`;
+  h += weekStrip();
+  const wp = weekProgress();
+  h += `<div class="panel"><h3>Progresso da semana <b>${wp.pct}%</b></h3><div class="prog"><i style="width:${wp.pct}%"></i></div><p class="sum" style="margin:6px 0 0">${wp.total ? `${wp.done} de ${wp.total} hábitos e tarefas concluídos` : "Cadastre hábitos e tarefas para acompanhar"}</p></div>`;
+  const hb = S.settings.habits.map((n,i) => [n,i]).filter(([n]) => n && n.trim());
+  const hDone = hb.filter(([,i]) => get(`months.${mk}.hab.${i}.${dn}`)).length;
+  h += `<div class="panel"><h3>Hábitos ${isToday ? "de hoje" : "do dia"} <b>${hDone}/${hb.length}</b></h3>` + (hb.length ? hb.map(([n,i]) => { const hp = `months.${mk}.hab.${i}.${dn}`, on = !!get(hp); return `<label class="hrow ${on?"on":""}"><input type="checkbox" data-k="${hp}" data-rr="1" ${on?"checked":""}><span class="ck"></span><span class="nm">${esc(n)}</span></label>`; }).join("") : `<p class="muted" style="margin:0">Cadastre seus hábitos na aba <a href="#" data-act="tab" data-v="track">Hábitos</a>.</p>`) + `</div>`;
+  h += `<div class="panel"><h3>Agenda <button class="btn sm" data-act="newEv" data-d="${k}">+ evento</button></h3><div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div></div>`;
+  const T = [["foco","Prioridade","star","var(--roxo-l)"],["tarefas","Tarefas","list","var(--ocre-l)"],["sono","Sono e remédios","bed","var(--azul-l)"],["escolhas","Gratidão","heart","var(--rosa-l)"],["livre","Anotações","pen","var(--salvia-l)"],["fech","Fechamento","moon","var(--terra-l)"]];
+  const tDone = [0,1,2].filter(t => get(`${p}.tk.${t}.d`)).length, tAll = [0,1,2].filter(t => get(`${p}.tk.${t}.t`)).length;
+  const filled = { foco: get(`${p}.umaCoisa`), tarefas: tAll ? `${tDone} de ${tAll} concluídas` : "", sono: get(`months.${mk}.sleep.${dn}.h`) ? get(`months.${mk}.sleep.${dn}.h`) + " h de sono" : "", escolhas: get(`${p}.gratidao`) || get(`${p}.vitoria`), livre: get(`${p}.livre`), fech: get(`${p}.nota`) ? "nota " + get(`${p}.nota`) : "" };
+  h += `<div class="tiles">${T.map(([id,t,icn,b]) => { const f = filled[id]; const sub = f ? (String(f).length > 40 ? String(f).slice(0,40) + "…" : f) : "toque para abrir"; return `<button class="tile" style="--b:${b}" data-act="openc" data-v="${id}">${ic(icn)}<span><b>${t}</b><small>${esc(sub)}</small></span></button>`; }).join("")}</div>`;
   h += card("Foco do dia",
     inp(`${p}.palavra`, "Palavra do dia", "Uma palavra para hoje") +
     box("roxo", ta(`${p}.umaCoisa`, "⭐ Prioridade número um", "O que faria o dia valer a pena, mesmo que fosse a única coisa feita?", 2)) +
-    ta(`${p}.intencao`, "Como quero viver o dia", "", 2), {c:"var(--roxo)"});
+    ta(`${p}.intencao`, "Como quero viver o dia", "", 2), {c:"var(--roxo)", id:"foco"});
 
   let mp = box("ocre", inp(`${p}.mit`, "⭐ Tarefa principal", "")) +
     `<p class="hint">Divida a tarefa em etapas curtas. Comece pela mais fácil: depois que a primeira sai, as outras vêm.</p>`;
@@ -567,14 +697,10 @@ function vHoje(){
     mp += `</div>`;
   }
   mp += g2(ta(`${p}.ficou`, "Passa para amanhã", "", 2), ta(`${p}.conquista`, "O que saiu do papel", "", 2));
-  h += card("Tarefas em etapas", mp, {c:"var(--ocre)"});
+  h += card("Tarefas em etapas", mp, {c:"var(--ocre)", id:"tarefas"});
 
-  // rastreadores do dia
+  // sono e remédios do dia
   let tr = "";
-  const habs = S.settings.habits.filter(x => x && x.trim());
-  tr += `<span class="lbl">Hábitos</span>`;
-  tr += habs.length ? `<div class="chips" style="margin-bottom:14px">${S.settings.habits.map((n,i)=> n&&n.trim() ? (()=>{const hp=`months.${mk}.hab.${i}.${dn}`;return `<label class="chip ${get(hp)?"on":""}"><input type="checkbox" data-k="${hp}" ${get(hp)?"checked":""}>${get(hp)?"✓ ":""}${esc(n)}</label>`})() : "").join("")}</div>`
-    : `<p class="muted">Cadastre seus hábitos em <a href="#" data-act="tab" data-v="track">Rastreadores</a>.</p>`;
   tr += g2(inp(`months.${mk}.sleep.${dn}.h`, "Horas de sono", "ex.: 7.5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energia", 5, "baixa", "alta", "var(--salvia)"));
   const meds = S.settings.meds.filter(x => x && x.trim());
   if (meds.length){
@@ -584,13 +710,14 @@ function vHoje(){
     });
     tr += `</table>`;
   }
-  h += card("Rastreadores de hoje", tr, {c:"var(--salvia)"});
+  if (!meds.length) tr += `<p class="muted">Cadastre seus medicamentos em Hábitos → Medicação para marcar as doses aqui.</p>`;
+  h += card("Sono e remédios", tr, {c:"var(--azul)", id:"sono"});
 
   h += card("Escolhas e gratidão",
     lines(`${p}.naoVou`, "Hoje eu deixo de lado", 3, "✕") +
-    g2(ta(`${p}.vitoria`, "♡ Um bom momento", "", 2), ta(`${p}.gratidao`, "Sou grato por", "", 2)), {c:"var(--rosa)"});
+    g2(ta(`${p}.vitoria`, "♡ Um bom momento", "", 2), ta(`${p}.gratidao`, "Sou grato por", "", 2)), {c:"var(--rosa)", id:"escolhas"});
 
-  h += card("Espaço livre", ta(`${p}.livre`, "", "", 7, "Escreva o que quiser"), {open:false});
+  h += card("Anotações", ta(`${p}.livre`, "", "", 4, "Escreva o que quiser"), {c:"var(--salvia)", id:"livre"});
 
   h += card("Fechamento do dia",
     scale(`${p}.fechei`, "Energia ao fim do dia", 5, "esgotado", "disposto", "var(--terra)") +
@@ -599,7 +726,7 @@ function vHoje(){
     ta(`${p}.naoSaiu`, "O que me atrapalhou?", "Só registre, sem se cobrar.", 2) +
     box("terra", ta(`${p}.intAmanha`, "Amanhã eu quero", "", 2)) +
     lines(`${p}.boas`, "Três coisas que deram certo", 3, "#") +
-    scale(`${p}.nota`, "Como avalio o dia", 10, "", "", "var(--roxo)"), {open:false, c:"var(--terra)"});
+    scale(`${p}.nota`, "Como avalio o dia", 10, "", "", "var(--roxo)"), {c:"var(--terra)", id:"fech"});
 
   const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
   h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
@@ -610,9 +737,20 @@ function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" 
 function vSemana(){
   const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6), wk = isoWeek(d), p = `weeks.${wk}`;
   const title = `${mon.getDate()}${mon.getMonth()!==sun.getMonth()?" "+fmt(mon,{month:"short"}).replace(".",""):""} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`;
-  let h = pnav("Minha semana", title);
+  let h = `<div class="hello">Minha semana</div>` + weekStrip();
+  const sg = segBar("semana", [["plan","Planejar"],["dias","Dia a dia"],["ref","Refeições"],["bal","Balanço"]]);
+  h += sg.html;
+  if (sg.cur === "plan"){
   h += card("Rumo da semana",
     inp(`${p}.intencao`, "O que quero desta semana") + g2(inp(`${p}.palavra`, "Palavra da semana"), inp(`${p}.foco`, "Prioridade da semana")), {c:"var(--roxo)"});
+  h += card("Esvaziar a cabeça", ta(`${p}.dump`, "", "Liste tudo o que está pendente; depois decida o que entra na semana.", 5), {c:"var(--ocre)"});
+  h += card("Planejamento",
+    lines(`${p}.fixos`, "Compromissos fixos da semana", 4) +
+    scale(`${p}.energia`, "Como espero estar de energia", 5, "baixo", "alto", "var(--salvia)") +
+    ta(`${p}.autocuidado`, "Um tempo para mim", "", 2) +
+    g2(ta(`${p}.vitAnterior`, "O que trouxe da semana anterior", "", 2), ta(`${p}.melhorar`, "Onde quero avançar", "", 2)), {c:"var(--salvia)"});
+  }
+  if (sg.cur === "dias"){
   let dias = "";
   for (let i = 0; i < 7; i++){
     const dd = addDays(mon, i), k = dkey(dd), wd = fmt(dd,{weekday:"short"}).replace(".","");
@@ -620,13 +758,9 @@ function vSemana(){
       <div class="ln"><span class="mk" style="color:var(--ocre)">★</span><input type="text" data-k="${p}.d.${i}.mit" value="${val(`${p}.d.${i}.mit`)}" placeholder="Principal tarefa do dia"></div>
       <textarea data-k="${p}.d.${i}.n" rows="2" placeholder="Compromissos e anotações">${val(`${p}.d.${i}.n`)}</textarea></div>`;
   }
-  h += card("Dia a dia", dias, {c:"var(--ocre)"});
-  h += card("Esvaziar a cabeça", ta(`${p}.dump`, "", "Liste tudo o que está pendente; depois decida o que entra na semana.", 5), {open:false, c:"var(--ocre)"});
-  h += card("Planejamento",
-    lines(`${p}.fixos`, "Compromissos fixos da semana", 4) +
-    scale(`${p}.energia`, "Como espero estar de energia", 5, "baixo", "alto", "var(--salvia)") +
-    ta(`${p}.autocuidado`, "Um tempo para mim", "", 2) +
-    g2(ta(`${p}.vitAnterior`, "O que trouxe da semana anterior", "", 2), ta(`${p}.melhorar`, "Onde quero avançar", "", 2)), {open:false, c:"var(--salvia)"});
+  h += card("Tarefa principal de cada dia", dias, {c:"var(--ocre)"});
+  }
+  if (sg.cur === "ref"){
   // refeições
   const MEALS = [["c","Café da manhã"],["a","Almoço"],["j","Jantar"],["l","Lanches"]];
   let ref = `<p class="hint">Planejar as refeições poupa tempo e decisões durante a semana.</p>`;
@@ -636,6 +770,8 @@ function vSemana(){
   }
   h += card("Refeições da semana", ref, {open:false, c:"var(--terra)"});
   h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {open:false, c:"var(--terra)"});
+  }
+  if (sg.cur === "bal")
   h += card("Balanço da semana",
     `<p class="hint">Um olhar rápido para trás antes de começar a próxima.</p>` +
     g2(ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${p}.rv.conquista`, "Do que mais me orgulho?", "", 2)) +
@@ -651,6 +787,9 @@ function vMes(){
   const d = parse(ui.day), mk = mkey(d), p = `months.${mk}`;
   const mes = fmt(d,{month:"long"}); const Mes = mes.charAt(0).toUpperCase()+mes.slice(1);
   let h = pnav("Meu mês", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  const sg = segBar("mes", [["cal","Calendário"],["planos","Planos"],["bal","Balanço"]]);
+  h += sg.html;
+  if (sg.cur === "cal"){
   // calendário
   const first = new Date(d.getFullYear(), d.getMonth(), 1), off = first.getDay(), n = daysIn(d), tk = todayKey();
   let cal = `<div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
@@ -660,11 +799,13 @@ function vMes(){
     cal += `<button data-act="goday" data-d="${k}" class="${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}">${i}</button>`;
   }
   cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo indica dias com algo escrito.</p>`;
-  h += card("Calendário do mês", cal, {c:"var(--terra)"});
+  h += `<div class="panel">${cal}</div>`;
   let ev = `<div class="f">`;
   for (let i = 0; i < 6; i++) ev += `<div class="ln"><input type="number" data-k="${p}.ev.${i}.d" value="${val(`${p}.ev.${i}.d`)}" placeholder="dia" style="width:58px;flex:none" min="1" max="31"><input type="text" data-k="${p}.ev.${i}.t" value="${val(`${p}.ev.${i}.t`)}" placeholder="O que acontece neste dia"></div>`;
   ev += `</div>`;
   h += card("Datas do mês", ev, {open:false, c:"var(--terra)"});
+  }
+  if (sg.cur === "planos")
   h += card("Planos do mês",
     inp(`${p}.palavra`, "Palavra do mês", "Uma palavra para o mês") +
     lines(`${p}.metas`, "Objetivos do mês", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"]) +
@@ -674,6 +815,7 @@ function vMes(){
     `<span class="lbl">Cuidados do mês</span>` +
     g2(inp(`${p}.en.corpo`, "", "Saúde"), inp(`${p}.en.mente`, "", "Estudos")) + g2(inp(`${p}.en.rel`, "", "Pessoas"), inp(`${p}.en.desc`, "", "Pausas")) +
     g2(ta(`${p}.gratAntecipada`, "Como quero terminar o mês", "", 2), ta(`${p}.compromisso`, "Uma promessa para mim", "", 2)), {c:"var(--roxo)"});
+  if (sg.cur === "bal")
   h += card(`Balanço de ${Mes}`,
     g2(ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${p}.rv.naoCorreu`, "O que não saiu como planejei?", "", 2)) +
     g2(ta(`${p}.rv.energia`, "O que me fez bem?", "", 2), ta(`${p}.rv.diferente`, "O que vou mudar no próximo mês?", "", 2)) +
@@ -735,18 +877,29 @@ function vAreas(){
 function vTrack(){
   const d = parse(ui.day), mk = mkey(d), n = daysIn(d), p = `months.${mk}`;
   const mes = fmt(d,{month:"long"});
-  let h = pnav("Rastreadores", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
-  // hábitos
-  let hb = `<div class="scroll"><table class="hab"><tr><th class="n">Hábito</th>${Array.from({length:n},(_,i)=>{const wd=new Date(d.getFullYear(),d.getMonth(),i+1).getDay();return `<th class="${wd===0||wd===6?"wk":""}">${i+1}</th>`}).join("")}<th>%</th></tr>`;
-  S.settings.habits.forEach((name,i) => {
-    if (!name || !name.trim()) return;
-    let c = 0; const cells = Array.from({length:n},(_,j)=>{const on = get(`${p}.hab.${i}.${j+1}`); if (on) c++; return `<td><input type="checkbox" data-k="${p}.hab.${i}.${j+1}" data-hp="${i}" ${on?"checked":""}></td>`}).join("");
-    hb += `<tr><td class="n" title="${esc(name)}">${esc(name)}</td>${cells}<td class="pct" id="hp-${i}">${Math.round(c/n*100)}%</td></tr>`;
-  });
-  hb += `</table></div>`;
-  hb += `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">✎ Editar lista de hábitos</summary><div style="padding-top:8px">${strList("settings.habits", "", "Nome do hábito")}</div></details>`;
-  hb += g2(ta(`${p}.habRef1`, "Observações sobre os hábitos", "", 2), ta(`${p}.habRef2`, "Mudanças para o próximo mês", "", 2));
-  h += card("Hábitos do mês", hb, {c:"var(--salvia)"});
+  let h = pnav("Hábitos e saúde", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  const sg = segBar("track", [["hab","Hábitos"],["sono","Sono"],["med","Medicação"]]);
+  h += sg.html;
+  const tk = todayKey();
+  if (sg.cur === "hab"){
+    let ci = 0;
+    S.settings.habits.forEach((name,i) => {
+      if (!name || !name.trim()) return;
+      const [c,bg] = HC[ci++ % HC.length];
+      let cnt = 0, upto = 0, dots = "";
+      for (let j = 1; j <= n; j++){
+        const k = `${mk}-${pad(j)}`, on = !!get(`${p}.hab.${i}.${j}`), fut = k > tk;
+        if (on) cnt++; if (!fut) upto++;
+        dots += `<button data-act="hab" data-i="${i}" data-d="${j}" class="${on?"on":""} ${k===tk?"td":""} ${fut?"fut":""}" aria-label="Dia ${j}${on?", feito":""}" ${fut?"disabled":""}></button>`;
+      }
+      const pct = upto ? Math.round(cnt / upto * 100) : 0;
+      h += `<div class="habc" style="--c:${c};--b:${bg}"><div class="hd"><b>${esc(name)}</b><span class="pc">${pct}%</span></div><div class="dots">${dots}</div></div>`;
+    });
+    if (!S.settings.habits.some(x => x && x.trim())) h += `<p class="muted">Adicione seus hábitos abaixo.</p>`;
+    h += card("Editar meus hábitos", strList("settings.habits", "", "Nome do hábito"), {c:"var(--salvia)"});
+    h += card("Reflexões do mês", g2(ta(`${p}.habRef1`, "Observações sobre os hábitos", "", 2), ta(`${p}.habRef2`, "Mudanças para o próximo mês", "", 2)), {c:"var(--salvia)"});
+    return h;
+  }
   // sono
   const EC = ["#e6dccd","#c96f7e","#e07b4f","#d39a2f","#8fb08a","#6f9a7a"];
   let tot = 0, cnt = 0, sl = `<div class="bars">`;
@@ -760,7 +913,7 @@ function vTrack(){
   sl += `<p class="sum" style="margin:10px 0 4px">${cnt?`Média do mês: ${(tot/cnt).toFixed(1).replace(".",",")} h em ${cnt} noites registradas.`:"Registre seu sono na tela Hoje."}</p>`;
   let rows = ""; for (let i = 1; i <= n; i++) rows += `<tr><td>${i}</td><td><input type="number" step="0.5" inputmode="decimal" data-k="${p}.sleep.${i}.h" value="${val(`${p}.sleep.${i}.h`)}" placeholder="h"></td><td><select data-k="${p}.sleep.${i}.e">${["","1","2","3","4","5"].map(o=>`<option ${String(get(`${p}.sleep.${i}.e`)??"")===o?"selected":""}>${o}</option>`).join("")}</select></td></tr>`;
   sl += `<details><summary class="muted" style="cursor:pointer">✎ Editar registros do mês</summary><table class="mini"><tr><th>Dia</th><th>Horas</th><th>Energia</th></tr>${rows}</table><button class="btn sm" data-act="rerender" style="margin-top:8px">Atualizar gráfico</button></details>`;
-  h += card("Sono", sl, {c:"var(--azul)"});
+  if (sg.cur === "sono"){ h += `<div class="panel">${sl}</div>`; return h; }
   // medicação
   let md = strList("settings.meds", "Meus medicamentos", "Nome e dose");
   const meds = S.settings.meds.map((x,i)=>[x,i]).filter(([x])=>x&&x.trim());
@@ -773,7 +926,7 @@ function vTrack(){
     }
     md += `</table></div><p class="muted">Cada linha mostra manhã · tarde · noite. Marque as doses na tela Hoje.</p>`;
   } else md += `<p class="muted">Adicione seus medicamentos acima. Depois, marque as doses e horários na tela Hoje.</p>`;
-  h += card("Medicação", md, {open:false, c:"var(--roxo)"});
+  h += `<div class="panel">${md}</div>`;
   return h;
 }
 
@@ -783,12 +936,17 @@ function vFin(){
   let h = pnav("Finanças", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
   const exp = get(`${p}.exp`) || [];
   const total = exp.reduce((s,e)=>s+num(e.v),0), renda = num(get(`${p}.renda`));
-  let s = `<div class="stat"><div><span class="lbl">Renda do mês</span><input type="number" inputmode="decimal" data-k="${p}.renda" data-rr="1" value="${val(p+".renda")}" placeholder="R$"></div><div><span class="lbl">Total gasto</span><b>${brl(total)}</b></div><div><span class="lbl">Sobra</span><b style="color:${renda-total<0?"var(--terra)":"var(--salvia)"}">${brl(renda-total)}</b></div></div>`;
-  h += card("Resumo", s, {c:"var(--ocre)"});
+  const sg = segBar("fin", [["res","Resumo"],["gastos","Gastos"],["pausa","Antes de comprar"],["bal","Balanço"]]);
+  h += sg.html;
+  if (sg.cur === "res"){
+    h += `<div class="money"><span class="lbl">Sobra do mês</span><div class="big" style="color:${renda-total<0?"var(--terra)":"var(--ink)"}">${brl(renda-total)}</div></div>`;
+    h += `<div class="mgrid"><div class="money"><span class="lbl" style="color:var(--salvia)">↑ Entrou</span><input type="number" inputmode="decimal" data-k="${p}.renda" data-rr="1" value="${val(p+".renda")}" placeholder="R$ 0,00"></div><div class="money"><span class="lbl" style="color:var(--terra)">↓ Saiu</span><b>${brl(total)}</b></div></div>`;
+    h += `<button class="bigbtn" data-act="addGasto">+ Gasto</button>`;
+  }
   let f = `<div class="g2"><label class="f"><span>Data</span><input type="date" id="fx-d" value="${ui.day}"></label><label class="f"><span>Valor (R$)</span><input type="number" inputmode="decimal" id="fx-v" placeholder="0,00"></label></div>
     <label class="f"><span>Descrição</span><input type="text" id="fx-desc" placeholder="Ex.: mercado"></label>
     <label class="f"><span>Categoria</span><select id="fx-c">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
-    <button class="btn pri" data-act="addExp">Registrar gasto</button>`;
+    <button class="bigbtn" data-act="addExp" style="margin:0">Registrar gasto</button>`;
   if (exp.length){
     f += `<table class="mini" style="margin-top:14px"><tr><th>Data</th><th>Descrição</th><th class="r">Valor</th><th></th></tr>`;
     exp.map((e,i)=>[e,i]).sort((a,b)=>String(b[0].d).localeCompare(String(a[0].d))).forEach(([e,i]) => {
@@ -796,14 +954,15 @@ function vFin(){
     });
     f += `</table>`;
   }
-  h += card("Registrar gastos", f, {c:"var(--ocre)"});
+  if (sg.cur === "gastos") h += `<div class="panel">${f}</div>`;
   let cat = `<p class="hint">Coloque quanto planeja gastar em cada categoria e compare com o real.</p>`;
   CATS.forEach(c => {
     const real = exp.filter(e=>e.cat===c).reduce((s,e)=>s+num(e.v),0), plan = num(get(`${p}.plan.${c}`));
     const pct = plan ? Math.min(real/plan*100, 100) : (real ? 100 : 0);
     cat += `<div class="row" style="justify-content:space-between"><span style="font-size:.9rem">${c}</span><span class="sum">${brl(real)} de <input type="number" inputmode="decimal" data-k="${p}.plan.${c}" data-rr="1" value="${val(`${p}.plan.${c}`)}" placeholder="planejado" style="width:90px;display:inline-block;padding:2px;font-size:14px"></span></div><div class="bar"><i class="${plan&&real>plan?"over":""}" style="width:${pct}%"></i></div>`;
   });
-  h += card("Gastos por categoria", cat, {open:false, c:"var(--ocre)"});
+  if (sg.cur === "res") h += card("Gastos por categoria", cat, {c:"var(--ocre)"});
+  if (sg.cur === "bal")
   h += card("Balanço financeiro",
     g2(ta(`${p}.funcionando`, "Pontos positivos", "", 2), ta(`${p}.ajustes`, "Onde posso economizar", "", 2)) +
     lines(`${p}.conquistas`, "Metas de dinheiro", 3, "#") +
@@ -820,7 +979,7 @@ function vFin(){
     b += `<div class="buy"><div class="top"><div><b>${esc(it.n)}</b><div class="sum">${it.p?brl(num(it.p)):""}${hr&&it.p?` · ≈ ${(num(it.p)/hr).toFixed(1).replace(".",",")} h de trabalho`:""}</div></div><button class="del" data-act="delBuy" data-i="${i}">×</button></div>
       <div class="q">${[["q1","Vou usar com frequência?"],["q2","Cabe no orçamento deste mês?"],["q3","Ainda quero depois de um dia?"]].map(([q,t])=>`<label><input type="checkbox" data-k="buy.${i}.${q}" data-rr="1" ${it[q]?"checked":""}>${t}</label>`).join("")}</div>${st}</div>`;
   });
-  h += card("Pausa antes de comprar", b, {open:false, c:"var(--rosa)"});
+  if (sg.cur === "pausa") h += `<div class="panel">${b}</div>`;
   return h;
 }
 
@@ -869,21 +1028,49 @@ function vConfig(){
   return h;
 }
 
+function vMais(){
+  const M = [["mes","Meu mês","month","var(--terra-l)","calendário, planos e balanço"],["areas","Áreas da vida","areas","var(--roxo-l)","objetivos de cada área"],["terapia","Ideias para terapia","chat","var(--rosa-l)","o que levar para a sessão"],["agenda","Agenda","clock","var(--azul-l)","sua semana no Google"],["config","Ajustes","gear","var(--salvia-l)","conta, backup e mais"]];
+  return `<div class="hello">Mais</div><div class="mais">${M.map(([v,t,icn,b,sub]) => `<button class="tile" style="--b:${b}" data-act="tab" data-v="${v}">${ic(icn)}<span><b>${t}</b><small>${sub}</small></span></button>`).join("")}</div>`;
+}
+function vTerapia(){
+  let h = `<div class="hello">Ideias para terapia</div><p class="hint" style="margin:-6px 2px 12px">Anote durante a semana o que quer levar para a próxima sessão.</p>`;
+  h += `<div class="panel"><textarea id="th-new" class="one" rows="1" placeholder="O que quero conversar…"></textarea><button class="bigbtn" data-act="thAdd" style="margin:12px 0 0">+ Adicionar ideia</button></div>`;
+  const pend = S.therapy.filter(x => x && !x.d).length, feitos = S.therapy.filter(x => x && x.d).length;
+  const sg = segBar("terapia", [["pend",`Para conversar · ${pend}`],["feito",`Já conversados · ${feitos}`]]);
+  h += sg.html;
+  const items = S.therapy.map((it,i) => [it,i]).filter(([it]) => it && (sg.cur === "feito" ? it.d : !it.d)).sort((a,b) => (b[0].ts||0) - (a[0].ts||0));
+  if (!items.length) h += `<p class="muted" style="text-align:center;margin:20px 0">${sg.cur === "feito" ? "Os temas marcados como conversados aparecem aqui." : "Nenhuma ideia anotada por enquanto."}</p>`;
+  items.forEach(([it,i]) => {
+    const dt = it.ts ? new Date(it.ts).toLocaleDateString("pt-BR", { day:"numeric", month:"short" }) : "";
+    h += `<div class="panel"><div class="th-top"><span class="sum">${esc(dt)}</span><button class="del" data-act="thDel" data-i="${i}" aria-label="Apagar">×</button></div>
+      <textarea class="one" rows="1" data-k="therapy.${i}.t">${esc(it.t)}</textarea>
+      ${it.d ? `<label class="f" style="margin:10px 0 0"><span>O que ficou da conversa</span><textarea rows="2" data-k="therapy.${i}.n">${esc(it.n || "")}</textarea></label>` : ""}
+      <label class="th-ck"><input type="checkbox" data-k="therapy.${i}.d" data-rr="1" ${it.d ? "checked" : ""}> Já conversei sobre isso</label></div>`;
+  });
+  return h;
+}
+
 /* ================= RENDER ================= */
-const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, areas:vAreas, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig };
+const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, areas:vAreas, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig, mais:vMais, terapia:vTerapia };
 function render(keepScroll=true){
   const y = scrollY;
   // lembra quais cards estão abertos/fechados
   const openState = {};
   document.querySelectorAll("#app details.card").forEach((el,i) => openState[i] = el.open);
-  const sameView = render._last === ui.view + ui.day + ui.area;
-  document.getElementById("tabs").innerHTML = TABS.map(([k,t]) => `<button data-act="tab" data-v="${k}" class="${ui.view===k?"on":""}">${t}</button>`).join("");
-  document.getElementById("app").innerHTML = (VIEWS[ui.view] || vHoje)();
+  const segKey = JSON.stringify(ui.seg || {});
+  const sameView = render._last === ui.view + ui.day + ui.area + segKey;
+  const navOn = UNDER_MAIS.includes(ui.view) ? "mais" : ui.view;
+  document.getElementById("bnav").innerHTML = NAV.map(([k,t,icn]) => `<button data-act="tab" data-v="${k}" class="${navOn===k?"on":""}" aria-label="${t}">${ic(icn)}<span>${t}</span></button>`).join("");
+  const back = (UNDER_MAIS.includes(ui.view) && ui.view !== "mais") ? `<button class="back" data-act="tab" data-v="mais">‹ Mais</button>` : "";
+  const app = document.getElementById("app");
+  app.innerHTML = back + (VIEWS[ui.view] || vHoje)();
+  const cards = app.querySelectorAll("details.card");
+  if (!sameView && ui.view !== "hoje" && cards.length === 1) cards[0].open = true;
   if (sameView) document.querySelectorAll("#app details.card").forEach((el,i) => { if (i in openState) el.open = openState[i]; });
-  render._last = ui.view + ui.day + ui.area;
+  render._last = ui.view + ui.day + ui.area + segKey;
+  upgradeInputs(app);
   if (keepScroll) scrollTo(0, y);
   fillEvents();
-  const t = document.querySelector("#tabs .on"); if (t && t.scrollIntoView) t.scrollIntoView({block:"nearest", inline:"nearest"});
 }
 
 /* ================= EVENTOS ================= */
@@ -964,6 +1151,14 @@ document.addEventListener("click", e => {
       });
       break;
     case "rerender": render(); break;
+    case "seg": ui.seg = ui.seg || {}; ui.seg[a.dataset.view] = a.dataset.v; saveUI(); render(); break;
+    case "wk": ui.day = dkey(addDays(d, 7 * (+a.dataset.s))); render(false); break;
+    case "pickday": ui.day = a.dataset.d; if (ui.view !== "hoje"){ ui.view = "hoje"; saveUI(); scrollTo(0,0); } render(); break;
+    case "openc": { const c = document.querySelector(`#app details.card[data-id="${a.dataset.v}"]`); if (c){ c.open = true; c.querySelectorAll("textarea").forEach(autosize); c.scrollIntoView({behavior:"smooth", block:"start"}); } break; }
+    case "hab": { const pth = `months.${mkey(d)}.hab.${a.dataset.i}.${a.dataset.d}`; set(pth, !get(pth)); render(); break; }
+    case "addGasto": ui.seg = ui.seg || {}; ui.seg.fin = "gastos"; saveUI(); render(false); { const v = document.getElementById("fx-v"); if (v) v.focus(); } break;
+    case "thAdd": { const el = document.getElementById("th-new"); const t = el ? el.value.trim() : ""; if (!t){ if (el) el.focus(); break; } S.therapy.push({ t, ts:Date.now(), d:false }); save(); markDirty("therapy"); ui.seg = ui.seg || {}; ui.seg.terapia = "pend"; render(); toast("Ideia anotada."); break; }
+    case "thDel": { const i = +a.dataset.i; ask("Apagar esta ideia?", "Apagar").then(ok => { if (!ok) return; S.therapy.splice(i, 1); save(); markDirty("therapy"); render(); }); break; }
     case "login": login(false); break;
     case "logout": ask("Desconectar a conta Google deste aparelho? Seus dados continuam salvos aqui e no Drive.", "Desconectar").then(ok => { if (!ok) return; G.tok = ""; G.connected = false; G.needLogin = false; saveG(); fileId = null; cals = null; setSync("local"); render(); }); break;
     case "saveCid": { const v = (document.getElementById("cid").value || "").trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { toast("Esse não parece um Client ID do Google. Ele termina em .apps.googleusercontent.com"); break; } G.cid = v; G.err = ""; saveG(); toast("Client ID salvo. Agora toque em Conectar."); break; }
