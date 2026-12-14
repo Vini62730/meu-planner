@@ -226,6 +226,35 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke
 #app textarea{overflow:hidden;resize:none;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 #app textarea.one{border:0;border-radius:0;padding:0 2px;min-height:34px;background-color:transparent;background-image:repeating-linear-gradient(transparent,transparent 33px,#e6dccd 33px,#e6dccd 34px)}
 #app textarea.one:focus{background-image:repeating-linear-gradient(transparent,transparent 33px,var(--roxo) 33px,var(--roxo) 34px)}
+
+/* ===== tarefas e remédios (v10) ===== */
+.trow{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f1eadf}
+.trow:last-of-type{border-bottom:0}
+.trow .ck,.srow .ck{width:24px;height:24px;border-radius:50%;border:2px solid #cbbfae;flex:none;display:flex;align-items:center;justify-content:center;background:none;padding:0;margin-top:5px;cursor:pointer}
+.srow .ck{width:19px;height:19px}
+.trow.on>.ck,.srow.on .ck{background:var(--salvia);border-color:var(--salvia)}
+.trow.on>.ck::after,.srow.on .ck::after{content:"✓";color:#fff;font-size:13px;font-weight:700}
+.trow .tt{flex:1;min-width:0}
+.trow.on>.tt>textarea{color:var(--soft);text-decoration:line-through}
+.trow small,.srow small{display:block;font-size:.72rem;color:var(--faint);margin-top:1px}
+.trow.mv{opacity:.55}.trow.mv .ck{border-style:dashed}
+.trow .tact{display:flex;flex-direction:column;flex:none}
+.steps{margin:4px 0 2px;padding-left:4px;border-left:2px solid #f1eadf}
+.srow{display:flex;gap:8px;align-items:flex-start}
+.srow.on textarea{color:var(--soft);text-decoration:line-through}
+.tadd{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.tadd textarea{flex:1}
+div.hrow{cursor:pointer}
+.hrow small.at{margin-left:auto;font-size:.75rem;color:var(--faint);flex:none}
+.medc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.medc.off{opacity:.6}
+.medc .times{font-size:.82rem;color:var(--soft);margin:2px 0 8px}
+.medc .g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.arow{border-top:1px solid #f1eadf;padding:12px 0 4px}.arow:first-child{border-top:0;padding-top:0}
+.arow b{font-family:var(--serif);font-weight:400;font-size:1.1rem;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.calrow{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.92rem}
+.calrow .c{width:12px;height:12px;border-radius:50%;flex:none}
+.calrow span.n{flex:1;min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -362,10 +391,12 @@ async function sync(){
     if (needUp) await upload();
     flush(); G.last = Date.now(); saveG(); setSync("ok");
     if (!G.email) fetchEmail();
+    maybeCarry();
     if (changed) maybeRender();
   } catch (e){
     if (e && e.auth){ if (!renew()){ setSync("off"); maybeRender(); } }
     else { if (e && e.status === 404) fileId = null; setSync("err"); }
+    maybeCarry();
   } finally {
     syncing = false;
     if (again){ again = false; schedulePush(); }
@@ -396,38 +427,48 @@ function watchExpiry(){
 }
 function maybeRender(){ if (editing()) pendingRender = true; else render(); }
 function startGoogle(){
-  if (!G.connected){ setSync("local"); return; }
-  if (tokenOK()){ sync(); watchExpiry(); return; }
+  if (!G.connected){ setSync("local"); maybeCarry(); return; }
+  if (tokenOK()){ sync(); watchExpiry(); setTimeout(maybeCarry, 15000); return; }
   if (renew()) return;
-  setSync(navigator.onLine ? "off" : "offline");
+  setSync(navigator.onLine ? "off" : "offline"); maybeCarry();
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (tokenOK()){ sync(); watchExpiry(); } else renew(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (carriedFor && carriedFor !== todayKey()){ ui.day = todayKey(); if (!G.connected || !tokenOK()) maybeCarry(); } if (tokenOK()){ sync(); watchExpiry(); } else renew(); });
 addEventListener("online", () => { if (tokenOK()) sync(); else setSync(G.connected ? "off" : "local"); });
 addEventListener("offline", () => { if (G.connected) setSync("offline"); });
 
 /* --- Google Agenda --- */
 const CAL = "https://www.googleapis.com/calendar/v3";
-let cals = null; const evCache = {};
-async function getCals(){
-  if (cals) return cals;
-  const r = await gapi(`${CAL}/users/me/calendarList?minAccessRole=reader&fields=items(id,summary,backgroundColor,selected,primary)`);
-  cals = (r.items || []).filter(c => c.selected || c.primary);
+let cals = null, calsAt = 0, calErr = 0; const evCache = {};
+async function getCals(force){
+  if (cals && !force && Date.now() - calsAt < 600000) return cals;
+  const r = await gapi(`${CAL}/users/me/calendarList?minAccessRole=reader&showHidden=false&maxResults=250&fields=items(id,summary,summaryOverride,backgroundColor,primary,hidden)`);
+  cals = (r.items || []).filter(c => !c.hidden); calsAt = Date.now();
   return cals;
 }
+const calOn = c => !(S.settings.calOff || []).includes(c.id);
 const evStart = e => e.start.dateTime ? new Date(e.start.dateTime) : parse(e.start.date);
 async function loadEvents(fromKey, days){
   const k = fromKey + "|" + days, c = evCache[k];
   if (c && Date.now() - c.t < 120000) return c.data;
   const from = parse(fromKey), to = addDays(from, days), out = [];
-  const cs = await getCals();
-  await Promise.all(cs.map(async cl => {
-    const r = await gapi(`${CAL}/calendars/${encodeURIComponent(cl.id)}/events?` + new URLSearchParams({ timeMin:from.toISOString(), timeMax:to.toISOString(), singleEvents:"true", orderBy:"startTime", maxResults:"250", fields:"items(id,summary,start,end,htmlLink,location)" }));
-    (r.items || []).forEach(e => out.push(Object.assign({ color:cl.backgroundColor || "#4f8fc0" }, e)));
+  const cs = (await getCals()).filter(calOn);
+  calErr = 0;
+  const res = await Promise.allSettled(cs.map(async cl => {
+    let token = "";
+    do {
+      const q = { timeMin:from.toISOString(), timeMax:to.toISOString(), singleEvents:"true", orderBy:"startTime", maxResults:"250", fields:"nextPageToken,items(id,status,summary,start,end,htmlLink,location)" };
+      if (token) q.pageToken = token;
+      const r = await gapi(`${CAL}/calendars/${encodeURIComponent(cl.id)}/events?` + new URLSearchParams(q));
+      (r.items || []).forEach(e => { if (e.status !== "cancelled" && e.start) out.push(Object.assign({ color:cl.backgroundColor || "#4f8fc0", cal:cl.summaryOverride || cl.summary }, e)); });
+      token = r.nextPageToken || "";
+    } while (token);
   }));
+  res.forEach(r => { if (r.status === "rejected"){ if (r.reason && r.reason.auth) throw r.reason; calErr++; } });
   out.sort((a,b) => evStart(a) - evStart(b));
   evCache[k] = { t:Date.now(), data:out };
   return out;
 }
+const evEnd = e => e.end ? (e.end.dateTime ? new Date(e.end.dateTime) : parse(e.end.date)) : new Date(evStart(e).getTime() + 1);
 function evRow(e){
   const t = e.start.dateTime ? new Date(e.start.dateTime).toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" }) : "dia todo";
   const title = esc(e.summary || "(sem título)");
@@ -444,15 +485,19 @@ async function fillEvents(){
   try {
     const evs = await loadEvents(from, days);
     if (!document.body.contains(box)) return;
-    if (days === 1){ box.innerHTML = evs.length ? evs.map(evRow).join("") : `<p class="muted">Nenhum compromisso neste dia.</p>`; return; }
+    const warn = calErr ? `<p class="sum" style="margin:6px 0 0">${calErr === 1 ? "Um calendário não respondeu" : calErr + " calendários não responderam"}. Toque em ↻ para tentar de novo.</p>` : "";
+    if (days === 1){ box.innerHTML = (evs.length ? evs.map(evRow).join("") : `<p class="muted">Nenhum compromisso neste dia.</p>`) + warn; return; }
     let h = "";
     for (let i = 0; i < days; i++){
       const d = addDays(parse(from), i), k = dkey(d);
-      const list = evs.filter(e => dkey(evStart(e)) === k);
+      const ds = parse(k), de = addDays(ds, 1);
+      const list = evs.filter(e => evStart(e) < de && evEnd(e) > ds);
       const wd = fmt(d, { weekday:"long", day:"numeric" });
       h += `<div class="evd">${wd.charAt(0).toUpperCase() + wd.slice(1)}</div>` + (list.length ? list.map(evRow).join("") : `<p class="sum" style="margin:2px 0 6px">livre</p>`);
     }
-    box.innerHTML = h;
+    box.innerHTML = h + warn;
+    const cl = document.getElementById("calbox");
+    if (cl) cl.innerHTML = (cals || []).map(c => { const color = /^#[0-9a-f]{3,8}$/i.test(c.backgroundColor || "") ? c.backgroundColor : "#4f8fc0"; const nEv = evs.filter(e => e.cal === (c.summaryOverride || c.summary)).length; return `<label class="calrow"><input type="checkbox" data-cal="${esc(c.id)}" ${calOn(c) ? "checked" : ""}><span class="c" style="background:${color}"></span><span class="n">${esc(c.summaryOverride || c.summary || c.id)}${c.primary ? " (principal)" : ""}</span><span class="sum">${calOn(c) ? nEv + " nesta semana" : "oculto"}</span></label>`; }).join("") || `<p class="muted">Nenhum calendário encontrado.</p>`;
   } catch (e){
     box.innerHTML = e && e.auth ? `<p class="muted">A conexão com o Google expirou. <a href="#" data-act="login">Reconectar</a></p>` : `<p class="muted">Não foi possível carregar a agenda agora.</p>`;
   }
@@ -580,9 +625,60 @@ function weekProgress(){
   for (let i = 0; i < 7; i++){
     const dd = addDays(mon, i), mk = mkey(dd), dn = dd.getDate(), k = dkey(dd);
     habs.forEach(([,hi]) => { total++; if (get(`months.${mk}.hab.${hi}.${dn}`)) done++; });
-    for (let t = 0; t < 3; t++) if (get(`days.${k}.tk.${t}.t`)){ total++; if (get(`days.${k}.tk.${t}.d`)) done++; }
+    getTasks(k).forEach(x => { if (x.mv || !x.t) return; total++; if (x.d) done++; });
   }
   return { pct: total ? Math.round(done / total * 100) : 0, done, total };
+}
+/* --- tarefas: lista livre, com etapas opcionais e passagem automática para o dia seguinte --- */
+const fmtShort = k => k ? k.slice(8,10) + "/" + k.slice(5,7) : "";
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+function getTasks(k){
+  const day = S.days[k]; if (!day) return [];
+  if (Array.isArray(day.tasks)) return day.tasks;
+  const out = [];
+  for (let t = 0; t < 3; t++){
+    const x = day.tk && day.tk[t];
+    if (x && x.t && String(x.t).trim()) out.push({ id:k + "-" + t, t:x.t, d:!!x.d, s:Object.values(x.s || {}).filter(z => z && z.t).map(z => ({ t:z.t, d:!!z.d })) });
+  }
+  return out;
+}
+function editTasks(k, fn){
+  const arr = getTasks(k).map(x => Object.assign({}, x, { s:(x.s || []).map(z => Object.assign({}, z)) }));
+  fn(arr); set(`days.${k}.tasks`, arr);
+}
+let carriedFor = "";
+function carryOver(){
+  const tk = todayKey(), lim = dkey(addDays(new Date(), -60)); let moved = [];
+  Object.keys(S.days).filter(k => k < tk && k >= lim).sort().forEach(k => {
+    const pend = getTasks(k).filter(x => !x.d && !x.mv && x.t && String(x.t).trim());
+    if (!pend.length) return;
+    editTasks(k, arr => arr.forEach(x => { if (!x.d && !x.mv && x.t && String(x.t).trim()){ moved.push({ id:x.id, t:x.t, d:false, s:(x.s || []).map(z => Object.assign({}, z)), from:x.from || k }); x.mv = tk; } }));
+  });
+  if (moved.length) editTasks(tk, arr => moved.forEach(m => { if (!arr.some(c => c.id === m.id)) arr.push(m); }));
+  return moved.length;
+}
+function maybeCarry(){
+  const t = todayKey(); if (carriedFor === t) return;
+  carriedFor = t;
+  const n = carryOver();
+  if (n){ toast(n === 1 ? "1 tarefa pendente passou para hoje." : `${n} tarefas pendentes passaram para hoje.`); maybeRender(); }
+}
+/* --- remédios: repetem todo dia no mesmo intervalo, até você encerrar --- */
+function medList(){
+  if (!Array.isArray(S.settings.medsV2)) S.settings.medsV2 = (S.settings.meds || []).filter(x => x && String(x).trim()).map((n,i) => ({ id:"old" + i, n, first:"08:00", every:24, from:"2000-01-01", to:"" }));
+  return S.settings.medsV2;
+}
+function medTimes(m){
+  const every = +m.every || 24, [hh,mm] = String(m.first || "08:00").split(":").map(Number), start = (hh || 0) * 60 + (mm || 0);
+  if (every >= 24) return [pad(hh || 0) + ":" + pad(mm || 0)];
+  const out = []; for (let x = start; x < start + 1440; x += every * 60){ const v = x % 1440; out.push(pad(Math.floor(v / 60)) + ":" + pad(v % 60)); }
+  return out.sort();
+}
+const medActive = (m, k) => (!m.from || m.from <= k) && (!m.to || k <= m.to);
+function dosesFor(k){
+  const out = [];
+  medList().forEach(m => { if (medActive(m, k)) medTimes(m).forEach(tm => out.push({ m, tm, key:tm.replace(":", "") })); });
+  return out.sort((a,b) => a.tm.localeCompare(b.tm));
 }
 const HC = [["#6f9a7a","#eef4ef"],["#4f8fc0","#e9f2f9"],["#d39a2f","#fbf3e2"],["#7a5ea8","#f2eef8"],["#e07b4f","#fcefe8"],["#c96f7e","#f9ecee"]];
 /* todo campo de texto vira uma caixa que quebra a linha e cresce */
@@ -661,72 +757,55 @@ function vHoje(){
   const d = parse(ui.day), k = ui.day, p = `days.${k}`, mk = mkey(d), dn = d.getDate();
   const isToday = k === todayKey();
   let h = "";
-  // backup lembrete
   const lb = S.settings.lastBackup ? Math.floor((Date.now() - new Date(S.settings.lastBackup)) / 864e5) : null;
   if (G.connected && G.needLogin && !tokenOK()) h += `<div class="banner"><span>Sua conexão com o Google expirou.</span><button class="btn sm" data-act="login">Reconectar</button></div>`;
-  if (syncState === "ok") {}
-  else if (!storageOK && syncState !== "wait" && syncState !== "busy") h += `<div class="banner err">⚠️ Não foi possível salvar neste navegador. Faça um backup em Ajustes antes de fechar.</div>`;
-  else if (hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"Você ainda não fez nenhum backup.":`Último backup há ${lb} dias.`}</span><button class="btn sm" data-act="export">Fazer backup</button></div>`;
+  else if (!G.connected && !storageOK) h += `<div class="banner err">⚠️ Não foi possível salvar neste navegador. Faça um backup em Ajustes antes de fechar.</div>`;
+  else if (!G.connected && hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"Você ainda não fez nenhum backup.":`Último backup há ${lb} dias.`}</span><button class="btn sm" data-act="export">Fazer backup</button></div>`;
 
   h += `<div class="hello">${saudacao()}${S.settings.name ? ", " + esc(S.settings.name.trim()) : ""}</div>`;
   h += weekStrip();
   const wp = weekProgress();
   h += `<div class="panel"><h3>Progresso da semana <b>${wp.pct}%</b></h3><div class="prog"><i style="width:${wp.pct}%"></i></div><p class="sum" style="margin:6px 0 0">${wp.total ? `${wp.done} de ${wp.total} hábitos e tarefas concluídos` : "Cadastre hábitos e tarefas para acompanhar"}</p></div>`;
+
+  // prioridade
+  const prio = get(`${p}.prio`) ?? get(`${p}.umaCoisa`) ?? get(`${p}.mit`) ?? "";
+  const ontem = get(`days.${dkey(addDays(d, -1))}.intAmanha`);
+  h += `<div class="panel"><h3>Prioridade do dia</h3><textarea class="one" rows="1" data-k="${p}.prio" placeholder="O que faria o dia valer a pena?">${esc(prio)}</textarea>${ontem ? `<p class="sum" style="margin:6px 0 0">Ontem você escreveu: ${esc(ontem)}</p>` : ""}</div>`;
+
+  // tarefas
+  const tasks = getTasks(k), live = tasks.filter(x => !x.mv);
+  h += `<div class="panel"><h3>Tarefas <b>${live.filter(x => x.d).length}/${live.length}</b></h3>`;
+  tasks.forEach((x,i) => {
+    if (x.mv){ h += `<div class="trow mv"><span class="ck"></span><div class="tt" style="padding-top:5px">${esc(x.t)}<small>passou para ${fmtShort(x.mv)}</small></div></div>`; return; }
+    const st = x.s || [];
+    h += `<div class="trow ${x.d ? "on" : ""}"><button class="ck" data-act="tk" data-i="${i}" aria-label="Concluir tarefa"></button><div class="tt"><textarea class="one" rows="1" data-tk="${i}" placeholder="Tarefa">${esc(x.t)}</textarea>${x.from ? `<small>veio de ${fmtShort(x.from)}</small>` : ""}`;
+    if (st.length || x.so) h += `<div class="steps">${st.map((z,j) => `<div class="srow ${z.d ? "on" : ""}"><button class="ck" data-act="tks" data-i="${i}" data-j="${j}" aria-label="Concluir etapa"></button><textarea class="one" rows="1" data-tk="${i}" data-sj="${j}" placeholder="Etapa ${j+1}">${esc(z.t)}</textarea><button class="del" data-act="tksDel" data-i="${i}" data-j="${j}" aria-label="Apagar etapa">×</button></div>`).join("")}<button class="btn sm ghost" data-act="tksAdd" data-i="${i}">+ etapa</button></div>`;
+    h += `</div><div class="tact"><button class="del" data-act="tkDel" data-i="${i}" aria-label="Apagar tarefa">×</button>${st.length || x.so ? "" : `<button class="del" data-act="tksAdd" data-i="${i}" title="Dividir em etapas" aria-label="Dividir em etapas" style="font-size:.9rem">⋯</button>`}</div></div>`;
+  });
+  h += `<div class="tadd"><textarea class="one" rows="1" id="tk-new" placeholder="Nova tarefa"></textarea><button class="btn sm" data-act="tkAdd">Adicionar</button></div>`;
+  h += `<p class="sum" style="margin:8px 0 0">O que não for concluído passa sozinho para o dia seguinte.</p></div>`;
+
+  // hábitos
   const hb = S.settings.habits.map((n,i) => [n,i]).filter(([n]) => n && n.trim());
   const hDone = hb.filter(([,i]) => get(`months.${mk}.hab.${i}.${dn}`)).length;
-  h += `<div class="panel"><h3>Hábitos ${isToday ? "de hoje" : "do dia"} <b>${hDone}/${hb.length}</b></h3>` + (hb.length ? hb.map(([n,i]) => { const hp = `months.${mk}.hab.${i}.${dn}`, on = !!get(hp); return `<label class="hrow ${on?"on":""}"><input type="checkbox" data-k="${hp}" data-rr="1" ${on?"checked":""}><span class="ck"></span><span class="nm">${esc(n)}</span></label>`; }).join("") : `<p class="muted" style="margin:0">Cadastre seus hábitos na aba <a href="#" data-act="tab" data-v="track">Hábitos</a>.</p>`) + `</div>`;
-  h += `<div class="panel"><h3>Agenda <button class="btn sm" data-act="newEv" data-d="${k}">+ evento</button></h3><div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div></div>`;
-  const T = [["foco","Prioridade","star","var(--roxo-l)"],["tarefas","Tarefas","list","var(--ocre-l)"],["sono","Sono e remédios","bed","var(--azul-l)"],["escolhas","Gratidão","heart","var(--rosa-l)"],["livre","Anotações","pen","var(--salvia-l)"],["fech","Fechamento","moon","var(--terra-l)"]];
-  const tDone = [0,1,2].filter(t => get(`${p}.tk.${t}.d`)).length, tAll = [0,1,2].filter(t => get(`${p}.tk.${t}.t`)).length;
-  const filled = { foco: get(`${p}.umaCoisa`), tarefas: tAll ? `${tDone} de ${tAll} concluídas` : "", sono: get(`months.${mk}.sleep.${dn}.h`) ? get(`months.${mk}.sleep.${dn}.h`) + " h de sono" : "", escolhas: get(`${p}.gratidao`) || get(`${p}.vitoria`), livre: get(`${p}.livre`), fech: get(`${p}.nota`) ? "nota " + get(`${p}.nota`) : "" };
-  h += `<div class="tiles">${T.map(([id,t,icn,b]) => { const f = filled[id]; const sub = f ? (String(f).length > 40 ? String(f).slice(0,40) + "…" : f) : "toque para abrir"; return `<button class="tile" style="--b:${b}" data-act="openc" data-v="${id}">${ic(icn)}<span><b>${t}</b><small>${esc(sub)}</small></span></button>`; }).join("")}</div>`;
-  h += card("Foco do dia",
-    inp(`${p}.palavra`, "Palavra do dia", "Uma palavra para hoje") +
-    box("roxo", ta(`${p}.umaCoisa`, "⭐ Prioridade número um", "O que faria o dia valer a pena, mesmo que fosse a única coisa feita?", 2)) +
-    ta(`${p}.intencao`, "Como quero viver o dia", "", 2), {c:"var(--roxo)", id:"foco"});
+  h += `<div class="panel"><h3>Hábitos <b>${hDone}/${hb.length}</b></h3>` + (hb.length ? hb.map(([n,i]) => { const hp = `months.${mk}.hab.${i}.${dn}`, on = !!get(hp); return `<label class="hrow ${on?"on":""}"><input type="checkbox" data-k="${hp}" data-rr="1" ${on?"checked":""}><span class="ck"></span><span class="nm">${esc(n)}</span></label>`; }).join("") : `<p class="muted" style="margin:0">Cadastre seus hábitos na aba <a href="#" data-act="tab" data-v="track">Hábitos</a>.</p>`) + `</div>`;
 
-  let mp = box("ocre", inp(`${p}.mit`, "⭐ Tarefa principal", "")) +
-    `<p class="hint">Divida a tarefa em etapas curtas. Comece pela mais fácil: depois que a primeira sai, as outras vêm.</p>`;
-  for (let t = 0; t < 3; t++){
-    const tp = `${p}.tk.${t}`;
-    mp += `<div class="task"><div class="head"><input type="checkbox" data-k="${tp}.d" ${get(tp+".d")?"checked":""}><input type="text" data-k="${tp}.t" value="${val(tp+".t")}" placeholder="Tarefa ${t+1}"><span class="tag">TAREFA ${t+1}</span></div>`;
-    for (let s = 0; s < 5; s++){
-      const sp = `${tp}.s.${s}`;
-      mp += `<div class="step"><input type="checkbox" data-k="${sp}.d" ${get(sp+".d")?"checked":""}><input type="text" data-k="${sp}.t" value="${val(sp+".t")}" placeholder="Etapa ${s+1}"><input type="number" data-k="${sp}.m" value="${val(sp+".m")}" placeholder="—" inputmode="numeric"><span class="u">min</span></div>`;
-    }
-    mp += `</div>`;
-  }
-  mp += g2(ta(`${p}.ficou`, "Passa para amanhã", "", 2), ta(`${p}.conquista`, "O que saiu do papel", "", 2));
-  h += card("Tarefas em etapas", mp, {c:"var(--ocre)", id:"tarefas"});
+  // sono e remédios
+  const doses = dosesFor(k);
+  let sr = g2(inp(`months.${mk}.sleep.${dn}.h`, "Horas de sono", "ex.: 7.5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energia", 5, "baixa", "alta", "var(--salvia)"));
+  if (doses.length) sr += doses.map(({m,tm,key}) => { const r = get(`${p}.dose.${m.id}.${key}`) || {}; return `<div class="hrow ${r.ok ? "on" : ""}" data-act="dose" data-m="${esc(m.id)}" data-t="${key}" role="button"><span class="ck"></span><span class="nm">${tm} · ${esc(m.n || "Medicamento")}</span>${r.ok && r.at ? `<small class="at">às ${esc(r.at)}</small>` : ""}</div>`; }).join("");
+  else sr += `<p class="muted" style="margin:0">Cadastre seus remédios em Hábitos → Medicação. Eles aparecem aqui todo dia, nos horários certos.</p>`;
+  h += `<div class="panel"><h3>Sono e remédios</h3>${sr}</div>`;
 
-  // sono e remédios do dia
-  let tr = "";
-  tr += g2(inp(`months.${mk}.sleep.${dn}.h`, "Horas de sono", "ex.: 7.5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energia", 5, "baixa", "alta", "var(--salvia)"));
-  const meds = S.settings.meds.filter(x => x && x.trim());
-  if (meds.length){
-    tr += `<span class="lbl">Medicação</span><table class="mini"><tr><th></th><th>Manhã</th><th>Tarde</th><th>Noite</th></tr>`;
-    S.settings.meds.forEach((n,i) => { if (!n || !n.trim()) return;
-      tr += `<tr><td>${esc(n)}</td>${["m","t","n"].map(per=>{const mp2=`${p}.med.${i}.${per}`;return `<td><div class="row"><input type="checkbox" data-k="${mp2}.ok" ${get(mp2+".ok")?"checked":""}><input type="time" data-k="${mp2}.h" value="${val(mp2+".h")}" style="font-size:14px;padding:2px;min-width:0"></div></td>`}).join("")}</tr>`;
-    });
-    tr += `</table>`;
-  }
-  if (!meds.length) tr += `<p class="muted">Cadastre seus medicamentos em Hábitos → Medicação para marcar as doses aqui.</p>`;
-  h += card("Sono e remédios", tr, {c:"var(--azul)", id:"sono"});
+  // agenda
+  h += `<div class="panel"><h3>Agenda <span><button class="btn sm ghost" data-act="evRefresh" aria-label="Atualizar agenda">↻</button> <button class="btn sm" data-act="newEv" data-d="${k}">+ evento</button></span></h3><div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div></div>`;
 
-  h += card("Escolhas e gratidão",
-    lines(`${p}.naoVou`, "Hoje eu deixo de lado", 3, "✕") +
-    g2(ta(`${p}.vitoria`, "♡ Um bom momento", "", 2), ta(`${p}.gratidao`, "Sou grato por", "", 2)), {c:"var(--rosa)", id:"escolhas"});
-
-  h += card("Anotações", ta(`${p}.livre`, "", "", 4, "Escreva o que quiser"), {c:"var(--salvia)", id:"livre"});
-
+  h += card("Anotações", ta(`${p}.livre`, "", "", 3, "Escreva o que quiser"), {c:"var(--salvia)", id:"livre"});
+  const boa = get(`${p}.boa`) ?? get(`${p}.gratidao`) ?? get(`${p}.vitoria`) ?? "";
   h += card("Fechamento do dia",
-    scale(`${p}.fechei`, "Energia ao fim do dia", 5, "esgotado", "disposto", "var(--terra)") +
-    g2(ta(`${p}.fizBem`, "Do que me orgulho hoje?", "", 2), ta(`${p}.maiorVit`, "O ponto alto do dia", "", 2)) +
-    g2(ta(`${p}.aprendi`, "Uma lição do dia", "", 2), ta(`${p}.pendente`, "O que não deu tempo?", "", 2)) +
-    ta(`${p}.naoSaiu`, "O que me atrapalhou?", "Só registre, sem se cobrar.", 2) +
-    box("terra", ta(`${p}.intAmanha`, "Amanhã eu quero", "", 2)) +
-    lines(`${p}.boas`, "Três coisas que deram certo", 3, "#") +
-    scale(`${p}.nota`, "Como avalio o dia", 10, "", "", "var(--roxo)"), {c:"var(--terra)", id:"fech"});
+    scale(`${p}.dia`, "Como foi o dia", 5, "difícil", "ótimo", "var(--terra)") +
+    `<label class="f"><span>Uma coisa boa</span><textarea rows="1" class="one" data-k="${p}.boa">${esc(boa)}</textarea></label>` +
+    `<label class="f"><span>Amanhã eu quero</span><textarea rows="1" class="one" data-k="${p}.intAmanha">${val(`${p}.intAmanha`)}</textarea></label>`, {c:"var(--terra)", id:"fech"});
 
   const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
   h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
@@ -735,51 +814,33 @@ function vHoje(){
 function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
 
 function vSemana(){
-  const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6), wk = isoWeek(d), p = `weeks.${wk}`;
-  const title = `${mon.getDate()}${mon.getMonth()!==sun.getMonth()?" "+fmt(mon,{month:"short"}).replace(".",""):""} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`;
+  const d = parse(ui.day), mon = monday(d), wk = isoWeek(d), p = `weeks.${wk}`;
   let h = `<div class="hello">Minha semana</div>` + weekStrip();
-  const sg = segBar("semana", [["plan","Planejar"],["dias","Dia a dia"],["ref","Refeições"],["bal","Balanço"]]);
+  const sg = segBar("semana", [["plan","Planejar"],["ref","Refeições"],["bal","Balanço"]]);
   h += sg.html;
   if (sg.cur === "plan"){
-  h += card("Rumo da semana",
-    inp(`${p}.intencao`, "O que quero desta semana") + g2(inp(`${p}.palavra`, "Palavra da semana"), inp(`${p}.foco`, "Prioridade da semana")), {c:"var(--roxo)"});
-  h += card("Esvaziar a cabeça", ta(`${p}.dump`, "", "Liste tudo o que está pendente; depois decida o que entra na semana.", 5), {c:"var(--ocre)"});
-  h += card("Planejamento",
-    lines(`${p}.fixos`, "Compromissos fixos da semana", 4) +
-    scale(`${p}.energia`, "Como espero estar de energia", 5, "baixo", "alto", "var(--salvia)") +
-    ta(`${p}.autocuidado`, "Um tempo para mim", "", 2) +
-    g2(ta(`${p}.vitAnterior`, "O que trouxe da semana anterior", "", 2), ta(`${p}.melhorar`, "Onde quero avançar", "", 2)), {c:"var(--salvia)"});
-  }
-  if (sg.cur === "dias"){
-  let dias = "";
-  for (let i = 0; i < 7; i++){
-    const dd = addDays(mon, i), k = dkey(dd), wd = fmt(dd,{weekday:"short"}).replace(".","");
-    dias += `<div class="day"><div class="dh"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}<span>${dd.getDate()}</span></b><button class="btn sm ghost" data-act="goday" data-d="${k}">abrir dia ›</button></div>
-      <div class="ln"><span class="mk" style="color:var(--ocre)">★</span><input type="text" data-k="${p}.d.${i}.mit" value="${val(`${p}.d.${i}.mit`)}" placeholder="Principal tarefa do dia"></div>
-      <textarea data-k="${p}.d.${i}.n" rows="2" placeholder="Compromissos e anotações">${val(`${p}.d.${i}.n`)}</textarea></div>`;
-  }
-  h += card("Tarefa principal de cada dia", dias, {c:"var(--ocre)"});
+    h += `<div class="panel"><h3>Prioridades da semana</h3>${lines(`${p}.prios`, "", 3, "#")}</div>`;
+    let pd = "";
+    for (let i = 0; i < 7; i++){
+      const dd = addDays(mon, i), k = dkey(dd), wd = fmt(dd,{weekday:"short"}).replace(".","");
+      const pr = get(`days.${k}.prio`) ?? get(`days.${k}.umaCoisa`) ?? get(`days.${k}.mit`) ?? "";
+      const tl = getTasks(k).filter(x => !x.mv), td = tl.filter(x => x.d).length;
+      pd += `<div class="calrow" data-act="pickday" data-d="${k}" role="button" style="cursor:pointer"><b style="width:48px;flex:none;font-weight:600">${wd.charAt(0).toUpperCase()+wd.slice(1)} ${dd.getDate()}</b><span class="n">${pr ? esc(pr) : `<span class="sum">sem prioridade</span>`}</span>${tl.length ? `<span class="sum">${td}/${tl.length}</span>` : ""}</div>`;
+    }
+    h += `<div class="panel"><h3>Dia a dia</h3>${pd}<p class="sum" style="margin:6px 0 0">Toque num dia para abri-lo.</p></div>`;
+    h += card("Esvaziar a cabeça", ta(`${p}.dump`, "", "Liste tudo o que está pendente; depois decida o que entra na semana.", 4), {c:"var(--ocre)"});
   }
   if (sg.cur === "ref"){
-  // refeições
-  const MEALS = [["c","Café da manhã"],["a","Almoço"],["j","Jantar"],["l","Lanches"]];
-  let ref = `<p class="hint">Planejar as refeições poupa tempo e decisões durante a semana.</p>`;
-  for (let i = 0; i < 7; i++){
-    const dd = addDays(mon, i), wd = fmt(dd,{weekday:"long"});
-    ref += `<div class="meal"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}</b><div class="meal g4">${MEALS.map(([m,n])=>`<input type="text" data-k="${p}.ref.${i}.${m}" value="${val(`${p}.ref.${i}.${m}`)}" placeholder="${n}">`).join("")}</div></div>`;
+    const MEALS = [["c","Café da manhã"],["a","Almoço"],["j","Jantar"],["l","Lanches"]];
+    let ref = "";
+    for (let i = 0; i < 7; i++){
+      const dd = addDays(mon, i), wd = fmt(dd,{weekday:"long"});
+      ref += `<div class="meal"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}</b><div class="meal g4">${MEALS.map(([m,n])=>`<input type="text" data-k="${p}.ref.${i}.${m}" value="${val(`${p}.ref.${i}.${m}`)}" placeholder="${n}">`).join("")}</div></div>`;
+    }
+    h += card("Refeições", ref, {c:"var(--terra)"});
+    h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {c:"var(--terra)"});
   }
-  h += card("Refeições da semana", ref, {open:false, c:"var(--terra)"});
-  h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {open:false, c:"var(--terra)"});
-  }
-  if (sg.cur === "bal")
-  h += card("Balanço da semana",
-    `<p class="hint">Um olhar rápido para trás antes de começar a próxima.</p>` +
-    g2(ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${p}.rv.conquista`, "Do que mais me orgulho?", "", 2)) +
-    g2(ta(`${p}.rv.energia`, "O que me fez bem?", "", 2), ta(`${p}.rv.pendente`, "O que ficou por fazer?", "", 2)) +
-    g2(ta(`${p}.rv.travou`, "O que atrapalhou?", "", 2), ta(`${p}.rv.diferente`, "O que vou mudar?", "", 2)) +
-    lines(`${p}.rv.boas`, "Três coisas boas da semana", 3, "#") +
-    scale(`${p}.rv.nota`, "Como avalio a semana", 10, "", "", "var(--roxo)") +
-    g2(inp(`${p}.rv.palavra`, "A semana em uma palavra"), inp(`${p}.rv.intProx`, "Para a próxima semana")), {open:false, c:"var(--roxo)"});
+  if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2) + ta(`${p}.rv.diferente`, "O que vou mudar?", "", 2) + scale(`${p}.rv.nota`, "Nota da semana", 10, "", "", "var(--roxo)") + `</div>`;
   return h;
 }
 
@@ -787,91 +848,33 @@ function vMes(){
   const d = parse(ui.day), mk = mkey(d), p = `months.${mk}`;
   const mes = fmt(d,{month:"long"}); const Mes = mes.charAt(0).toUpperCase()+mes.slice(1);
   let h = pnav("Meu mês", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
-  const sg = segBar("mes", [["cal","Calendário"],["planos","Planos"],["bal","Balanço"]]);
+  const sg = segBar("mes", [["cal","Calendário"],["obj","Objetivos"],["bal","Balanço"]]);
   h += sg.html;
   if (sg.cur === "cal"){
-  // calendário
-  const first = new Date(d.getFullYear(), d.getMonth(), 1), off = first.getDay(), n = daysIn(d), tk = todayKey();
-  let cal = `<div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
-  for (let i = 0; i < off; i++) cal += `<button class="empty" tabindex="-1"></button>`;
-  for (let i = 1; i <= n; i++){
-    const k = `${mk}-${pad(i)}`;
-    cal += `<button data-act="goday" data-d="${k}" class="${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}">${i}</button>`;
+    const first = new Date(d.getFullYear(), d.getMonth(), 1), off = first.getDay(), n = daysIn(d), tk = todayKey();
+    let cal = `<div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
+    for (let i = 0; i < off; i++) cal += `<button class="empty" tabindex="-1"></button>`;
+    for (let i = 1; i <= n; i++){ const k = `${mk}-${pad(i)}`; cal += `<button data-act="goday" data-d="${k}" class="${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}">${i}</button>`; }
+    cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo indica dias com algo escrito.</p>`;
+    h += `<div class="panel">${cal}</div>`;
   }
-  cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo indica dias com algo escrito.</p>`;
-  h += `<div class="panel">${cal}</div>`;
-  let ev = `<div class="f">`;
-  for (let i = 0; i < 6; i++) ev += `<div class="ln"><input type="number" data-k="${p}.ev.${i}.d" value="${val(`${p}.ev.${i}.d`)}" placeholder="dia" style="width:58px;flex:none" min="1" max="31"><input type="text" data-k="${p}.ev.${i}.t" value="${val(`${p}.ev.${i}.t`)}" placeholder="O que acontece neste dia"></div>`;
-  ev += `</div>`;
-  h += card("Datas do mês", ev, {open:false, c:"var(--terra)"});
-  }
-  if (sg.cur === "planos")
-  h += card("Planos do mês",
-    inp(`${p}.palavra`, "Palavra do mês", "Uma palavra para o mês") +
-    lines(`${p}.metas`, "Objetivos do mês", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"]) +
-    checks(`${p}.foco`, "Prioridades do mês", 5) +
-    lines(`${p}.naoVou`, "Este mês eu deixo de lado", 3, "✕") +
-    box("ocre", ta(`${p}.intencao`, "Por que esses objetivos importam", "", 2)) +
-    `<span class="lbl">Cuidados do mês</span>` +
-    g2(inp(`${p}.en.corpo`, "", "Saúde"), inp(`${p}.en.mente`, "", "Estudos")) + g2(inp(`${p}.en.rel`, "", "Pessoas"), inp(`${p}.en.desc`, "", "Pausas")) +
-    g2(ta(`${p}.gratAntecipada`, "Como quero terminar o mês", "", 2), ta(`${p}.compromisso`, "Uma promessa para mim", "", 2)), {c:"var(--roxo)"});
-  if (sg.cur === "bal")
-  h += card(`Balanço de ${Mes}`,
-    g2(ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${p}.rv.naoCorreu`, "O que não saiu como planejei?", "", 2)) +
-    g2(ta(`${p}.rv.energia`, "O que me fez bem?", "", 2), ta(`${p}.rv.diferente`, "O que vou mudar no próximo mês?", "", 2)) +
-    g2(ta(`${p}.rv.drenou`, "O que me cansou?", "", 2), ta(`${p}.rv.vitoria`, "O destaque do mês", "", 2)) +
-    ta(`${p}.rv.grato`, "Sou grato por", "", 2) +
-    scale(`${p}.rv.nota`, "Como avalio o mês", 10, "", "", "var(--roxo)") +
-    g2(inp(`${p}.rv.palavra`, "O mês em uma palavra"), inp(`${p}.rv.intProx`, "Para o próximo mês")), {open:false, c:"var(--roxo)"});
+  if (sg.cur === "obj") h += `<div class="panel"><h3>Objetivos do mês</h3>${lines(`${p}.metas`, "", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"])}</div>`;
+  if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2) + ta(`${p}.rv.diferente`, "O que vou mudar no próximo mês?", "", 2) + scale(`${p}.rv.nota`, "Nota do mês", 10, "", "", "var(--roxo)") + `</div>`;
   return h;
 }
 
 function vAreas(){
-  const p = "ciclo";
-  let h = `<div class="pnav"><h2><small>Áreas da vida</small>Planos para este período</h2></div>`;
-  h += card("Este período",
-    g2(inp(`${p}.inicio`, "Começa em", "", "date"), inp(`${p}.fim`, "Termina em", "", "date")) +
-    inp(`${p}.palavra`, "Palavra do período", "") +
-    lines(`${p}.metas`, "Objetivos do período", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"]) +
-    box("ocre", ta(`${p}.porque`, "Por que isso importa para mim", "", 3)) +
-    `<span class="lbl">Uma frase para cada área</span>` +
-    `<div class="g2">${AREAS.map(a=>inp(`${p}.sentir.${a.id}`, "", a.n)).join("")}</div>` +
-    ta(`${p}.compromisso`, "♡ Lembrete para mim", "", 2), {open:false, c:"var(--ocre)"});
-
-  h += `<div class="area-chips">${AREAS.map(a=>`<button data-act="area" data-v="${a.id}" class="${ui.area===a.id?"on":""}" style="--c:${a.c}">${a.ic} ${a.n}</button>`).join("")}</div>`;
-  const a = AREAS.find(x => x.id === ui.area) || AREAS[0], ap = `areas.${a.id}`;
-  h += `<h3 class="area-title" style="--c:${a.c}"><em>${a.n}</em></h3><p class="hint" style="margin:0 2px 12px">Objetivos, prioridades e acompanhamento desta área.</p>`;
-  h += card("Planos da área",
-    inp(`${ap}.palavra`, "Palavra da área") +
-    lines(`${ap}.metas`, "Objetivos", 3, "#") +
-    box("", ta(`${ap}.porque`, "Por que isso importa", "", 2)) +
-    checks(`${ap}.foco`, "Prioridades", 5) +
-    lines(`${ap}.largar`, "O que vou deixar de lado", 3, "✕") +
-    ta(`${ap}.obst`, "O que pode atrapalhar e o meu plano B", "", 2) +
-    ta(`${ap}.compromisso`, "Lembrete para mim", "", 2), {c:a.c});
-  if (a.id === "trabalho"){
-    let pj = `<p class="hint">Quanto de cada projeto já foi feito.</p>`;
-    for (let i = 0; i < 4; i++){
-      const pp = `${ap}.proj.${i}`, pct = get(pp+".pct") || 0;
-      pj += `<div class="proj"><input type="text" data-k="${pp}.n" value="${val(pp+".n")}" placeholder="Projeto ${i+1}"><div class="row"><input type="range" min="0" max="100" step="5" data-k="${pp}.pct" value="${pct}"><b>${pct}%</b></div></div>`;
-    }
-    pj += g2(ta(`${ap}.aprendendo`, "Aprendizados", "", 2), ta(`${ap}.ajustes`, "Próximos passos", "", 2));
-    h += card("Projetos", pj, {c:a.c});
-  }
-  let ck = "";
-  for (let w = 0; w < 4; w++) ck += `<div class="day"><div class="dh"><b>Semana ${w+1}</b></div>${scale(`${ap}.ck.${w}.e`, "Energia", 5, "", "", a.c)}${inp(`${ap}.ck.${w}.t`, "", "Como foi? Uma frase.")}</div>`;
-  h += card("Acompanhamento semanal", ck, {open:false, c:a.c});
-  h += card("Balanço do período",
-    g2(ta(`${ap}.rv.funcionou`, "O que deu certo?", "", 2), ta(`${ap}.rv.dificil`, "O que foi difícil?", "", 2)) +
-    ta(`${ap}.rv.aprendi`, "Aprendizados", "", 2) +
-    `<span class="lbl">De 1 a 5, como estou em</span>` +
-    a.dims.map((dm,j)=>`<div class="row" style="margin-bottom:6px"><span style="width:120px;font-size:.88rem;flex:none">${dm}</span><div style="flex:1">${scale(`${ap}.av.${j}`, "", 5, "", "", a.c).replace('class="f"','class="f" style="margin:0"')}</div></div>`).join("") +
-    `<div style="height:10px"></div>` +
-    scale(`${ap}.rv.nota`, "Como avalio o período", 10, "", "", a.c) +
-    lines(`${ap}.rv.conquistas`, "Destaques", 3, "#") +
-    lines(`${ap}.rv.mudar`, "O que vou mudar", 3) +
-    g2(inp(`${ap}.rv.palavra`, "O período em uma palavra"), inp(`${ap}.rv.intProx`, "Para o próximo período")), {open:false, c:a.c});
-  return h;
+  const mk = mkey(new Date());
+  let h = `<div class="hello">Áreas da vida</div><p class="hint" style="margin:-6px 2px 12px">Um objetivo e o próximo passo para cada área. A nota é deste mês.</p><div class="panel">`;
+  AREAS.forEach(a => {
+    const ap = `areas.${a.id}`;
+    const obj = get(`${ap}.obj`) ?? get(`${ap}.metas.0`) ?? "";
+    h += `<div class="arow"><b><span class="dot" style="--c:${a.c};width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block"></span>${a.n}</b>
+      <label class="f" style="margin-bottom:6px"><span>Objetivo</span><textarea class="one" rows="1" data-k="${ap}.obj">${esc(obj)}</textarea></label>
+      <label class="f" style="margin-bottom:6px"><span>Próximo passo</span><textarea class="one" rows="1" data-k="${ap}.passo">${val(`${ap}.passo`)}</textarea></label>
+      ${scale(`${ap}.nota.${mk}`, "Como estou nesta área", 5, "", "", a.c)}</div>`;
+  });
+  return h + `</div>`;
 }
 
 function vTrack(){
@@ -915,17 +918,26 @@ function vTrack(){
   sl += `<details><summary class="muted" style="cursor:pointer">✎ Editar registros do mês</summary><table class="mini"><tr><th>Dia</th><th>Horas</th><th>Energia</th></tr>${rows}</table><button class="btn sm" data-act="rerender" style="margin-top:8px">Atualizar gráfico</button></details>`;
   if (sg.cur === "sono"){ h += `<div class="panel">${sl}</div>`; return h; }
   // medicação
-  let md = strList("settings.meds", "Meus medicamentos", "Nome e dose");
-  const meds = S.settings.meds.map((x,i)=>[x,i]).filter(([x])=>x&&x.trim());
-  if (meds.length){
-    md += `<span class="lbl">Registro do mês</span><div class="scroll"><table class="mini"><tr><th>Dia</th>${meds.map(([x])=>`<th>${esc(x)}</th>`).join("")}</tr>`;
+  const meds = medList(), tk2 = todayKey();
+  let md = `<p class="hint">Cada remédio aparece todo dia na tela Hoje, nos horários abaixo, até você encerrar.</p>`;
+  meds.forEach((m,i) => {
+    const ended = m.to && m.to < tk2, mp = `settings.medsV2.${i}`;
+    md += `<div class="medc ${ended ? "off" : ""}"><label class="f" style="margin-bottom:4px"><span>Remédio e dose</span><textarea class="one" rows="1" data-k="${mp}.n" placeholder="Ex.: vitamina D 2000 UI">${esc(m.n || "")}</textarea></label>
+      <div class="g3"><label class="f"><span>Primeiro horário</span><input type="time" data-k="${mp}.first" data-rr="1" value="${esc(m.first || "08:00")}"></label>
+      <label class="f"><span>Repetir</span><select data-k="${mp}.every" data-rr="1">${[[24,"1 vez ao dia"],[12,"a cada 12 h"],[8,"a cada 8 h"],[6,"a cada 6 h"],[4,"a cada 4 h"]].map(([v,t]) => `<option value="${v}" ${String(m.every || 24) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
+      <div class="times">Horários: ${medTimes(m).join(" · ")}${ended ? ` · encerrado em ${fmtShort(m.to)}` : m.to ? ` · até ${fmtShort(m.to)}` : ""}</div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${ended || m.to ? `<button class="btn sm" data-act="medResume" data-i="${i}">Voltar a tomar</button>` : `<button class="btn sm" data-act="medStop" data-i="${i}">Parar a partir de amanhã</button>`}<button class="btn sm ghost" data-act="medDel" data-i="${i}" style="color:var(--terra)">Excluir</button></div></div>`;
+  });
+  md += `<button class="bigbtn" data-act="medAdd" style="margin:4px 0 14px">+ Adicionar remédio</button>`;
+  const act = meds.filter(m => m.n && String(m.n).trim());
+  if (act.length){
+    md += `<span class="lbl">Doses tomadas no mês</span><div class="scroll"><table class="mini"><tr><th>Dia</th>${act.map(m => `<th>${esc(m.n)}</th>`).join("")}</tr>`;
     for (let i = 1; i <= n; i++){
-      const k = `${mk}-${pad(i)}`;
-      const cells = meds.map(([,mi]) => ["m","t","n"].map(per => {const r = get(`days.${k}.med.${mi}.${per}`); return r&&r.ok ? `<span title="${per==="m"?"manhã":per==="t"?"tarde":"noite"} ${esc(r.h||"")}" style="color:var(--salvia)">●</span>` : `<span style="color:#e6dccd">○</span>`}).join(" ")).map(x=>`<td>${x}</td>`).join("");
-      md += `<tr><td><a href="#" data-act="goday" data-d="${k}">${i}</a></td>${cells}</tr>`;
+      const k = `${mk}-${pad(i)}`; if (k > tk2) break;
+      md += `<tr><td><a href="#" data-act="goday" data-d="${k}">${i}</a></td>${act.map(m => { if (!medActive(m, k)) return `<td class="sum">—</td>`; const ts = medTimes(m), ok = ts.filter(t => get(`days.${k}.dose.${m.id}.${t.replace(":","")}.ok`)).length; return `<td style="color:${ok === ts.length ? "var(--salvia)" : ok ? "var(--ocre)" : "var(--faint)"}">${ok}/${ts.length}</td>`; }).join("")}</tr>`;
     }
-    md += `</table></div><p class="muted">Cada linha mostra manhã · tarde · noite. Marque as doses na tela Hoje.</p>`;
-  } else md += `<p class="muted">Adicione seus medicamentos acima. Depois, marque as doses e horários na tela Hoje.</p>`;
+    md += `</table></div>`;
+  }
   h += `<div class="panel">${md}</div>`;
   return h;
 }
@@ -936,7 +948,7 @@ function vFin(){
   let h = pnav("Finanças", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
   const exp = get(`${p}.exp`) || [];
   const total = exp.reduce((s,e)=>s+num(e.v),0), renda = num(get(`${p}.renda`));
-  const sg = segBar("fin", [["res","Resumo"],["gastos","Gastos"],["pausa","Antes de comprar"],["bal","Balanço"]]);
+  const sg = segBar("fin", [["res","Resumo"],["gastos","Gastos"],["pausa","Antes de comprar"],["bal","Anotações"]]);
   h += sg.html;
   if (sg.cur === "res"){
     h += `<div class="money"><span class="lbl">Sobra do mês</span><div class="big" style="color:${renda-total<0?"var(--terra)":"var(--ink)"}">${brl(renda-total)}</div></div>`;
@@ -962,11 +974,7 @@ function vFin(){
     cat += `<div class="row" style="justify-content:space-between"><span style="font-size:.9rem">${c}</span><span class="sum">${brl(real)} de <input type="number" inputmode="decimal" data-k="${p}.plan.${c}" data-rr="1" value="${val(`${p}.plan.${c}`)}" placeholder="planejado" style="width:90px;display:inline-block;padding:2px;font-size:14px"></span></div><div class="bar"><i class="${plan&&real>plan?"over":""}" style="width:${pct}%"></i></div>`;
   });
   if (sg.cur === "res") h += card("Gastos por categoria", cat, {c:"var(--ocre)"});
-  if (sg.cur === "bal")
-  h += card("Balanço financeiro",
-    g2(ta(`${p}.funcionando`, "Pontos positivos", "", 2), ta(`${p}.ajustes`, "Onde posso economizar", "", 2)) +
-    lines(`${p}.conquistas`, "Metas de dinheiro", 3, "#") +
-    box("ocre", ta(`${p}.vitoria`, "Anotações do mês", "", 2)), {open:false, c:"var(--ocre)"});
+  if (sg.cur === "bal") h += `<div class="panel">${ta(`${p}.vitoria`, "Anotações do mês", "", 3, "O que aprendi com o dinheiro este mês?")}</div>`;
   // 24h
   const hr = num(S.settings.hourly);
   let b = `<p class="hint">Deu vontade de comprar? Registre aqui, espere um dia e, depois, responda às perguntas com calma.</p>`;
@@ -986,7 +994,8 @@ function vFin(){
 function vAgenda(){
   const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6);
   let h = pnav("Google Agenda", `${mon.getDate()} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`);
-  h += card("Compromissos da semana", `<div id="evbox" data-from="${dkey(mon)}" data-days="7"><p class="muted">Carregando…</p></div>`, {c:"var(--azul)"});
+  h += `<div class="panel"><h3>Compromissos da semana <button class="btn sm ghost" data-act="evRefresh" aria-label="Atualizar agenda">↻ atualizar</button></h3><div id="evbox" data-from="${dkey(mon)}" data-days="7"><p class="muted">Carregando…</p></div></div>`;
+  h += card("Calendários que aparecem no planner", `<div id="calbox"><p class="muted">Carregando…</p></div><p class="sum" style="margin:8px 0 0">As "Tarefas" do Google (as de círculo para marcar) não são eventos e ficam de fora da agenda.</p>`, {c:"var(--azul)"});
   const f = (k, label, type="text", ph="") => `<label class="f"><span>${label}</span><input type="${type}" data-k="_ev.${k}" value="${esc(tmpEv[k] || (k==="d" ? ui.day : ""))}" placeholder="${esc(ph)}"></label>`;
   h += card("Criar evento",
     f("t", "Título", "text", "Observação de aula") + g2(f("d", "Data", "date"), f("l", "Local")) + g2(f("s", "Início", "time"), f("e", "Fim", "time")) +
@@ -1023,7 +1032,7 @@ function vConfig(){
      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="export">⬇ Baixar backup</button><button class="btn" data-act="copy">Copiar backup</button><button class="btn" data-act="import">⬆ Importar arquivo</button></div>
      <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Importar colando o texto</summary><textarea id="paste" rows="4" placeholder="Cole aqui o texto do backup" style="margin-top:8px;font-family:var(--sans);font-size:14px"></textarea><button class="btn sm" data-act="pasteImp" style="margin-top:6px">Importar</button></details>`, {open:false, c:"var(--salvia)"});
   h += card("Como usar",
-    `<div class="muted"><p><b>Hoje</b>: agenda, prioridade, tarefas em etapas, hábitos, sono, medicação e fechamento do dia.</p><p><b>Semana</b>: rumo da semana, tarefa principal de cada dia, refeições, compras e balanço.</p><p><b>Mês</b>: calendário, objetivos, prioridades e balanço.</p><p><b>Áreas</b>: objetivos para um período e as 6 áreas da vida, com acompanhamento semanal.</p><p><b>Rastreadores</b>: o mês inteiro de hábitos, sono e medicação.</p><p><b>Finanças</b>: renda, gastos por categoria e uma pausa antes de comprar.</p><p><b>Agenda</b>: sua semana no Google Agenda e criação de eventos.</p><p>Tudo salva sozinho enquanto você digita, inclusive sem internet.</p></div>`, {open:false});
+    `<div class="muted"><p><b>Hoje</b>: prioridade, tarefas (as pendentes passam sozinhas para o dia seguinte), hábitos, sono, remédios, agenda e um fechamento de três itens.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Mês</b>: calendário, três objetivos e balanço.</p><p><b>Áreas</b>: um objetivo, o próximo passo e uma nota para cada área.</p><p><b>Rastreadores</b>: o mês inteiro de hábitos, sono e medicação.</p><p><b>Finanças</b>: renda, gastos por categoria e uma pausa antes de comprar.</p><p><b>Agenda</b>: sua semana no Google Agenda e criação de eventos.</p><p>Tudo salva sozinho enquanto você digita, inclusive sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Remove todos os dados do planner, em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
   return h;
 }
@@ -1081,8 +1090,18 @@ document.addEventListener("input", e => {
   set(k, t.value);
   if (t.type === "range" && t.nextElementSibling) t.nextElementSibling.textContent = t.value + "%";
 });
+document.addEventListener("input", e => {
+  const t = e.target; if (!t.dataset || t.dataset.tk === undefined) return;
+  const i = +t.dataset.tk, j = t.dataset.sj;
+  editTasks(ui.day, arr => { if (!arr[i]) return; if (j === undefined) arr[i].t = t.value; else if (arr[i].s && arr[i].s[+j]) arr[i].s[+j].t = t.value; });
+});
+document.addEventListener("keydown", e => {
+  if (e.target && e.target.id === "tk-new" && e.key === "Enter" && !e.shiftKey){ e.preventDefault(); const b = document.querySelector('[data-act="tkAdd"]'); if (b) b.click(); }
+  if (e.target && e.target.id === "th-new" && e.key === "Enter" && !e.shiftKey){ e.preventDefault(); const b = document.querySelector('[data-act="thAdd"]'); if (b) b.click(); }
+});
 document.addEventListener("change", e => {
   const t = e.target, k = t.dataset && t.dataset.k;
+  if (t.dataset && t.dataset.cal){ const off = new Set(S.settings.calOff || []); if (t.checked) off.delete(t.dataset.cal); else off.add(t.dataset.cal); set("settings.calOff", [...off]); Object.keys(evCache).forEach(x => delete evCache[x]); render(); return; }
   if (!k) return;
   if (t.type === "checkbox"){
     set(k, t.checked);
@@ -1151,6 +1170,18 @@ document.addEventListener("click", e => {
       });
       break;
     case "rerender": render(); break;
+    case "tkAdd": { const el = document.getElementById("tk-new"); const t = el ? el.value.trim() : ""; if (!t){ if (el) el.focus(); break; } editTasks(ui.day, arr => arr.push({ id:newId(), t, d:false, s:[] })); render(); const n = document.getElementById("tk-new"); if (n) n.focus(); break; }
+    case "tk": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x) x.d = !x.d; }); render(); break;
+    case "tkDel": { const i = +a.dataset.i; ask("Apagar esta tarefa?", "Apagar").then(ok => { if (!ok) return; editTasks(ui.day, arr => arr.splice(i, 1)); render(); }); break; }
+    case "tksAdd": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x){ x.s = x.s || []; x.s.push({ t:"", d:false }); x.so = true; } }); render(); { const r = document.querySelectorAll(`textarea[data-tk="${a.dataset.i}"][data-sj]`); if (r.length) r[r.length-1].focus(); } break;
+    case "tks": editTasks(ui.day, arr => { const z = arr[+a.dataset.i] && arr[+a.dataset.i].s[+a.dataset.j]; if (z) z.d = !z.d; }); render(); break;
+    case "tksDel": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x && x.s){ x.s.splice(+a.dataset.j, 1); if (!x.s.length) x.so = false; } }); render(); break;
+    case "dose": { const pth = `days.${ui.day}.dose.${a.dataset.m}.${a.dataset.t}`, cur = get(pth) || {}; const now = new Date(); set(pth, cur.ok ? {} : { ok:true, at:pad(now.getHours()) + ":" + pad(now.getMinutes()) }); render(); break; }
+    case "medAdd": medList(); S.settings.medsV2.push({ id:newId(), n:"", first:"08:00", every:24, from:todayKey(), to:"" }); save(); markDirty("settings"); render(); { const r = document.querySelectorAll('textarea[data-k$=".n"][data-k^="settings.medsV2"]'); if (r.length) r[r.length-1].focus(); } break;
+    case "medStop": { const m = medList()[+a.dataset.i]; if (m){ m.to = todayKey(); save(); markDirty("settings"); toast("A partir de amanhã, este remédio não aparece mais."); render(); } break; }
+    case "medResume": { const m = medList()[+a.dataset.i]; if (m){ m.to = ""; if (!m.from || m.from > todayKey()) m.from = todayKey(); save(); markDirty("settings"); render(); } break; }
+    case "medDel": { const i = +a.dataset.i; ask("Excluir este remédio da lista? O histórico das doses continua guardado.", "Excluir").then(ok => { if (!ok) return; medList().splice(i, 1); save(); markDirty("settings"); render(); }); break; }
+    case "evRefresh": Object.keys(evCache).forEach(x => delete evCache[x]); cals = null; render(); break;
     case "seg": ui.seg = ui.seg || {}; ui.seg[a.dataset.view] = a.dataset.v; saveUI(); render(); break;
     case "wk": ui.day = dkey(addDays(d, 7 * (+a.dataset.s))); render(false); break;
     case "pickday": ui.day = a.dataset.d; if (ui.view !== "hoje"){ ui.view = "hoje"; saveUI(); scrollTo(0,0); } render(); break;
