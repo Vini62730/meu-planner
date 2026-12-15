@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f6f1e9">
-<title>Meu Planner</title>
+<title>My Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -255,12 +255,25 @@ div.hrow{cursor:pointer}
 .calrow{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.92rem}
 .calrow .c{width:12px;height:12px;border-radius:50%;flex:none}
 .calrow span.n{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* ===== spiritual toolkit e leitura do dia (v12) ===== */
+.rd p{margin:0 0 12px;line-height:1.6;font-size:1rem}
+.rd p.q{font-family:var(--serif);font-style:italic;text-align:center;color:var(--soft);font-size:.98rem}
+.rd p.last{font-family:var(--serif);font-style:italic;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.circ{border-radius:16px;padding:12px 14px;margin-bottom:12px;border:1.5px solid var(--c);background:var(--b)}
+.circ h4{margin:0 0 2px;font-size:1rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.circ h4 i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block}
+.circ .sum{display:block;margin-bottom:8px}
+.pr-media audio,.pr-media video{width:100%;margin-top:6px;border-radius:12px}
+.pr-media iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:6px}
+.filebtn{position:relative;overflow:hidden;display:inline-block}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>Meu <em>Planner</em></h1><span id="st">salvo neste aparelho</span><span id="saved" hidden></span></header><div id="toast"></div><div id="modal"></div>
+<header><h1>My <em>Planner</em></h1><span id="st">saved on this device</span><span id="saved" hidden></span></header><div id="toast"></div><div id="modal"></div>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
-<nav class="bottom" id="bnav" aria-label="Seções"></nav>
+<nav class="bottom" id="bnav" aria-label="Sections"></nav>
 <main id="app"></main>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -271,10 +284,13 @@ let S = {}, storageOK = true;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { storageOK = false; S = {}; }
 function defaults(){
   S.v = 1;
-  S.settings = Object.assign({ name:"", hourly:"", gcal:"", gmode:"WEEK", habits:["Beber água","Movimento","Leitura"], meds:[], lastBackup:"" }, S.settings||{});
+  S.settings = Object.assign({ name:"", hourly:"", gcal:"", gmode:"WEEK", habits:["Drink water","Exercise","Reading"], meds:[], lastBackup:"" }, S.settings||{});
   ["days","weeks","months","areas","ciclo"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
   if (!Array.isArray(S.buy)) S.buy = [];
   if (!Array.isArray(S.therapy)) S.therapy = [];
+  if (!S.toolkit || typeof S.toolkit !== "object") S.toolkit = {};
+  if (!Array.isArray(S.toolkit.prayers)) S.toolkit.prayers = [];
+  if (!S.toolkit.circles || typeof S.toolkit.circles !== "object") S.toolkit.circles = {};
   if (!S._t || typeof S._t !== "object") S._t = {};
 }
 defaults();
@@ -286,7 +302,7 @@ const COLS = { d:"days", w:"weeks", m:"months" };
 function chunkOf(p){
   const [a,b] = p.split(".");
   if ((a === "days" || a === "weeks" || a === "months") && b) return a[0] + "_" + b;
-  if (["settings","ciclo","areas","buy","therapy"].includes(a)) return a;
+  if (["settings","ciclo","areas","buy","therapy","toolkit"].includes(a)) return a;
   return null;
 }
 function getChunk(k){ return k[1] === "_" ? S[COLS[k[0]]][k.slice(2)] : S[k]; }
@@ -296,7 +312,7 @@ function putChunk(k, v){
   else S[k] = v;
   defaults();
 }
-function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
+function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy","toolkit", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
 function allChunks(){ return chunksOf(S); }
 function markDirty(k){ if (!k) return; S._t[k] = Date.now(); dirty.add(k); schedulePush(); }
 function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(sync, 2500); }
@@ -304,9 +320,9 @@ function setSync(s){
   syncState = s;
   const el = document.getElementById("st"); if (!el) return;
   el.className = s === "ok" ? "ok" : "";
-  el.textContent = { ok:"☁︎ sincronizado", busy:"☁︎ sincronizando…", off:"Google desconectado · salvo aqui", err:"falha ao sincronizar · salvo aqui", offline:"sem internet · salvo aqui", local:"salvo neste aparelho" }[s] || "";
+  el.textContent = { ok:"☁︎ synced", busy:"☁︎ syncing…", off:"Google disconnected · saved here", err:"sync failed · saved here", offline:"offline · saved here", local:"saved on this device" }[s] || "";
 }
-const editing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest("#app") && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); };
+const editing = () => { const a = document.activeElement; if (!a || !a.closest || !a.closest("#app")) return false; return a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && !/^(checkbox|radio|range|file|button|submit)$/.test(a.type)); };
 document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender && !editing()){ pendingRender = false; render(); } }, 60));
 
 const GK = KEY + "-google";
@@ -322,7 +338,7 @@ const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZon
 function login(silent){
   const ci = document.getElementById("cid");
   if (ci && /\.apps\.googleusercontent\.com$/.test(ci.value.trim())){ G.cid = ci.value.trim(); saveG(); }
-  if (!G.cid){ toast("Cole o Client ID em Ajustes primeiro."); ui.view = "config"; render(false); return; }
+  if (!G.cid){ toast("Paste the Client ID in Settings first."); ui.view = "config"; render(false); return; }
   flush();
   const st = Math.random().toString(36).slice(2) + Date.now().toString(36);
   try { localStorage.setItem(GK + "-st", st); } catch (e){}
@@ -392,6 +408,7 @@ async function sync(){
     flush(); G.last = Date.now(); saveG(); setSync("ok");
     if (!G.email) fetchEmail();
     maybeCarry();
+    if (!READ) loadReadings();
     if (changed) maybeRender();
   } catch (e){
     if (e && e.auth){ if (!renew()){ setSync("off"); maybeRender(); } }
@@ -470,8 +487,8 @@ async function loadEvents(fromKey, days){
 }
 const evEnd = e => e.end ? (e.end.dateTime ? new Date(e.end.dateTime) : parse(e.end.date)) : new Date(evStart(e).getTime() + 1);
 function evRow(e){
-  const t = e.start.dateTime ? new Date(e.start.dateTime).toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" }) : "dia todo";
-  const title = esc(e.summary || "(sem título)");
+  const t = e.start.dateTime ? new Date(e.start.dateTime).toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" }) : "all day";
+  const title = esc(e.summary || "(no title)");
   const color = /^#[0-9a-f]{3,8}$/i.test(e.color || "") ? e.color : "#4f8fc0";
   const link = /^https:\/\//.test(e.htmlLink || "") ? `<a href="${esc(e.htmlLink)}" target="_blank" rel="noopener">${title}</a>` : title;
   return `<div class="evl"><span class="t">${t}</span><span class="c" style="background:${color}"></span><span>${link}${e.location ? `<br><span class="sum">${esc(e.location)}</span>` : ""}</span></div>`;
@@ -479,32 +496,32 @@ function evRow(e){
 async function fillEvents(){
   const box = document.getElementById("evbox"); if (!box) return;
   const from = box.dataset.from, days = +box.dataset.days;
-  if (!G.connected){ box.innerHTML = `<p class="muted">Conecte sua conta Google em <a href="#" data-act="tab" data-v="config">Ajustes</a> para ver seus compromissos aqui.</p>`; return; }
-  if (!tokenOK()){ box.innerHTML = `<p class="muted">A conexão com o Google expirou. <a href="#" data-act="login">Reconectar</a></p>`; return; }
-  if (!navigator.onLine){ box.innerHTML = `<p class="muted">Sem internet agora.</p>`; return; }
+  if (!G.connected){ box.innerHTML = `<p class="muted">Connect your Google account in <a href="#" data-act="tab" data-v="config">Settings</a> to see your events here.</p>`; return; }
+  if (!tokenOK()){ box.innerHTML = `<p class="muted">Your Google connection expired. <a href="#" data-act="login">Reconnect</a></p>`; return; }
+  if (!navigator.onLine){ box.innerHTML = `<p class="muted">You're offline right now.</p>`; return; }
   try {
     const evs = await loadEvents(from, days);
     if (!document.body.contains(box)) return;
-    const warn = calErr ? `<p class="sum" style="margin:6px 0 0">${calErr === 1 ? "Um calendário não respondeu" : calErr + " calendários não responderam"}. Toque em ↻ para tentar de novo.</p>` : "";
-    if (days === 1){ box.innerHTML = (evs.length ? evs.map(evRow).join("") : `<p class="muted">Nenhum compromisso neste dia.</p>`) + warn; return; }
+    const warn = calErr ? `<p class="sum" style="margin:6px 0 0">${calErr === 1 ? "One calendar didn't respond" : calErr + " calendars didn't respond"}. Tap ↻ to try again.</p>` : "";
+    if (days === 1){ box.innerHTML = (evs.length ? evs.map(evRow).join("") : `<p class="muted">Nothing scheduled for this day.</p>`) + warn; return; }
     let h = "";
     for (let i = 0; i < days; i++){
       const d = addDays(parse(from), i), k = dkey(d);
       const ds = parse(k), de = addDays(ds, 1);
       const list = evs.filter(e => evStart(e) < de && evEnd(e) > ds);
       const wd = fmt(d, { weekday:"long", day:"numeric" });
-      h += `<div class="evd">${wd.charAt(0).toUpperCase() + wd.slice(1)}</div>` + (list.length ? list.map(evRow).join("") : `<p class="sum" style="margin:2px 0 6px">livre</p>`);
+      h += `<div class="evd">${wd.charAt(0).toUpperCase() + wd.slice(1)}</div>` + (list.length ? list.map(evRow).join("") : `<p class="sum" style="margin:2px 0 6px">free</p>`);
     }
     box.innerHTML = h + warn;
     const cl = document.getElementById("calbox");
-    if (cl) cl.innerHTML = (cals || []).map(c => { const color = /^#[0-9a-f]{3,8}$/i.test(c.backgroundColor || "") ? c.backgroundColor : "#4f8fc0"; const nEv = evs.filter(e => e.cal === (c.summaryOverride || c.summary)).length; return `<label class="calrow"><input type="checkbox" data-cal="${esc(c.id)}" ${calOn(c) ? "checked" : ""}><span class="c" style="background:${color}"></span><span class="n">${esc(c.summaryOverride || c.summary || c.id)}${c.primary ? " (principal)" : ""}</span><span class="sum">${calOn(c) ? nEv + " nesta semana" : "oculto"}</span></label>`; }).join("") || `<p class="muted">Nenhum calendário encontrado.</p>`;
+    if (cl) cl.innerHTML = (cals || []).map(c => { const color = /^#[0-9a-f]{3,8}$/i.test(c.backgroundColor || "") ? c.backgroundColor : "#4f8fc0"; const nEv = evs.filter(e => e.cal === (c.summaryOverride || c.summary)).length; return `<label class="calrow"><input type="checkbox" data-cal="${esc(c.id)}" ${calOn(c) ? "checked" : ""}><span class="c" style="background:${color}"></span><span class="n">${esc(c.summaryOverride || c.summary || c.id)}${c.primary ? " (main)" : ""}</span><span class="sum">${calOn(c) ? nEv + " this week" : "hidden"}</span></label>`; }).join("") || `<p class="muted">No calendars found.</p>`;
   } catch (e){
-    box.innerHTML = e && e.auth ? `<p class="muted">A conexão com o Google expirou. <a href="#" data-act="login">Reconectar</a></p>` : `<p class="muted">Não foi possível carregar a agenda agora.</p>`;
+    box.innerHTML = e && e.auth ? `<p class="muted">Your Google connection expired. <a href="#" data-act="login">Reconnect</a></p>` : `<p class="muted">Couldn't load your calendar right now.</p>`;
   }
 }
 async function createEvent(){
   const ev = Object.assign({ d: ui.day }, tmpEv);
-  if (!ev.t){ const i = document.querySelector('[data-k="_ev.t"]'); if (i) i.focus(); toast("Dê um título ao evento."); return; }
+  if (!ev.t){ const i = document.querySelector('[data-k="_ev.t"]'); if (i) i.focus(); toast("Give the event a title."); return; }
   const day = ev.d || ui.day, body = { summary:ev.t };
   if (ev.l) body.location = ev.l;
   if (ev.n) body.description = ev.n;
@@ -516,16 +533,16 @@ async function createEvent(){
   try {
     await gapi(`${CAL}/calendars/primary/events`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
     Object.keys(evCache).forEach(k => delete evCache[k]);
-    tmpEv = {}; toast("Evento criado no Google Agenda."); render();
-  } catch (e){ toast(e && e.auth ? "Reconecte o Google em Ajustes e tente de novo." : "Não foi possível criar o evento."); }
+    tmpEv = {}; toast("Event added to Google Calendar."); render();
+  } catch (e){ toast(e && e.auth ? "Reconnect Google in Settings and try again." : "Couldn't create the event."); }
 }
 
 /* ================= AVISOS (sem alert/confirm) ================= */
 function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 3200); }
-function ask(msg, ok="Confirmar"){
+function ask(msg, ok="Confirm"){
   return new Promise(res => {
     const m = document.getElementById("modal");
-    m.innerHTML = `<div class="modal"><div><p>${esc(msg)}</p><div class="row"><button class="btn" id="m-no">Cancelar</button><button class="btn pri" id="m-ok">${esc(ok)}</button></div></div></div>`;
+    m.innerHTML = `<div class="modal"><div><p>${esc(msg)}</p><div class="row"><button class="btn" id="m-no">Cancel</button><button class="btn pri" id="m-ok">${esc(ok)}</button></div></div></div>`;
     const done = v => { m.innerHTML = ""; res(v); };
     document.getElementById("m-no").onclick = () => done(false);
     document.getElementById("m-ok").onclick = () => done(true);
@@ -574,11 +591,11 @@ function isoWeek(d){
 }
 const monday = d => { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay()+6)%7)); return m; };
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
-const fmt = (d,o) => d.toLocaleDateString("pt-BR", o);
+const fmt = (d,o) => d.toLocaleDateString("en-US", o);
 const todayKey = () => dkey(new Date());
 
 /* ================= ESTADO DE TELA ================= */
-const TABS = [["hoje","Hoje"],["semana","Semana"],["mes","Mês"],["areas","Áreas"],["track","Rastreadores"],["fin","Finanças"],["agenda","Agenda"],["config","⚙︎ Ajustes"]];
+const TABS = [];
 let ui = { view:"hoje", day: todayKey(), area:"trabalho", seg:{} };
 try { Object.assign(ui, JSON.parse(localStorage.getItem(KEY+"-ui")) || {}); ui.day = todayKey(); } catch(e){}
 const saveUI = () => { try { localStorage.setItem(KEY+"-ui", JSON.stringify({view:ui.view, area:ui.area, seg:ui.seg})); } catch(e){} };
@@ -600,19 +617,21 @@ const ICO = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
   bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>',
-  chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>'
+  chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  spirit:'<path d="M12 20c-4.5 0-8-3-8-7.5 3.2 0 5.8 1.6 8 4.3 2.2-2.7 4.8-4.3 8-4.3 0 4.5-3.5 7.5-8 7.5z"/><path d="M12 16.8c-2.2-2.3-2.2-6.6 0-10.8 2.2 4.2 2.2 8.5 0 10.8z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||""}</svg>`;
-const NAV = [["hoje","Hoje","home"],["semana","Semana","week"],["track","Hábitos","habit"],["fin","Finanças","wallet"],["mais","Mais","more"]];
-const UNDER_MAIS = ["mes","areas","agenda","config","terapia","mais"];
+const NAV = [["hoje","Today","home"],["semana","Week","week"],["track","Habits","habit"],["fin","Money","wallet"],["mais","More","more"]];
+const UNDER_MAIS = ["mes","areas","agenda","config","terapia","spirit","mais"];
 function segBar(view, opts){
   const cur = (ui.seg && ui.seg[view] && opts.some(o => o[0] === ui.seg[view])) ? ui.seg[view] : opts[0][0];
   return { cur, html:`<div class="seg" role="tablist">${opts.map(([k,t]) => `<button role="tab" data-act="seg" data-view="${view}" data-v="${k}" class="${cur===k?"on":""}">${t}</button>`).join("")}</div>` };
 }
 function weekStrip(){
   const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6), tk = todayKey();
-  const lab = `${mon.getDate()}${mon.getMonth()!==sun.getMonth()?" "+fmt(mon,{month:"short"}).replace(".",""):""} — ${sun.getDate()} de ${fmt(sun,{month:"short"}).replace(".","")}`;
-  let h = `<div class="wk-head"><h2>${lab}</h2><div class="wk-nav"><button class="arw" data-act="wk" data-s="-1" aria-label="Semana anterior">‹</button><button data-act="today">Hoje</button><button class="arw" data-act="wk" data-s="1" aria-label="Próxima semana">›</button></div></div><div class="strip">`;
+  const lab = `${fmt(mon,{month:"short"})} ${mon.getDate()} – ${mon.getMonth()!==sun.getMonth()?fmt(sun,{month:"short"})+" ":""}${sun.getDate()}`;
+  let h = `<div class="wk-head"><h2>${lab}</h2><div class="wk-nav"><button class="arw" data-act="wk" data-s="-1" aria-label="Previous week">‹</button><button data-act="today">Today</button><button class="arw" data-act="wk" data-s="1" aria-label="Next week">›</button></div></div><div class="strip">`;
   for (let i = 0; i < 7; i++){
     const dd = addDays(mon, i), k = dkey(dd);
     h += `<button data-act="pickday" data-d="${k}" class="${k===ui.day?"sel":""} ${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}"><small>${fmt(dd,{weekday:"short"}).replace(".","").slice(0,3)}</small><b>${dd.getDate()}</b></button>`;
@@ -630,7 +649,7 @@ function weekProgress(){
   return { pct: total ? Math.round(done / total * 100) : 0, done, total };
 }
 /* --- tarefas: lista livre, com etapas opcionais e passagem automática para o dia seguinte --- */
-const fmtShort = k => k ? k.slice(8,10) + "/" + k.slice(5,7) : "";
+const fmtShort = k => k ? parse(k).toLocaleDateString("en-US", { month:"short", day:"numeric" }) : "";
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 function getTasks(k){
   const day = S.days[k]; if (!day) return [];
@@ -661,11 +680,11 @@ function maybeCarry(){
   const t = todayKey(); if (carriedFor === t) return;
   carriedFor = t;
   const n = carryOver();
-  if (n){ toast(n === 1 ? "1 tarefa pendente passou para hoje." : `${n} tarefas pendentes passaram para hoje.`); maybeRender(); }
+  if (n){ toast(n === 1 ? "1 unfinished task moved to today." : `${n} unfinished tasks moved to today.`); maybeRender(); }
 }
 /* --- remédios: repetem todo dia no mesmo intervalo, até você encerrar --- */
 function medList(){
-  if (!Array.isArray(S.settings.medsV2)) S.settings.medsV2 = (S.settings.meds || []).filter(x => x && String(x).trim()).map((n,i) => ({ id:"old" + i, n, first:"08:00", every:24, from:"2000-01-01", to:"" }));
+  if (!Array.isArray(S.settings.medsV2)) S.settings.medsV2 = (S.settings.meds || []).filter(x => x && String(x).trim()).map((n,i) => ({ id:"old" + i, n, first:"08:00", every:24, from:"", to:"" }));
   return S.settings.medsV2;
 }
 function medTimes(m){
@@ -679,6 +698,171 @@ function dosesFor(k){
   const out = [];
   medList().forEach(m => { if (medActive(m, k)) medTimes(m).forEach(tm => out.push({ m, tm, key:tm.replace(":", "") })); });
   return out.sort((a,b) => a.tm.localeCompare(b.tm));
+}
+
+/* ===== armazenamento grande no aparelho (IndexedDB): leituras e áudios/vídeos ===== */
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open("my-planner", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction("kv", mode); const rq = fn(t.objectStore("kv")); t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); }));
+  return { get:k => tx("readonly", st => st.get(k)), set:(k,v) => tx("readwrite", st => st.put(v, k)), del:k => tx("readwrite", st => st.delete(k)) };
+})();
+
+/* ===== arquivos extras no Drive (pasta oculta do app) ===== */
+async function driveFind(name){
+  const r = await gapi(`${DRIVE}/files?spaces=appDataFolder&fields=files(id)&q=${encodeURIComponent(`name='${name}'`)}`);
+  return r.files && r.files[0] ? r.files[0].id : null;
+}
+async function driveSave(name, blob, mime){
+  if (!tokenOK()) throw { auth:true };
+  const id = await driveFind(name);
+  const meta = id ? {} : { name, parents:["appDataFolder"], mimeType:mime };
+  const init = await fetch(`${UPL}/files${id ? "/" + id : ""}?uploadType=resumable`, { method:id ? "PATCH" : "POST", headers:{ Authorization:"Bearer " + G.tok, "Content-Type":"application/json; charset=UTF-8", "X-Upload-Content-Type":mime }, body:JSON.stringify(meta) });
+  if (init.status === 401){ G.tok = ""; G.needLogin = true; saveG(); throw { auth:true }; }
+  const loc = init.headers.get("Location");
+  if (!init.ok || !loc) throw { status:init.status };
+  const up = await fetch(loc, { method:"PUT", headers:{ "Content-Type":mime }, body:blob });
+  if (!up.ok) throw { status:up.status };
+  return (await up.json()).id;
+}
+async function driveLoad(name){
+  if (!tokenOK()) throw { auth:true };
+  const id = await driveFind(name); if (!id) return null;
+  const r = await fetch(`${DRIVE}/files/${id}?alt=media`, { headers:{ Authorization:"Bearer " + G.tok } });
+  if (!r.ok) throw { status:r.status };
+  return r.blob();
+}
+
+/* ===== leitura do dia: lida do PDF que você importa, guardada só com você ===== */
+let READ = null, readBusy = false;
+const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+async function loadReadings(){
+  try { const r = await idb.get("readings"); if (r && r.days) READ = r; } catch (e){}
+  if (!READ && tokenOK()){
+    try { const b = await driveLoad("readings.json"); if (b){ READ = JSON.parse(await b.text()); await idb.set("readings", READ); } } catch (e){}
+  }
+  if (READ) maybeRender();
+}
+function loadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload = () => { const L = window.pdfjsLib || window["pdfjs-dist/build/pdf"]; if (!L) return rej(new Error("pdf.js")); L.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; window.pdfjsLib = L; res(L); };
+    sc.onerror = () => rej(new Error("offline"));
+    document.head.appendChild(sc);
+  });
+}
+async function parseReadingsPdf(buf, onProgress){
+  const L = await loadPdfJs();
+  const doc = await L.getDocument({ data:buf }).promise;
+  const lines = [];
+  for (let pn = 1; pn <= doc.numPages; pn++){
+    const pg = await doc.getPage(pn), tc = await pg.getTextContent();
+    const rows = [];
+    tc.items.forEach(it => {
+      if (!it.str || !it.str.trim()) return;
+      const y = it.transform[5]; let row = rows.find(r => Math.abs(r.y - y) <= 2.5);
+      if (!row){ row = { y, its:[] }; rows.push(row); }
+      row.its.push({ x:it.transform[4], w:it.width, s:it.str });
+    });
+    rows.sort((a,b) => b.y - a.y).forEach(row => {
+      row.its.sort((a,b) => a.x - b.x);
+      let t = "", end = null;
+      row.its.forEach(it => { if (end !== null && it.x - end > 1 && !/\s$/.test(t) && !/^\s/.test(it.s)) t += " "; t += it.s; end = it.x + it.w; });
+      t = t.replace(/\s+/g, " ").trim();
+      if (t) lines.push({ x:row.its[0].x, r:end, y:row.y, t, pn });
+    });
+    if (onProgress && pn % 10 === 0) onProgress(pn, doc.numPages);
+  }
+  const sorted = a => a.slice().sort((p,q) => p - q);
+  const xs = sorted(lines.map(l => l.x)), rs = sorted(lines.map(l => l.r));
+  const margin = xs[Math.floor(xs.length * 0.05)], full = rs[Math.floor(rs.length * 0.9)];
+  const head = new RegExp("^(" + MONTHS_EN.join("|") + ") (\\d{1,2})$");
+  const stop = /^(Afterword|Topical Index|Index|The Twelve Steps|The Twelve Traditions|Appendix|Acknowledgments)$/i;
+  const days = {}; let cur = null, paras = [], para = null, prev = null, quote = 0;
+  const finish = () => { if (para) paras.push(para); para = null; if (cur && paras.length) days[cur] = paras; paras = []; };
+  for (const l of lines){
+    const m = l.t.match(head);
+    if (m){ finish(); cur = pad(MONTHS_EN.indexOf(m[1]) + 1) + "-" + pad(+m[2]); prev = null; quote = 1; continue; }
+    if (cur && stop.test(l.t)){ finish(); cur = null; continue; }
+    if (!cur || /^\d{1,3}$/.test(l.t)) continue;
+    // logo abaixo da data vem a citação: vai até a linha da fonte, que vem depois do fecha-aspas
+    if (quote){
+      if (prev && (/[”"]$/.test(prev.t) || (l.x > margin + 25 && /page \d+$|^(Sex Addicts Anonymous|Voices of Recovery|Tradition|Step) /i.test(l.t)))){ if (para) paras.push(para); para = { c:true, t:l.t }; quote = 0; prev = l; continue; }
+      if (quote++ > 14){ quote = 0; }
+      else { if (!para) para = { c:true, t:l.t }; else para.t += " " + l.t; prev = l; continue; }
+    }
+    const centered = l.x > margin + 25, indent = !centered && l.x > margin + 3;
+    const prevShort = prev && prev.r < full - 45;
+    const prevQuoteEnd = prev && para && para.c && /[”"]$/.test(prev.t);
+    if (!para || para.c !== centered || indent || (!centered && prevShort) || prevQuoteEnd){
+      if (para) paras.push(para);
+      para = { c:centered, t:l.t };
+    } else para.t += (/-$/.test(para.t) && !/—$/.test(para.t) ? "" : " ") + l.t;
+    prev = l;
+  }
+  finish();
+  return days;
+}
+async function importReadings(file){
+  if (readBusy) return; readBusy = true;
+  const st = document.getElementById("rd-status");
+  const say = t => { const e = document.getElementById("rd-status"); if (e) e.textContent = t; };
+  try {
+    say("Reading the PDF…");
+    const days = await parseReadingsPdf(await file.arrayBuffer(), (a,b) => say(`Reading the PDF… page ${a} of ${b}`));
+    const n = Object.keys(days).length;
+    if (n < 300){ say(""); toast(n ? `Only ${n} days were found in this file. Is it the right book?` : "No dated readings were found in this file."); return; }
+    READ = { name:file.name.replace(/\.pdf$/i, ""), days, at:Date.now() };
+    await idb.set("readings", READ);
+    toast(`${n} daily readings imported.`);
+    if (tokenOK()) driveSave("readings.json", new Blob([JSON.stringify(READ)], { type:"application/json" }), "application/json").catch(() => {});
+    render();
+  } catch (e){
+    say(""); toast(e && e.message === "offline" ? "You need internet the first time you import." : "Couldn't read this PDF.");
+  } finally { readBusy = false; }
+}
+function readingFor(k){
+  if (!READ || !READ.days) return null;
+  return READ.days[k.slice(5)] || null;
+}
+function readingHtml(paras){
+  return `<div class="rd">${paras.map((p,i) => `<p class="${p.c ? "q" : ""} ${i === paras.length - 1 && !p.c ? "last" : ""}">${esc(p.t)}</p>`).join("")}</div>`;
+}
+
+/* ===== áudios e vídeos das preces ===== */
+const mediaUrls = {};
+async function mediaBlob(it){
+  if (!it.media) return null;
+  let b = null;
+  try { b = await idb.get("media-" + it.media.id); } catch (e){}
+  if (!b && tokenOK()){ try { b = await driveLoad("media-" + it.media.id); if (b) await idb.set("media-" + it.media.id, b); } catch (e){} }
+  return b;
+}
+async function fillMedia(){
+  for (const el of document.querySelectorAll("[data-media]")){
+    const it = S.toolkit.prayers.find(x => x.id === el.dataset.media); if (!it || !it.media) continue;
+    let url = mediaUrls[it.media.id];
+    if (!url){ const b = await mediaBlob(it); if (!b){ el.innerHTML = `<p class="sum">${G.connected ? "Couldn't load this file right now." : "This file is on another device. Connect Google to bring it here."}</p>`; continue; } url = mediaUrls[it.media.id] = URL.createObjectURL(b); }
+    if (!document.body.contains(el)) continue;
+    el.innerHTML = /^video/.test(it.media.type) ? `<video controls playsinline preload="metadata" src="${url}"></video>` : `<audio controls preload="metadata" src="${url}"></audio>`;
+  }
+}
+async function attachMedia(i, file){
+  const it = S.toolkit.prayers[i]; if (!it || !file) return;
+  if (file.size > 150 * 1024 * 1024){ toast("This file is too big. Use a file under 150 MB or add a link instead."); return; }
+  const id = newId();
+  try { await idb.set("media-" + id, file); } catch (e){ toast("Couldn't save the file on this device."); return; }
+  set(`toolkit.prayers.${i}.media`, { id, name:file.name, type:file.type || "audio/mpeg" });
+  render(); toast("File added.");
+  if (tokenOK()) driveSave("media-" + id, file, file.type || "application/octet-stream").catch(() => toast("Saved on this device. It will go to your Drive when Google is connected."));
+}
+function linkEmbed(url){
+  if (!/^https:\/\//i.test(url || "")) return "";
+  const y = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/i);
+  if (y) return `<iframe src="https://www.youtube-nocookie.com/embed/${esc(y[1])}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  return "";
 }
 const HC = [["#6f9a7a","#eef4ef"],["#4f8fc0","#e9f2f9"],["#d39a2f","#fbf3e2"],["#7a5ea8","#f2eef8"],["#e07b4f","#fcefe8"],["#c96f7e","#f9ecee"]];
 /* todo campo de texto vira uma caixa que quebra a linha e cresce */
@@ -696,23 +880,25 @@ document.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") a
 document.addEventListener("toggle", e => { if (e.target.tagName === "DETAILS") e.target.querySelectorAll("textarea").forEach(autosize); }, true);
 addEventListener("resize", () => document.querySelectorAll("#app textarea").forEach(autosize));
 const AREAS = [
-  {id:"trabalho", n:"Trabalho", c:"var(--roxo)", ic:"💼", t:"Minha vida profissional", dims:["Organização","Prazos","Parcerias","Aprendizado","Satisfação"]},
-  {id:"saude", n:"Saúde", c:"var(--salvia)", ic:"🌿", t:"Minha saúde", dims:["Dormir bem","Exercício","Comer bem","Consultas em dia","Ânimo"]},
-  {id:"rel", n:"Relacionamentos", c:"var(--rosa)", ic:"🤝", t:"Minhas conexões", dims:["Família","Amizades","Tempo junto","Conversas","Apoio"]},
-  {id:"lazer", n:"Lazer", c:"var(--terra)", ic:"☀️", t:"Meu descanso", dims:["Hobbies","Passeios","Desligar do trabalho","Novidades","Diversão"]},
-  {id:"fin", n:"Finanças", c:"var(--ocre)", ic:"💰", t:"Minha vida financeira", dims:["Contas em dia","Reserva","Gastos sob controle","Planos futuros","Registro"]},
-  {id:"dev", n:"Desenvolvimento", c:"var(--azul)", ic:"🌱", t:"Meu crescimento", dims:["Leitura","Cursos","Prática","Novos interesses","Reflexão"]},
+  {id:"trabalho", n:"Work", c:"var(--roxo)", ic:"💼", t:"Work", dims:[]},
+  {id:"saude", n:"Health", c:"var(--salvia)", ic:"🌿", t:"Health", dims:[]},
+  {id:"rel", n:"Relationships", c:"var(--rosa)", ic:"🤝", t:"Relationships", dims:[]},
+  {id:"lazer", n:"Leisure", c:"var(--terra)", ic:"☀️", t:"Leisure", dims:[]},
+  {id:"fin", n:"Money", c:"var(--ocre)", ic:"💰", t:"Money", dims:[]},
+  {id:"dev", n:"Growth", c:"var(--azul)", ic:"🌱", t:"Growth", dims:[]},
 ];
 const CATS = ["Moradia","Alimentação","Transporte","Saúde","Lazer","Educação","Outros"];
+const CAT_EN = { "Moradia":"Housing", "Alimentação":"Food", "Transporte":"Transport", "Saúde":"Health", "Lazer":"Leisure", "Educação":"Education", "Outros":"Other" };
+const catName = c => CAT_EN[c] || c;
 const LEMBRETES = [
-  "Pouco a pouco também chega lá.",
-  "Feito é melhor que perfeito.",
-  "Amanhã é outra chance.",
-  "Uma pausa também é produtiva.",
-  "Uma coisa de cada vez.",
-  "Você está fazendo mais do que imagina.",
-  "Cuidar de si é parte do trabalho.",
-  "Respire antes de responder."
+  "Little by little still gets you there.",
+  "Done is better than perfect.",
+  "Tomorrow is another chance.",
+  "Resting is productive too.",
+  "One thing at a time.",
+  "You're doing more than you think.",
+  "Taking care of yourself is part of the work.",
+  "Breathe before you answer."
 ];
 
 /* ================= COMPONENTES ================= */
@@ -733,18 +919,18 @@ const scale = (p, label, n, lo="", hi="", c="", from=1) =>
 const g2 = (...a) => `<div class="g2 st">${a.join("")}</div>`;
 const box = (cls, html) => `<div class="box ${cls}">${html}</div>`;
 const pnav = (small, title) =>
-  `<div class="pnav"><button class="btn round" data-act="prev" aria-label="Anterior">‹</button><h2><small>${small}</small>${title}</h2><button class="btn round" data-act="next" aria-label="Próximo">›</button></div>`;
-const dynList = (p, label, ph="Novo item", withCheck=true) => {
+  `<div class="pnav"><button class="btn round" data-act="prev" aria-label="Previous">‹</button><h2><small>${small}</small>${title}</h2><button class="btn round" data-act="next" aria-label="Next">›</button></div>`;
+const dynList = (p, label, ph="New item", withCheck=true) => {
   const arr = get(p) || [];
   return `<div class="f">${label?`<span class="lbl">${label}</span>`:""}${arr.map((it,i)=>
-    `<div class="list-item">${withCheck?`<input type="checkbox" data-k="${p}.${i}.d" ${it&&it.d?"checked":""}>`:""}<input type="text" data-k="${p}.${i}.t" value="${esc(it&&it.t)}" placeholder="${esc(ph)}"><button class="del" data-act="delItem" data-arr="${p}" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}
-    <button class="btn sm" data-act="addItem" data-arr="${p}" style="margin-top:6px">+ adicionar</button></div>`;
+    `<div class="list-item">${withCheck?`<input type="checkbox" data-k="${p}.${i}.d" ${it&&it.d?"checked":""}>`:""}<input type="text" data-k="${p}.${i}.t" value="${esc(it&&it.t)}" placeholder="${esc(ph)}"><button class="del" data-act="delItem" data-arr="${p}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
+    <button class="btn sm" data-act="addItem" data-arr="${p}" style="margin-top:6px">+ add</button></div>`;
 };
 const strList = (p, label, ph) => {
   const arr = get(p) || [];
   return `<div class="f">${label?`<span class="lbl">${label}</span>`:""}${arr.map((t,i)=>
-    `<div class="list-item"><span class="mk" style="color:var(--faint)">•</span><input type="text" data-k="${p}.${i}" data-rr="1" value="${esc(t)}" placeholder="${esc(ph)}"><button class="del" data-act="delStr" data-arr="${p}" data-i="${i}" aria-label="Remover">×</button></div>`).join("")}
-    <button class="btn sm" data-act="addStr" data-arr="${p}" style="margin-top:6px">+ adicionar</button></div>`;
+    `<div class="list-item"><span class="mk" style="color:var(--faint)">•</span><input type="text" data-k="${p}.${i}" data-rr="1" value="${esc(t)}" placeholder="${esc(ph)}"><button class="del" data-act="delStr" data-arr="${p}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
+    <button class="btn sm" data-act="addStr" data-arr="${p}" style="margin-top:6px">+ add</button></div>`;
 };
 function hasContent(o){
   if (o == null) return false;
@@ -758,121 +944,122 @@ function vHoje(){
   const isToday = k === todayKey();
   let h = "";
   const lb = S.settings.lastBackup ? Math.floor((Date.now() - new Date(S.settings.lastBackup)) / 864e5) : null;
-  if (G.connected && G.needLogin && !tokenOK()) h += `<div class="banner"><span>Sua conexão com o Google expirou.</span><button class="btn sm" data-act="login">Reconectar</button></div>`;
-  else if (!G.connected && !storageOK) h += `<div class="banner err">⚠️ Não foi possível salvar neste navegador. Faça um backup em Ajustes antes de fechar.</div>`;
-  else if (!G.connected && hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"Você ainda não fez nenhum backup.":`Último backup há ${lb} dias.`}</span><button class="btn sm" data-act="export">Fazer backup</button></div>`;
+  if (G.connected && G.needLogin && !tokenOK()) h += `<div class="banner"><span>Your Google connection expired.</span><button class="btn sm" data-act="login">Reconnect</button></div>`;
+  else if (!G.connected && !storageOK) h += `<div class="banner err">⚠️ This browser couldn't save your data. Make a backup in Settings before closing.</div>`;
+  else if (!G.connected && hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"You haven't made a backup yet.":`Last backup ${lb} days ago.`}</span><button class="btn sm" data-act="export">Back up</button></div>`;
 
   h += `<div class="hello">${saudacao()}${S.settings.name ? ", " + esc(S.settings.name.trim()) : ""}</div>`;
   h += weekStrip();
   const wp = weekProgress();
-  h += `<div class="panel"><h3>Progresso da semana <b>${wp.pct}%</b></h3><div class="prog"><i style="width:${wp.pct}%"></i></div><p class="sum" style="margin:6px 0 0">${wp.total ? `${wp.done} de ${wp.total} hábitos e tarefas concluídos` : "Cadastre hábitos e tarefas para acompanhar"}</p></div>`;
+  h += `<div class="panel"><h3>This week <b>${wp.pct}%</b></h3><div class="prog"><i style="width:${wp.pct}%"></i></div><p class="sum" style="margin:6px 0 0">${wp.total ? `${wp.done} of ${wp.total} habits and tasks done` : "Add habits and tasks to track your week"}</p></div>`;
 
   // prioridade
   const prio = get(`${p}.prio`) ?? get(`${p}.umaCoisa`) ?? get(`${p}.mit`) ?? "";
   const ontem = get(`days.${dkey(addDays(d, -1))}.intAmanha`);
-  h += `<div class="panel"><h3>Prioridade do dia</h3><textarea class="one" rows="1" data-k="${p}.prio" placeholder="O que faria o dia valer a pena?">${esc(prio)}</textarea>${ontem ? `<p class="sum" style="margin:6px 0 0">Ontem você escreveu: ${esc(ontem)}</p>` : ""}</div>`;
+  h += `<div class="panel"><h3>Top priority</h3><textarea class="one" rows="1" data-k="${p}.prio" placeholder="What would make today worth it?">${esc(prio)}</textarea>${ontem ? `<p class="sum" style="margin:6px 0 0">Yesterday you wrote: ${esc(ontem)}</p>` : ""}</div>`;
 
   // tarefas
   const tasks = getTasks(k), live = tasks.filter(x => !x.mv);
-  h += `<div class="panel"><h3>Tarefas <b>${live.filter(x => x.d).length}/${live.length}</b></h3>`;
+  h += `<div class="panel"><h3>To do list <b>${live.filter(x => x.d).length}/${live.length}</b></h3>`;
   tasks.forEach((x,i) => {
-    if (x.mv){ h += `<div class="trow mv"><span class="ck"></span><div class="tt" style="padding-top:5px">${esc(x.t)}<small>passou para ${fmtShort(x.mv)}</small></div></div>`; return; }
+    if (x.mv){ h += `<div class="trow mv"><span class="ck"></span><div class="tt" style="padding-top:5px">${esc(x.t)}<small>moved to ${fmtShort(x.mv)}</small></div></div>`; return; }
     const st = x.s || [];
-    h += `<div class="trow ${x.d ? "on" : ""}"><button class="ck" data-act="tk" data-i="${i}" aria-label="Concluir tarefa"></button><div class="tt"><textarea class="one" rows="1" data-tk="${i}" placeholder="Tarefa">${esc(x.t)}</textarea>${x.from ? `<small>veio de ${fmtShort(x.from)}</small>` : ""}`;
-    if (st.length || x.so) h += `<div class="steps">${st.map((z,j) => `<div class="srow ${z.d ? "on" : ""}"><button class="ck" data-act="tks" data-i="${i}" data-j="${j}" aria-label="Concluir etapa"></button><textarea class="one" rows="1" data-tk="${i}" data-sj="${j}" placeholder="Etapa ${j+1}">${esc(z.t)}</textarea><button class="del" data-act="tksDel" data-i="${i}" data-j="${j}" aria-label="Apagar etapa">×</button></div>`).join("")}<button class="btn sm ghost" data-act="tksAdd" data-i="${i}">+ etapa</button></div>`;
-    h += `</div><div class="tact"><button class="del" data-act="tkDel" data-i="${i}" aria-label="Apagar tarefa">×</button>${st.length || x.so ? "" : `<button class="del" data-act="tksAdd" data-i="${i}" title="Dividir em etapas" aria-label="Dividir em etapas" style="font-size:.9rem">⋯</button>`}</div></div>`;
+    h += `<div class="trow ${x.d ? "on" : ""}"><button class="ck" data-act="tk" data-i="${i}" aria-label="Mark task as done"></button><div class="tt"><textarea class="one" rows="1" data-tk="${i}" placeholder="Task">${esc(x.t)}</textarea>${x.from ? `<small>carried over from ${fmtShort(x.from)}</small>` : ""}`;
+    if (st.length || x.so) h += `<div class="steps">${st.map((z,j) => `<div class="srow ${z.d ? "on" : ""}"><button class="ck" data-act="tks" data-i="${i}" data-j="${j}" aria-label="Mark step as done"></button><textarea class="one" rows="1" data-tk="${i}" data-sj="${j}" placeholder="Step ${j+1}">${esc(z.t)}</textarea><button class="del" data-act="tksDel" data-i="${i}" data-j="${j}" aria-label="Delete step">×</button></div>`).join("")}<button class="btn sm ghost" data-act="tksAdd" data-i="${i}">+ step</button></div>`;
+    else h += `<button class="btn sm ghost" data-act="tksAdd" data-i="${i}" style="padding:2px 0;margin-top:2px">+ add steps</button>`;
+    h += `</div><div class="tact"><button class="del" data-act="tkDel" data-i="${i}" aria-label="Delete task">×</button></div></div>`;
   });
-  h += `<div class="tadd"><textarea class="one" rows="1" id="tk-new" placeholder="Nova tarefa"></textarea><button class="btn sm" data-act="tkAdd">Adicionar</button></div>`;
-  h += `<p class="sum" style="margin:8px 0 0">O que não for concluído passa sozinho para o dia seguinte.</p></div>`;
+  h += `<div class="tadd"><textarea class="one" rows="1" id="tk-new" placeholder="${tasks.length ? "Add another task" : "Write a task"}"></textarea><button class="btn round" data-act="tkAdd" aria-label="Add task" title="Add task" style="flex:none;font-size:1.35rem;background:var(--ink);color:#fff;border-color:var(--ink)">+</button></div>`;
+  h += `<p class="sum" style="margin:8px 0 0">Unfinished tasks move to the next day automatically.</p></div>`;
 
   // hábitos
   const hb = S.settings.habits.map((n,i) => [n,i]).filter(([n]) => n && n.trim());
   const hDone = hb.filter(([,i]) => get(`months.${mk}.hab.${i}.${dn}`)).length;
-  h += `<div class="panel"><h3>Hábitos <b>${hDone}/${hb.length}</b></h3>` + (hb.length ? hb.map(([n,i]) => { const hp = `months.${mk}.hab.${i}.${dn}`, on = !!get(hp); return `<label class="hrow ${on?"on":""}"><input type="checkbox" data-k="${hp}" data-rr="1" ${on?"checked":""}><span class="ck"></span><span class="nm">${esc(n)}</span></label>`; }).join("") : `<p class="muted" style="margin:0">Cadastre seus hábitos na aba <a href="#" data-act="tab" data-v="track">Hábitos</a>.</p>`) + `</div>`;
+  h += `<div class="panel"><h3>Habits <b>${hDone}/${hb.length}</b></h3>` + (hb.length ? hb.map(([n,i]) => { const hp = `months.${mk}.hab.${i}.${dn}`, on = !!get(hp); return `<label class="hrow ${on?"on":""}"><input type="checkbox" data-k="${hp}" data-rr="1" ${on?"checked":""}><span class="ck"></span><span class="nm">${esc(n)}</span></label>`; }).join("") : `<p class="muted" style="margin:0">Add your habits in the <a href="#" data-act="tab" data-v="track">Habits</a> tab.</p>`) + `</div>`;
 
   // sono e remédios
   const doses = dosesFor(k);
-  let sr = g2(inp(`months.${mk}.sleep.${dn}.h`, "Horas de sono", "ex.: 7.5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energia", 5, "baixa", "alta", "var(--salvia)"));
-  if (doses.length) sr += doses.map(({m,tm,key}) => { const r = get(`${p}.dose.${m.id}.${key}`) || {}; return `<div class="hrow ${r.ok ? "on" : ""}" data-act="dose" data-m="${esc(m.id)}" data-t="${key}" role="button"><span class="ck"></span><span class="nm">${tm} · ${esc(m.n || "Medicamento")}</span>${r.ok && r.at ? `<small class="at">às ${esc(r.at)}</small>` : ""}</div>`; }).join("");
-  else sr += `<p class="muted" style="margin:0">Cadastre seus remédios em Hábitos → Medicação. Eles aparecem aqui todo dia, nos horários certos.</p>`;
-  h += `<div class="panel"><h3>Sono e remédios</h3>${sr}</div>`;
+  let sr = g2(inp(`months.${mk}.sleep.${dn}.h`, "Hours of sleep", "e.g. 7.5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energy", 5, "low", "high", "var(--salvia)"));
+  if (doses.length) sr += doses.map(({m,tm,key}) => { const r = get(`${p}.dose.${m.id}.${key}`) || {}; return `<div class="hrow ${r.ok ? "on" : ""}" data-act="dose" data-m="${esc(m.id)}" data-t="${key}" role="button"><span class="ck"></span><span class="nm">${tm} · ${esc(m.n || "Medication")}</span>${r.ok && r.at ? `<small class="at">taken ${esc(r.at)}</small>` : ""}</div>`; }).join("");
+  else sr += `<p class="muted" style="margin:0">Add your medications in Habits → Medication. They show up here every day, at the right times.</p>`;
+  h += `<div class="panel"><h3>Sleep and medication</h3>${sr}</div>`;
 
   // agenda
-  h += `<div class="panel"><h3>Agenda <span><button class="btn sm ghost" data-act="evRefresh" aria-label="Atualizar agenda">↻</button> <button class="btn sm" data-act="newEv" data-d="${k}">+ evento</button></span></h3><div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div></div>`;
+  h += `<div class="panel"><h3>Calendar <span><button class="btn sm ghost" data-act="evRefresh" aria-label="Refresh calendar">↻</button> <button class="btn sm" data-act="newEv" data-d="${k}">+ event</button></span></h3><div id="evbox" data-from="${k}" data-days="1"><p class="muted">Loading…</p></div></div>`;
 
-  h += card("Anotações", ta(`${p}.livre`, "", "", 3, "Escreva o que quiser"), {c:"var(--salvia)", id:"livre"});
-  const boa = get(`${p}.boa`) ?? get(`${p}.gratidao`) ?? get(`${p}.vitoria`) ?? "";
-  h += card("Fechamento do dia",
-    scale(`${p}.dia`, "Como foi o dia", 5, "difícil", "ótimo", "var(--terra)") +
-    `<label class="f"><span>Uma coisa boa</span><textarea rows="1" class="one" data-k="${p}.boa">${esc(boa)}</textarea></label>` +
-    `<label class="f"><span>Amanhã eu quero</span><textarea rows="1" class="one" data-k="${p}.intAmanha">${val(`${p}.intAmanha`)}</textarea></label>`, {c:"var(--terra)", id:"fech"});
+  const rdg = readingFor(k);
+  if (rdg) h += card(`Daily reading · ${fmt(d,{month:"long",day:"numeric"})}`, readingHtml(rdg), {c:"var(--ocre)", id:"reading"});
+  h += card("Notes", ta(`${p}.livre`, "", "", 3, "Write anything"), {c:"var(--salvia)", id:"livre"});
+  h += card("End of day",
+    scale(`${p}.dia`, "How was your day?", 5, "hard", "great", "var(--terra)") +
+    `<label class="f"><span>Tomorrow I want to</span><textarea rows="1" class="one" data-k="${p}.intAmanha">${val(`${p}.intAmanha`)}</textarea></label>`, {c:"var(--terra)", id:"fech"});
 
   const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
-  h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
+  h += `<div class="remind"><span class="lbl">Reminder</span><p>${li}</p></div>`;
   return h;
 }
-function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
+function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
 
 function vSemana(){
   const d = parse(ui.day), mon = monday(d), wk = isoWeek(d), p = `weeks.${wk}`;
-  let h = `<div class="hello">Minha semana</div>` + weekStrip();
-  const sg = segBar("semana", [["plan","Planejar"],["ref","Refeições"],["bal","Balanço"]]);
+  let h = `<div class="hello">My week</div>` + weekStrip();
+  const sg = segBar("semana", [["plan","Plan"],["ref","Meals"],["bal","Review"]]);
   h += sg.html;
   if (sg.cur === "plan"){
-    h += `<div class="panel"><h3>Prioridades da semana</h3>${lines(`${p}.prios`, "", 3, "#")}</div>`;
+    h += `<div class="panel"><h3>Weekly priorities</h3>${lines(`${p}.prios`, "", 3, "#")}</div>`;
     let pd = "";
     for (let i = 0; i < 7; i++){
       const dd = addDays(mon, i), k = dkey(dd), wd = fmt(dd,{weekday:"short"}).replace(".","");
       const pr = get(`days.${k}.prio`) ?? get(`days.${k}.umaCoisa`) ?? get(`days.${k}.mit`) ?? "";
       const tl = getTasks(k).filter(x => !x.mv), td = tl.filter(x => x.d).length;
-      pd += `<div class="calrow" data-act="pickday" data-d="${k}" role="button" style="cursor:pointer"><b style="width:48px;flex:none;font-weight:600">${wd.charAt(0).toUpperCase()+wd.slice(1)} ${dd.getDate()}</b><span class="n">${pr ? esc(pr) : `<span class="sum">sem prioridade</span>`}</span>${tl.length ? `<span class="sum">${td}/${tl.length}</span>` : ""}</div>`;
+      pd += `<div class="calrow" data-act="pickday" data-d="${k}" role="button" style="cursor:pointer"><b style="width:48px;flex:none;font-weight:600">${wd.charAt(0).toUpperCase()+wd.slice(1)} ${dd.getDate()}</b><span class="n">${pr ? esc(pr) : `<span class="sum">no priority yet</span>`}</span>${tl.length ? `<span class="sum">${td}/${tl.length}</span>` : ""}</div>`;
     }
-    h += `<div class="panel"><h3>Dia a dia</h3>${pd}<p class="sum" style="margin:6px 0 0">Toque num dia para abri-lo.</p></div>`;
-    h += card("Esvaziar a cabeça", ta(`${p}.dump`, "", "Liste tudo o que está pendente; depois decida o que entra na semana.", 4), {c:"var(--ocre)"});
+    h += `<div class="panel"><h3>Day by day</h3>${pd}<p class="sum" style="margin:6px 0 0">Tap a day to open it.</p></div>`;
+    h += card("Brain dump", ta(`${p}.dump`, "", "List everything on your mind, then decide what goes into this week.", 4), {c:"var(--ocre)"});
   }
   if (sg.cur === "ref"){
-    const MEALS = [["c","Café da manhã"],["a","Almoço"],["j","Jantar"],["l","Lanches"]];
+    const MEALS = [["c","Breakfast"],["a","Lunch"],["j","Dinner"],["l","Snacks"]];
     let ref = "";
     for (let i = 0; i < 7; i++){
       const dd = addDays(mon, i), wd = fmt(dd,{weekday:"long"});
       ref += `<div class="meal"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}</b><div class="meal g4">${MEALS.map(([m,n])=>`<input type="text" data-k="${p}.ref.${i}.${m}" value="${val(`${p}.ref.${i}.${m}`)}" placeholder="${n}">`).join("")}</div></div>`;
     }
-    h += card("Refeições", ref, {c:"var(--terra)"});
-    h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {c:"var(--terra)"});
+    h += card("Meal plan", ref, {c:"var(--terra)"});
+    h += card("Shopping list", dynList(`${p}.compras`, "", "Item"), {c:"var(--terra)"});
   }
-  if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2) + ta(`${p}.rv.diferente`, "O que vou mudar?", "", 2) + scale(`${p}.rv.nota`, "Nota da semana", 10, "", "", "var(--roxo)") + `</div>`;
+  if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "What went well?", "", 2) + ta(`${p}.rv.diferente`, "What will I change?", "", 2) + scale(`${p}.rv.nota`, "Rate your week", 10, "", "", "var(--roxo)") + `</div>`;
   return h;
 }
 
 function vMes(){
   const d = parse(ui.day), mk = mkey(d), p = `months.${mk}`;
   const mes = fmt(d,{month:"long"}); const Mes = mes.charAt(0).toUpperCase()+mes.slice(1);
-  let h = pnav("Meu mês", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
-  const sg = segBar("mes", [["cal","Calendário"],["obj","Objetivos"],["bal","Balanço"]]);
+  let h = pnav("My month", `${Mes} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  const sg = segBar("mes", [["cal","Calendar"],["obj","Goals"],["bal","Review"]]);
   h += sg.html;
   if (sg.cur === "cal"){
     const first = new Date(d.getFullYear(), d.getMonth(), 1), off = first.getDay(), n = daysIn(d), tk = todayKey();
-    let cal = `<div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
+    let cal = `<div class="cal">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="wd">${x}</div>`).join("")}`;
     for (let i = 0; i < off; i++) cal += `<button class="empty" tabindex="-1"></button>`;
     for (let i = 1; i <= n; i++){ const k = `${mk}-${pad(i)}`; cal += `<button data-act="goday" data-d="${k}" class="${k===tk?"today":""} ${hasContent(S.days[k])?"has":""}">${i}</button>`; }
-    cal += `</div><p class="muted" style="margin:8px 0 0">Toque num dia para abri-lo. O ponto roxo indica dias com algo escrito.</p>`;
+    cal += `</div><p class="muted" style="margin:8px 0 0">Tap a day to open it. A purple dot means you wrote something that day.</p>`;
     h += `<div class="panel">${cal}</div>`;
   }
-  if (sg.cur === "obj") h += `<div class="panel"><h3>Objetivos do mês</h3>${lines(`${p}.metas`, "", 3, "#", ["Objetivo principal","Outro objetivo","Algo só para mim"])}</div>`;
-  if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2) + ta(`${p}.rv.diferente`, "O que vou mudar no próximo mês?", "", 2) + scale(`${p}.rv.nota`, "Nota do mês", 10, "", "", "var(--roxo)") + `</div>`;
+  if (sg.cur === "obj") h += `<div class="panel"><h3>Monthly goals</h3>${lines(`${p}.metas`, "", 3, "#", ["Main goal","Another goal","Something just for me"])}</div>`;
+  if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "What went well?", "", 2) + ta(`${p}.rv.diferente`, "What will I change next month?", "", 2) + scale(`${p}.rv.nota`, "Rate your month", 10, "", "", "var(--roxo)") + `</div>`;
   return h;
 }
 
 function vAreas(){
   const mk = mkey(new Date());
-  let h = `<div class="hello">Áreas da vida</div><p class="hint" style="margin:-6px 2px 12px">Um objetivo e o próximo passo para cada área. A nota é deste mês.</p><div class="panel">`;
+  let h = `<div class="hello">Life areas</div><p class="hint" style="margin:-6px 2px 12px">One goal and a next step for each area. The rating is for this month.</p><div class="panel">`;
   AREAS.forEach(a => {
     const ap = `areas.${a.id}`;
     const obj = get(`${ap}.obj`) ?? get(`${ap}.metas.0`) ?? "";
     h += `<div class="arow"><b><span class="dot" style="--c:${a.c};width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block"></span>${a.n}</b>
-      <label class="f" style="margin-bottom:6px"><span>Objetivo</span><textarea class="one" rows="1" data-k="${ap}.obj">${esc(obj)}</textarea></label>
-      <label class="f" style="margin-bottom:6px"><span>Próximo passo</span><textarea class="one" rows="1" data-k="${ap}.passo">${val(`${ap}.passo`)}</textarea></label>
-      ${scale(`${ap}.nota.${mk}`, "Como estou nesta área", 5, "", "", a.c)}</div>`;
+      <label class="f" style="margin-bottom:6px"><span>Goal</span><textarea class="one" rows="1" data-k="${ap}.obj">${esc(obj)}</textarea></label>
+      <label class="f" style="margin-bottom:6px"><span>Next step</span><textarea class="one" rows="1" data-k="${ap}.passo">${val(`${ap}.passo`)}</textarea></label>
+      ${scale(`${ap}.nota.${mk}`, "How am I doing here?", 5, "", "", a.c)}</div>`;
   });
   return h + `</div>`;
 }
@@ -880,8 +1067,8 @@ function vAreas(){
 function vTrack(){
   const d = parse(ui.day), mk = mkey(d), n = daysIn(d), p = `months.${mk}`;
   const mes = fmt(d,{month:"long"});
-  let h = pnav("Hábitos e saúde", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
-  const sg = segBar("track", [["hab","Hábitos"],["sono","Sono"],["med","Medicação"]]);
+  let h = pnav("Habits and health", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  const sg = segBar("track", [["hab","Habits"],["sono","Sleep"],["med","Medication"]]);
   h += sg.html;
   const tk = todayKey();
   if (sg.cur === "hab"){
@@ -893,14 +1080,14 @@ function vTrack(){
       for (let j = 1; j <= n; j++){
         const k = `${mk}-${pad(j)}`, on = !!get(`${p}.hab.${i}.${j}`), fut = k > tk;
         if (on) cnt++; if (!fut) upto++;
-        dots += `<button data-act="hab" data-i="${i}" data-d="${j}" class="${on?"on":""} ${k===tk?"td":""} ${fut?"fut":""}" aria-label="Dia ${j}${on?", feito":""}" ${fut?"disabled":""}></button>`;
+        dots += `<button data-act="hab" data-i="${i}" data-d="${j}" class="${on?"on":""} ${k===tk?"td":""} ${fut?"fut":""}" aria-label="Day ${j}${on?", done":""}" ${fut?"disabled":""}></button>`;
       }
       const pct = upto ? Math.round(cnt / upto * 100) : 0;
       h += `<div class="habc" style="--c:${c};--b:${bg}"><div class="hd"><b>${esc(name)}</b><span class="pc">${pct}%</span></div><div class="dots">${dots}</div></div>`;
     });
-    if (!S.settings.habits.some(x => x && x.trim())) h += `<p class="muted">Adicione seus hábitos abaixo.</p>`;
-    h += card("Editar meus hábitos", strList("settings.habits", "", "Nome do hábito"), {c:"var(--salvia)"});
-    h += card("Reflexões do mês", g2(ta(`${p}.habRef1`, "Observações sobre os hábitos", "", 2), ta(`${p}.habRef2`, "Mudanças para o próximo mês", "", 2)), {c:"var(--salvia)"});
+    if (!S.settings.habits.some(x => x && x.trim())) h += `<p class="muted">Add your habits below.</p>`;
+    h += card("Edit my habits", strList("settings.habits", "", "Habit name"), {c:"var(--salvia)"});
+    h += card("Monthly notes", g2(ta(`${p}.habRef1`, "How did my habits go?", "", 2), ta(`${p}.habRef2`, "Changes for next month", "", 2)), {c:"var(--salvia)"});
     return h;
   }
   // sono
@@ -909,29 +1096,31 @@ function vTrack(){
   for (let i = 1; i <= n; i++){
     const hh = num(get(`${p}.sleep.${i}.h`)), e = +get(`${p}.sleep.${i}.e`) || 0;
     if (hh){ tot += hh; cnt++; }
-    sl += `<div style="height:${Math.min(hh,12)/12*100}%;background:${EC[e]}" title="Dia ${i}: ${hh||"—"} h"></div>`;
+    sl += `<div style="height:${Math.min(hh,12)/12*100}%;background:${EC[e]}" title="Day ${i}: ${hh||"—"} h"></div>`;
   }
   sl += `</div><div class="bars-x">${Array.from({length:n},(_,i)=>`<span>${(i+1)%5===0||i===0?i+1:""}</span>`).join("")}</div>`;
-  sl += `<div class="legend"><span>Energia:</span>${[1,2,3,4,5].map(e=>`<span><i style="background:${EC[e]}"></i>${e}</span>`).join("")}</div>`;
-  sl += `<p class="sum" style="margin:10px 0 4px">${cnt?`Média do mês: ${(tot/cnt).toFixed(1).replace(".",",")} h em ${cnt} noites registradas.`:"Registre seu sono na tela Hoje."}</p>`;
+  sl += `<div class="legend"><span>Energy:</span>${[1,2,3,4,5].map(e=>`<span><i style="background:${EC[e]}"></i>${e}</span>`).join("")}</div>`;
+  sl += `<p class="sum" style="margin:10px 0 4px">${cnt?`Monthly average: ${(tot/cnt).toFixed(1)} h over ${cnt} nights.`:"Log your sleep on the Today screen."}</p>`;
   let rows = ""; for (let i = 1; i <= n; i++) rows += `<tr><td>${i}</td><td><input type="number" step="0.5" inputmode="decimal" data-k="${p}.sleep.${i}.h" value="${val(`${p}.sleep.${i}.h`)}" placeholder="h"></td><td><select data-k="${p}.sleep.${i}.e">${["","1","2","3","4","5"].map(o=>`<option ${String(get(`${p}.sleep.${i}.e`)??"")===o?"selected":""}>${o}</option>`).join("")}</select></td></tr>`;
-  sl += `<details><summary class="muted" style="cursor:pointer">✎ Editar registros do mês</summary><table class="mini"><tr><th>Dia</th><th>Horas</th><th>Energia</th></tr>${rows}</table><button class="btn sm" data-act="rerender" style="margin-top:8px">Atualizar gráfico</button></details>`;
+  sl += `<details><summary class="muted" style="cursor:pointer">✎ Edit this month's entries</summary><table class="mini"><tr><th>Day</th><th>Hours</th><th>Energy</th></tr>${rows}</table><button class="btn sm" data-act="rerender" style="margin-top:8px">Update chart</button></details>`;
   if (sg.cur === "sono"){ h += `<div class="panel">${sl}</div>`; return h; }
   // medicação
   const meds = medList(), tk2 = todayKey();
-  let md = `<p class="hint">Cada remédio aparece todo dia na tela Hoje, nos horários abaixo, até você encerrar.</p>`;
+  let md = `<p class="hint">Each medication shows up on Today at these times, every day, from the start date until the last day. Leave the last day empty if it's ongoing.</p>`;
   meds.forEach((m,i) => {
     const ended = m.to && m.to < tk2, mp = `settings.medsV2.${i}`;
-    md += `<div class="medc ${ended ? "off" : ""}"><label class="f" style="margin-bottom:4px"><span>Remédio e dose</span><textarea class="one" rows="1" data-k="${mp}.n" placeholder="Ex.: vitamina D 2000 UI">${esc(m.n || "")}</textarea></label>
-      <div class="g3"><label class="f"><span>Primeiro horário</span><input type="time" data-k="${mp}.first" data-rr="1" value="${esc(m.first || "08:00")}"></label>
-      <label class="f"><span>Repetir</span><select data-k="${mp}.every" data-rr="1">${[[24,"1 vez ao dia"],[12,"a cada 12 h"],[8,"a cada 8 h"],[6,"a cada 6 h"],[4,"a cada 4 h"]].map(([v,t]) => `<option value="${v}" ${String(m.every || 24) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
-      <div class="times">Horários: ${medTimes(m).join(" · ")}${ended ? ` · encerrado em ${fmtShort(m.to)}` : m.to ? ` · até ${fmtShort(m.to)}` : ""}</div>
-      <div class="row" style="gap:6px;flex-wrap:wrap">${ended || m.to ? `<button class="btn sm" data-act="medResume" data-i="${i}">Voltar a tomar</button>` : `<button class="btn sm" data-act="medStop" data-i="${i}">Parar a partir de amanhã</button>`}<button class="btn sm ghost" data-act="medDel" data-i="${i}" style="color:var(--terra)">Excluir</button></div></div>`;
+    md += `<div class="medc ${ended ? "off" : ""}"><label class="f" style="margin-bottom:4px"><span>Medication and dose</span><textarea class="one" rows="1" data-k="${mp}.n" placeholder="e.g. Vitamin D 2000 IU">${esc(m.n || "")}</textarea></label>
+      <div class="g3"><label class="f"><span>First dose at</span><input type="time" data-k="${mp}.first" data-rr="1" value="${esc(m.first || "08:00")}"></label>
+      <label class="f"><span>Repeat</span><select data-k="${mp}.every" data-rr="1">${[[24,"once a day"],[12,"every 12 h"],[8,"every 8 h"],[6,"every 6 h"],[4,"every 4 h"]].map(([v,t]) => `<option value="${v}" ${String(m.every || 24) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
+      <div class="g3"><label class="f"><span>Start date</span><input type="date" data-k="${mp}.from" data-rr="1" value="${esc(m.from && m.from > "2001" ? m.from : "")}"></label>
+      <label class="f"><span>Last day</span><input type="date" data-k="${mp}.to" data-rr="1" value="${esc(m.to || "")}"></label></div>
+      <div class="times">Times: ${medTimes(m).join(" · ")} · ${ended ? `finished on ${fmtShort(m.to)}` : m.to ? `until ${fmtShort(m.to)}` : "ongoing"}</div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${ended ? `<button class="btn sm" data-act="medResume" data-i="${i}">Take again</button>` : ""}<button class="btn sm ghost" data-act="medDel" data-i="${i}" style="color:var(--terra)">Delete</button></div></div>`;
   });
-  md += `<button class="bigbtn" data-act="medAdd" style="margin:4px 0 14px">+ Adicionar remédio</button>`;
+  md += `<button class="bigbtn" data-act="medAdd" style="margin:4px 0 14px">+ Add medication</button>`;
   const act = meds.filter(m => m.n && String(m.n).trim());
   if (act.length){
-    md += `<span class="lbl">Doses tomadas no mês</span><div class="scroll"><table class="mini"><tr><th>Dia</th>${act.map(m => `<th>${esc(m.n)}</th>`).join("")}</tr>`;
+    md += `<span class="lbl">Doses taken this month</span><div class="scroll"><table class="mini"><tr><th>Day</th>${act.map(m => `<th>${esc(m.n)}</th>`).join("")}</tr>`;
     for (let i = 1; i <= n; i++){
       const k = `${mk}-${pad(i)}`; if (k > tk2) break;
       md += `<tr><td><a href="#" data-act="goday" data-d="${k}">${i}</a></td>${act.map(m => { if (!medActive(m, k)) return `<td class="sum">—</td>`; const ts = medTimes(m), ok = ts.filter(t => get(`days.${k}.dose.${m.id}.${t.replace(":","")}.ok`)).length; return `<td style="color:${ok === ts.length ? "var(--salvia)" : ok ? "var(--ocre)" : "var(--faint)"}">${ok}/${ts.length}</td>`; }).join("")}</tr>`;
@@ -945,47 +1134,47 @@ function vTrack(){
 function vFin(){
   const d = parse(ui.day), mk = mkey(d), p = `months.${mk}.fin`;
   const mes = fmt(d,{month:"long"});
-  let h = pnav("Finanças", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
+  let h = pnav("Money", `${mes.charAt(0).toUpperCase()+mes.slice(1)} <span style="color:var(--faint)">${d.getFullYear()}</span>`);
   const exp = get(`${p}.exp`) || [];
   const total = exp.reduce((s,e)=>s+num(e.v),0), renda = num(get(`${p}.renda`));
-  const sg = segBar("fin", [["res","Resumo"],["gastos","Gastos"],["pausa","Antes de comprar"],["bal","Anotações"]]);
+  const sg = segBar("fin", [["res","Summary"],["gastos","Expenses"],["pausa","Before buying"],["bal","Notes"]]);
   h += sg.html;
   if (sg.cur === "res"){
-    h += `<div class="money"><span class="lbl">Sobra do mês</span><div class="big" style="color:${renda-total<0?"var(--terra)":"var(--ink)"}">${brl(renda-total)}</div></div>`;
-    h += `<div class="mgrid"><div class="money"><span class="lbl" style="color:var(--salvia)">↑ Entrou</span><input type="number" inputmode="decimal" data-k="${p}.renda" data-rr="1" value="${val(p+".renda")}" placeholder="R$ 0,00"></div><div class="money"><span class="lbl" style="color:var(--terra)">↓ Saiu</span><b>${brl(total)}</b></div></div>`;
-    h += `<button class="bigbtn" data-act="addGasto">+ Gasto</button>`;
+    h += `<div class="money"><span class="lbl">Left this month</span><div class="big" style="color:${renda-total<0?"var(--terra)":"var(--ink)"}">${brl(renda-total)}</div></div>`;
+    h += `<div class="mgrid"><div class="money"><span class="lbl" style="color:var(--salvia)">↑ Income</span><input type="number" inputmode="decimal" data-k="${p}.renda" data-rr="1" value="${val(p+".renda")}" placeholder="R$ 0,00"></div><div class="money"><span class="lbl" style="color:var(--terra)">↓ Spent</span><b>${brl(total)}</b></div></div>`;
+    h += `<button class="bigbtn" data-act="addGasto">+ Expense</button>`;
   }
-  let f = `<div class="g2"><label class="f"><span>Data</span><input type="date" id="fx-d" value="${ui.day}"></label><label class="f"><span>Valor (R$)</span><input type="number" inputmode="decimal" id="fx-v" placeholder="0,00"></label></div>
-    <label class="f"><span>Descrição</span><input type="text" id="fx-desc" placeholder="Ex.: mercado"></label>
-    <label class="f"><span>Categoria</span><select id="fx-c">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
-    <button class="bigbtn" data-act="addExp" style="margin:0">Registrar gasto</button>`;
+  let f = `<div class="g2"><label class="f"><span>Date</span><input type="date" id="fx-d" value="${ui.day}"></label><label class="f"><span>Amount (R$)</span><input type="number" inputmode="decimal" id="fx-v" placeholder="0,00"></label></div>
+    <label class="f"><span>Description</span><input type="text" id="fx-desc" placeholder="e.g. groceries"></label>
+    <label class="f"><span>Category</span><select id="fx-c">${CATS.map(c=>`<option value="${c}">${catName(c)}</option>`).join("")}</select></label>
+    <button class="bigbtn" data-act="addExp" style="margin:0">Save expense</button>`;
   if (exp.length){
-    f += `<table class="mini" style="margin-top:14px"><tr><th>Data</th><th>Descrição</th><th class="r">Valor</th><th></th></tr>`;
+    f += `<table class="mini" style="margin-top:14px"><tr><th>Date</th><th>Description</th><th class="r">Amount</th><th></th></tr>`;
     exp.map((e,i)=>[e,i]).sort((a,b)=>String(b[0].d).localeCompare(String(a[0].d))).forEach(([e,i]) => {
-      f += `<tr><td>${e.d?e.d.slice(8,10)+"/"+e.d.slice(5,7):""}</td><td>${esc(e.desc)}<br><span class="sum">${esc(e.cat)}</span></td><td class="r">${brl(num(e.v))}</td><td><button class="del" data-act="delExp" data-i="${i}">×</button></td></tr>`;
+      f += `<tr><td>${e.d?e.d.slice(8,10)+"/"+e.d.slice(5,7):""}</td><td>${esc(e.desc)}<br><span class="sum">${esc(catName(e.cat))}</span></td><td class="r">${brl(num(e.v))}</td><td><button class="del" data-act="delExp" data-i="${i}">×</button></td></tr>`;
     });
     f += `</table>`;
   }
   if (sg.cur === "gastos") h += `<div class="panel">${f}</div>`;
-  let cat = `<p class="hint">Coloque quanto planeja gastar em cada categoria e compare com o real.</p>`;
+  let cat = `<p class="hint">Set how much you plan to spend in each category and compare it with what you actually spent.</p>`;
   CATS.forEach(c => {
     const real = exp.filter(e=>e.cat===c).reduce((s,e)=>s+num(e.v),0), plan = num(get(`${p}.plan.${c}`));
     const pct = plan ? Math.min(real/plan*100, 100) : (real ? 100 : 0);
-    cat += `<div class="row" style="justify-content:space-between"><span style="font-size:.9rem">${c}</span><span class="sum">${brl(real)} de <input type="number" inputmode="decimal" data-k="${p}.plan.${c}" data-rr="1" value="${val(`${p}.plan.${c}`)}" placeholder="planejado" style="width:90px;display:inline-block;padding:2px;font-size:14px"></span></div><div class="bar"><i class="${plan&&real>plan?"over":""}" style="width:${pct}%"></i></div>`;
+    cat += `<div class="row" style="justify-content:space-between"><span style="font-size:.9rem">${catName(c)}</span><span class="sum">${brl(real)} of <input type="number" inputmode="decimal" data-k="${p}.plan.${c}" data-rr="1" value="${val(`${p}.plan.${c}`)}" placeholder="planned" style="width:90px;display:inline-block;padding:2px;font-size:14px"></span></div><div class="bar"><i class="${plan&&real>plan?"over":""}" style="width:${pct}%"></i></div>`;
   });
-  if (sg.cur === "res") h += card("Gastos por categoria", cat, {c:"var(--ocre)"});
-  if (sg.cur === "bal") h += `<div class="panel">${ta(`${p}.vitoria`, "Anotações do mês", "", 3, "O que aprendi com o dinheiro este mês?")}</div>`;
+  if (sg.cur === "res") h += card("Spending by category", cat, {c:"var(--ocre)"});
+  if (sg.cur === "bal") h += `<div class="panel">${ta(`${p}.vitoria`, "Notes for the month", "", 3, "What did I learn about money this month?")}</div>`;
   // 24h
   const hr = num(S.settings.hourly);
-  let b = `<p class="hint">Deu vontade de comprar? Registre aqui, espere um dia e, depois, responda às perguntas com calma.</p>`;
-  b += `<div class="g2"><label class="f"><span>Produto</span><input type="text" id="b-n" placeholder="Produto"></label><label class="f"><span>Preço (R$)</span><input type="number" inputmode="decimal" id="b-p" placeholder="0,00"></label></div><button class="btn pri" data-act="addBuy">Registrar</button>`;
-  b += `<div style="margin:14px 0 6px">${inp("settings.hourly", "Quanto você ganha por hora (R$)", "Mostra o preço em horas de trabalho", "number", 'data-rr="1"')}</div>`;
+  let b = `<p class="hint">Want to buy something? Write it down here, wait a day, then answer the questions calmly.</p>`;
+  b += `<div class="g2"><label class="f"><span>Item</span><input type="text" id="b-n" placeholder="What do you want to buy?"></label><label class="f"><span>Price (R$)</span><input type="number" inputmode="decimal" id="b-p" placeholder="0,00"></label></div><button class="btn pri" data-act="addBuy">Save</button>`;
+  b += `<div style="margin:14px 0 6px">${inp("settings.hourly", "Your hourly income (R$)", "Shows the price in hours of work", "number", 'data-rr="1"')}</div>`;
   S.buy.forEach((it,i) => {
     const left = 24 - (Date.now() - it.ts) / 36e5;
     const all = it.q1 && it.q2 && it.q3;
-    const st = left > 0 ? `<span class="status wait">⏳ Faltam ${left>=1?Math.ceil(left)+" h":Math.ceil(left*60)+" min"}</span>` : all ? `<span class="status ok">✓ Três sins: decisão tomada</span>` : `<span class="status no">Melhor esperar mais</span>`;
-    b += `<div class="buy"><div class="top"><div><b>${esc(it.n)}</b><div class="sum">${it.p?brl(num(it.p)):""}${hr&&it.p?` · ≈ ${(num(it.p)/hr).toFixed(1).replace(".",",")} h de trabalho`:""}</div></div><button class="del" data-act="delBuy" data-i="${i}">×</button></div>
-      <div class="q">${[["q1","Vou usar com frequência?"],["q2","Cabe no orçamento deste mês?"],["q3","Ainda quero depois de um dia?"]].map(([q,t])=>`<label><input type="checkbox" data-k="buy.${i}.${q}" data-rr="1" ${it[q]?"checked":""}>${t}</label>`).join("")}</div>${st}</div>`;
+    const st = left > 0 ? `<span class="status wait">⏳ ${left>=1?Math.ceil(left)+" h":Math.ceil(left*60)+" min"} left</span>` : all ? `<span class="status ok">✓ Three yeses: go for it</span>` : `<span class="status no">Better wait</span>`;
+    b += `<div class="buy"><div class="top"><div><b>${esc(it.n)}</b><div class="sum">${it.p?brl(num(it.p)):""}${hr&&it.p?` · ≈ ${(num(it.p)/hr).toFixed(1).replace(".",",")} h of work`:""}</div></div><button class="del" data-act="delBuy" data-i="${i}">×</button></div>
+      <div class="q">${[["q1","Will I use it often?"],["q2","Does it fit this month's budget?"],["q3","Do I still want it after a day?"]].map(([q,t])=>`<label><input type="checkbox" data-k="buy.${i}.${q}" data-rr="1" ${it[q]?"checked":""}>${t}</label>`).join("")}</div>${st}</div>`;
   });
   if (sg.cur === "pausa") h += `<div class="panel">${b}</div>`;
   return h;
@@ -993,74 +1182,114 @@ function vFin(){
 
 function vAgenda(){
   const d = parse(ui.day), mon = monday(d), sun = addDays(mon, 6);
-  let h = pnav("Google Agenda", `${mon.getDate()} a ${sun.getDate()} de ${fmt(sun,{month:"long"})}`);
-  h += `<div class="panel"><h3>Compromissos da semana <button class="btn sm ghost" data-act="evRefresh" aria-label="Atualizar agenda">↻ atualizar</button></h3><div id="evbox" data-from="${dkey(mon)}" data-days="7"><p class="muted">Carregando…</p></div></div>`;
-  h += card("Calendários que aparecem no planner", `<div id="calbox"><p class="muted">Carregando…</p></div><p class="sum" style="margin:8px 0 0">As "Tarefas" do Google (as de círculo para marcar) não são eventos e ficam de fora da agenda.</p>`, {c:"var(--azul)"});
+  let h = pnav("Google Calendar", `${fmt(mon,{month:"short"})} ${mon.getDate()} – ${mon.getMonth()!==sun.getMonth()?fmt(sun,{month:"short"})+" ":""}${sun.getDate()}`);
+  h += `<div class="panel"><h3>This week <button class="btn sm ghost" data-act="evRefresh" aria-label="Refresh calendar">↻ refresh</button></h3><div id="evbox" data-from="${dkey(mon)}" data-days="7"><p class="muted">Loading…</p></div></div>`;
+  h += card("Calendars shown in the planner", `<div id="calbox"><p class="muted">Loading…</p></div><p class="sum" style="margin:8px 0 0">Google Tasks (the ones with a circle to tick) aren't events, so they don't show up here.</p>`, {c:"var(--azul)"});
   const f = (k, label, type="text", ph="") => `<label class="f"><span>${label}</span><input type="${type}" data-k="_ev.${k}" value="${esc(tmpEv[k] || (k==="d" ? ui.day : ""))}" placeholder="${esc(ph)}"></label>`;
-  h += card("Criar evento",
-    f("t", "Título", "text", "Observação de aula") + g2(f("d", "Data", "date"), f("l", "Local")) + g2(f("s", "Início", "time"), f("e", "Fim", "time")) +
-    `<label class="f"><span>Descrição</span><textarea data-k="_ev.n" rows="2">${esc(tmpEv.n || "")}</textarea></label>` +
-    `<button class="btn pri" data-act="mkEvent">Criar no Google Agenda</button><p class="muted" style="margin-top:8px">Sem horário, o evento fica como dia inteiro. Ele vai para a sua agenda principal.</p>`, {open:false, c:"var(--azul)"});
-  h += `<p style="text-align:center"><a class="btn sm" href="https://calendar.google.com/calendar/r/week" target="_blank" rel="noopener" style="text-decoration:none">Abrir o Google Agenda ↗</a></p>`;
+  h += card("New event",
+    f("t", "Title", "text", "Class observation") + g2(f("d", "Date", "date"), f("l", "Location")) + g2(f("s", "Starts", "time"), f("e", "Ends", "time")) +
+    `<label class="f"><span>Description</span><textarea data-k="_ev.n" rows="2">${esc(tmpEv.n || "")}</textarea></label>` +
+    `<button class="btn pri" data-act="mkEvent">Add to Google Calendar</button><p class="muted" style="margin-top:8px">Without a time, it becomes an all-day event. It goes to your main calendar.</p>`, {open:false, c:"var(--azul)"});
+  h += `<p style="text-align:center"><a class="btn sm" href="https://calendar.google.com/calendar/r/week" target="_blank" rel="noopener" style="text-decoration:none">Open Google Calendar ↗</a></p>`;
   return h;
 }
 
 function vConfig(){
-  let h = `<div class="pnav"><h2><small>Ajustes</small>Seu planner, seu jeito</h2></div>`;
-  h += card("Sobre mim", inp("settings.name", "Meu nome", "Como quer ser chamado") , {c:"var(--roxo)"});
-  const last = G.last ? new Date(G.last).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : "ainda não";
+  let h = `<div class="pnav"><h2><small>Settings</small>Your planner, your way</h2></div>`;
+  h += card("About me", inp("settings.name", "My name", "What should I call you?") , {c:"var(--roxo)"});
+  const last = G.last ? new Date(G.last).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"}) : "not yet";
   let g = "";
   if (G.connected && tokenOK()){
-    g += `<p class="muted">✓ Conectado. Seus dados ficam numa pasta oculta do seu Google Drive e aparecem em todos os aparelhos em que você entrar com a mesma conta.</p><p class="sum">Última sincronização: ${last}</p>
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="syncNow">Sincronizar agora</button><button class="btn" data-act="logout">Desconectar</button></div>`;
+    g += `<p class="muted">✓ Connected. Your data is kept in a hidden folder in your Google Drive and shows up on every device where you sign in with the same account.</p><p class="sum">Last sync: ${last}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="syncNow">Sync now</button><button class="btn" data-act="logout">Disconnect</button></div>`;
   } else if (G.connected){
-    g += `<p class="muted">A conexão com o Google expirou (isso acontece a cada hora, por segurança). Seus dados continuam salvos aqui.</p><button class="btn pri" data-act="login">Reconectar</button> <button class="btn ghost" data-act="logout">Desconectar</button>`;
+    g += `<p class="muted">Your Google connection expired (this happens every hour, for security). Your data is still saved here.</p><button class="btn pri" data-act="login">Reconnect</button> <button class="btn ghost" data-act="logout">Disconnect</button>`;
   } else {
-    g += `<p class="muted">Conecte sua conta Google para sincronizar entre aparelhos e ver sua agenda. Primeiro cole aqui o Client ID que você criou no Google Cloud.</p>
-      <label class="f"><span>Client ID do Google</span><input type="email" id="cid" value="${esc(G.cid || "")}" placeholder="123…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="saveCid">Salvar Client ID</button><button class="btn pri" data-act="login">Conectar com Google</button></div>`;
-    if (G.err) g += `<p class="sum" style="margin-top:8px">O Google recusou a última tentativa (${esc(G.err)}). Confira os passos do Google Cloud.</p>`;
+    g += `<p class="muted">Connect your Google account to sync across devices and see your calendar.</p>
+      <label class="f"><span>Google Client ID</span><input type="email" id="cid" value="${esc(G.cid || "")}" placeholder="123…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-act="saveCid">Save Client ID</button><button class="btn pri" data-act="login">Connect with Google</button></div>`;
+    if (G.err) g += `<p class="sum" style="margin-top:8px">Google refused the last attempt (${esc(G.err)}). Check your Google Cloud setup.</p>`;
   }
-  g += `<details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Endereços para o Google Cloud</summary><div style="padding-top:8px" class="muted">
-      <p>Origem JavaScript autorizada:<br><code>${esc(location.origin)}</code> <button class="btn sm" data-act="copyTxt" data-txt="${esc(location.origin)}">Copiar</button></p>
-      <p>URI de redirecionamento autorizado:<br><code>${esc(redirectUri())}</code> <button class="btn sm" data-act="copyTxt" data-txt="${esc(redirectUri())}">Copiar</button></p></div></details>`;
-  h += card("Conta Google", g, {c:"var(--azul)"});
-  const lb = S.settings.lastBackup ? new Date(S.settings.lastBackup).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : "nunca";
+  g += `<details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Addresses for Google Cloud</summary><div style="padding-top:8px" class="muted">
+      <p>Authorized JavaScript origin:<br><code>${esc(location.origin)}</code> <button class="btn sm" data-act="copyTxt" data-txt="${esc(location.origin)}">Copy</button></p>
+      <p>Authorized redirect URI:<br><code>${esc(redirectUri())}</code> <button class="btn sm" data-act="copyTxt" data-txt="${esc(redirectUri())}">Copy</button></p></div></details>`;
+  h += card("Google account", g, {c:"var(--azul)"});
+  const lb = S.settings.lastBackup ? new Date(S.settings.lastBackup).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"}) : "never";
   h += card("Backup",
-    `<p class="muted">Uma cópia extra em arquivo. Serve também para trazer os dados da versão anterior do planner.</p>
-     <p class="sum">Último backup: ${lb}</p>
-     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="export">⬇ Baixar backup</button><button class="btn" data-act="copy">Copiar backup</button><button class="btn" data-act="import">⬆ Importar arquivo</button></div>
-     <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Importar colando o texto</summary><textarea id="paste" rows="4" placeholder="Cole aqui o texto do backup" style="margin-top:8px;font-family:var(--sans);font-size:14px"></textarea><button class="btn sm" data-act="pasteImp" style="margin-top:6px">Importar</button></details>`, {open:false, c:"var(--salvia)"});
-  h += card("Como usar",
-    `<div class="muted"><p><b>Hoje</b>: prioridade, tarefas (as pendentes passam sozinhas para o dia seguinte), hábitos, sono, remédios, agenda e um fechamento de três itens.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Mês</b>: calendário, três objetivos e balanço.</p><p><b>Áreas</b>: um objetivo, o próximo passo e uma nota para cada área.</p><p><b>Rastreadores</b>: o mês inteiro de hábitos, sono e medicação.</p><p><b>Finanças</b>: renda, gastos por categoria e uma pausa antes de comprar.</p><p><b>Agenda</b>: sua semana no Google Agenda e criação de eventos.</p><p>Tudo salva sozinho enquanto você digita, inclusive sem internet.</p></div>`, {open:false});
-  h += card("Apagar tudo", `<p class="muted">Remove todos os dados do planner, em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
+    `<p class="muted">An extra copy of your data as a file.</p>
+     <p class="sum">Last backup: ${lb}</p>
+     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="export">⬇ Download backup</button><button class="btn" data-act="copy">Copy backup</button><button class="btn" data-act="import">⬆ Import file</button></div>
+     <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Import by pasting the text</summary><textarea id="paste" rows="4" placeholder="Paste the backup text here" style="margin-top:8px;font-family:var(--sans);font-size:14px"></textarea><button class="btn sm" data-act="pasteImp" style="margin-top:6px">Import</button></details>`, {open:false, c:"var(--salvia)"});
+  h += card("How it works",
+    `<div class="muted"><p><b>Today</b>: top priority, to do list (unfinished tasks move to the next day), habits, sleep, medication, calendar and a short end-of-day check-in.</p><p><b>Week</b>: three priorities, each day's priority, meals, shopping and a short review.</p><p><b>Habits</b>: your month of habits, sleep and medication.</p><p><b>Money</b>: income, expenses by category and a pause before buying.</p><p><b>More</b>: your month, life areas, spiritual toolkit (prayers, circles and daily reading), therapy ideas, Google Calendar and settings.</p><p>Everything saves as you type, even offline.</p></div>`, {open:false});
+  h += card("Erase everything", `<p class="muted">Deletes all planner data on every connected device. Make a backup first.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Erase all data</button>`, {open:false});
+  h += `<p class="sum" style="text-align:center;margin-top:16px">My Planner · version 12</p>`;
   return h;
 }
 
 function vMais(){
-  const M = [["mes","Meu mês","month","var(--terra-l)","calendário, planos e balanço"],["areas","Áreas da vida","areas","var(--roxo-l)","objetivos de cada área"],["terapia","Ideias para terapia","chat","var(--rosa-l)","o que levar para a sessão"],["agenda","Agenda","clock","var(--azul-l)","sua semana no Google"],["config","Ajustes","gear","var(--salvia-l)","conta, backup e mais"]];
-  return `<div class="hello">Mais</div><div class="mais">${M.map(([v,t,icn,b,sub]) => `<button class="tile" style="--b:${b}" data-act="tab" data-v="${v}">${ic(icn)}<span><b>${t}</b><small>${sub}</small></span></button>`).join("")}</div>`;
+  const M = [["mes","My month","month","var(--terra-l)","calendar, goals and review"],["areas","Life areas","areas","var(--roxo-l)","a goal for each area"],["spirit","Spiritual toolkit","spirit","var(--ocre-l)","prayers, circles and daily reading"],["terapia","Therapy ideas","chat","var(--rosa-l)","what to bring to your session"],["agenda","Calendar","clock","var(--azul-l)","your week on Google"],["config","Settings","gear","var(--salvia-l)","account, backup and more"]];
+  return `<div class="hello">More</div><div class="mais">${M.map(([v,t,icn,b,sub]) => `<button class="tile" style="--b:${b}" data-act="tab" data-v="${v}">${ic(icn)}<span><b>${t}</b><small>${sub}</small></span></button>`).join("")}</div>`;
 }
 function vTerapia(){
-  let h = `<div class="hello">Ideias para terapia</div><p class="hint" style="margin:-6px 2px 12px">Anote durante a semana o que quer levar para a próxima sessão.</p>`;
-  h += `<div class="panel"><textarea id="th-new" class="one" rows="1" placeholder="O que quero conversar…"></textarea><button class="bigbtn" data-act="thAdd" style="margin:12px 0 0">+ Adicionar ideia</button></div>`;
+  let h = `<div class="hello">Therapy ideas</div><p class="hint" style="margin:-6px 2px 12px">Jot down during the week what you want to bring to your next session.</p>`;
+  h += `<div class="panel"><textarea id="th-new" class="one" rows="1" placeholder="What I want to talk about…"></textarea><button class="bigbtn" data-act="thAdd" style="margin:12px 0 0">+ Add idea</button></div>`;
   const pend = S.therapy.filter(x => x && !x.d).length, feitos = S.therapy.filter(x => x && x.d).length;
-  const sg = segBar("terapia", [["pend",`Para conversar · ${pend}`],["feito",`Já conversados · ${feitos}`]]);
+  const sg = segBar("terapia", [["pend",`To discuss · ${pend}`],["feito",`Discussed · ${feitos}`]]);
   h += sg.html;
   const items = S.therapy.map((it,i) => [it,i]).filter(([it]) => it && (sg.cur === "feito" ? it.d : !it.d)).sort((a,b) => (b[0].ts||0) - (a[0].ts||0));
-  if (!items.length) h += `<p class="muted" style="text-align:center;margin:20px 0">${sg.cur === "feito" ? "Os temas marcados como conversados aparecem aqui." : "Nenhuma ideia anotada por enquanto."}</p>`;
+  if (!items.length) h += `<p class="muted" style="text-align:center;margin:20px 0">${sg.cur === "feito" ? "Topics you mark as discussed show up here." : "No ideas yet."}</p>`;
   items.forEach(([it,i]) => {
-    const dt = it.ts ? new Date(it.ts).toLocaleDateString("pt-BR", { day:"numeric", month:"short" }) : "";
-    h += `<div class="panel"><div class="th-top"><span class="sum">${esc(dt)}</span><button class="del" data-act="thDel" data-i="${i}" aria-label="Apagar">×</button></div>
+    const dt = it.ts ? new Date(it.ts).toLocaleDateString("en-US", { day:"numeric", month:"short" }) : "";
+    h += `<div class="panel"><div class="th-top"><span class="sum">${esc(dt)}</span><button class="del" data-act="thDel" data-i="${i}" aria-label="Delete">×</button></div>
       <textarea class="one" rows="1" data-k="therapy.${i}.t">${esc(it.t)}</textarea>
-      ${it.d ? `<label class="f" style="margin:10px 0 0"><span>O que ficou da conversa</span><textarea rows="2" data-k="therapy.${i}.n">${esc(it.n || "")}</textarea></label>` : ""}
-      <label class="th-ck"><input type="checkbox" data-k="therapy.${i}.d" data-rr="1" ${it.d ? "checked" : ""}> Já conversei sobre isso</label></div>`;
+      ${it.d ? `<label class="f" style="margin:10px 0 0"><span>What came out of it</span><textarea rows="2" data-k="therapy.${i}.n">${esc(it.n || "")}</textarea></label>` : ""}
+      <label class="th-ck"><input type="checkbox" data-k="therapy.${i}.d" data-rr="1" ${it.d ? "checked" : ""}> I've talked about this</label></div>`;
   });
   return h;
 }
 
+function vSpirit(){
+  let h = `<div class="hello">Spiritual toolkit</div>`;
+  const sg = segBar("spirit", [["pray","Mantras & prayers"],["circ","My circles"],["read","Daily reading"]]);
+  h += sg.html;
+  if (sg.cur === "pray"){
+    const L = S.toolkit.prayers;
+    if (!L.length) h += `<p class="muted" style="text-align:center;margin:18px 0">Add the prayers and mantras you want to keep close.</p>`;
+    L.forEach((it,i) => {
+      const p = `toolkit.prayers.${i}`;
+      let body = `<label class="f"><span>Title</span><textarea class="one" rows="1" data-k="${p}.title">${esc(it.title || "")}</textarea></label>`;
+      body += `<label class="f"><span>Prayer or mantra</span><textarea rows="3" data-k="${p}.text" placeholder="Original text">${esc(it.text || "")}</textarea></label>`;
+      body += `<label class="f"><span>Translation</span><textarea rows="3" data-k="${p}.tr" placeholder="Translation or meaning">${esc(it.tr || "")}</textarea></label>`;
+      body += `<label class="f"><span>Link</span><textarea class="one" rows="1" data-k="${p}.link" data-rr="1" placeholder="https://…">${esc(it.link || "")}</textarea></label>`;
+      const emb = linkEmbed(it.link);
+      if (emb) body += `<div class="pr-media">${emb}</div>`;
+      else if (/^https:\/\//i.test(it.link || "")) body += `<p style="margin:-6px 0 12px"><a href="${esc(it.link)}" target="_blank" rel="noopener">Open link ↗</a></p>`;
+      body += `<span class="lbl" style="margin-top:6px">Audio or video</span>`;
+      if (it.media) body += `<div class="pr-media" data-media="${esc(it.id)}"><p class="sum">Loading ${esc(it.media.name || "file")}…</p></div><div class="row" style="gap:6px;margin:8px 0 12px"><span class="sum" style="flex:1">${esc(it.media.name || "")}</span><button class="btn sm ghost" data-act="mediaDel" data-i="${i}" style="color:var(--terra)">Remove file</button></div>`;
+      else body += `<label class="btn sm filebtn" style="margin:4px 0 12px">+ Add audio or video<input type="file" accept="audio/*,video/*" data-mediafile="${i}"></label>`;
+      body += `<div class="row" style="justify-content:flex-end"><button class="btn sm ghost" data-act="prDel" data-i="${i}" style="color:var(--terra)">Delete</button></div>`;
+      h += card(esc(it.title || "Untitled prayer"), body, { c:"var(--ocre)" });
+    });
+    h += `<button class="bigbtn" data-act="prAdd" style="margin-top:4px">+ Add prayer or mantra</button>`;
+  }
+  if (sg.cur === "circ"){
+    const C = [["inner","Inner circle","#c96f7e","#f9ecee","Behaviors I'm committed to staying away from."],["middle","Middle circle","#d39a2f","#fbf3e2","Warning signs and slippery situations to watch."],["outer","Outer circle","#6f9a7a","#eef4ef","Healthy actions that support my recovery and well-being."]];
+    C.forEach(([k,t,c,b,d]) => { h += `<div class="circ" style="--c:${c};--b:${b}"><h4><i></i>${t}</h4><span class="sum">${d}</span>${dynList(`toolkit.circles.${k}`, "", "Add an item", false)}</div>`; });
+  }
+  if (sg.cur === "read"){
+    const n = READ && READ.days ? Object.keys(READ.days).length : 0;
+    h += `<div class="panel"><h3>Daily reading</h3>`;
+    if (n) h += `<p class="muted" style="margin:0 0 10px">✓ ${n} readings from <b>${esc(READ.name || "your book")}</b>. Each day's reading shows up on the Today screen, every year.</p>`;
+    else h += `<p class="muted" style="margin:0 0 10px">Import your own PDF of the daily meditation book. The app finds each dated reading, from January 1 to December 31, and shows it on the right day of the Today screen. The text stays on your devices and in your private Drive.</p>`;
+    h += `<label class="btn ${n ? "" : "pri"} filebtn">${n ? "Replace with another PDF" : "Import PDF"}<input type="file" accept="application/pdf,.pdf" id="rd-file"></label> ${n ? `<button class="btn ghost" data-act="rdDel" style="color:var(--terra)">Remove</button>` : ""}<p class="sum" id="rd-status" style="margin:8px 0 0"></p></div>`;
+    if (n){ const r = readingFor(todayKey()); if (r) h += card(`Today · ${fmt(new Date(),{month:"long",day:"numeric"})}`, readingHtml(r), { c:"var(--ocre)" }); }
+  }
+  return h;
+}
+
 /* ================= RENDER ================= */
-const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, areas:vAreas, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig, mais:vMais, terapia:vTerapia };
+const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, areas:vAreas, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig, mais:vMais, terapia:vTerapia, spirit:vSpirit };
 function render(keepScroll=true){
   const y = scrollY;
   // lembra quais cards estão abertos/fechados
@@ -1070,7 +1299,7 @@ function render(keepScroll=true){
   const sameView = render._last === ui.view + ui.day + ui.area + segKey;
   const navOn = UNDER_MAIS.includes(ui.view) ? "mais" : ui.view;
   document.getElementById("bnav").innerHTML = NAV.map(([k,t,icn]) => `<button data-act="tab" data-v="${k}" class="${navOn===k?"on":""}" aria-label="${t}">${ic(icn)}<span>${t}</span></button>`).join("");
-  const back = (UNDER_MAIS.includes(ui.view) && ui.view !== "mais") ? `<button class="back" data-act="tab" data-v="mais">‹ Mais</button>` : "";
+  const back = (UNDER_MAIS.includes(ui.view) && ui.view !== "mais") ? `<button class="back" data-act="tab" data-v="mais">‹ More</button>` : "";
   const app = document.getElementById("app");
   app.innerHTML = back + (VIEWS[ui.view] || vHoje)();
   const cards = app.querySelectorAll("details.card");
@@ -1078,6 +1307,7 @@ function render(keepScroll=true){
   if (sameView) document.querySelectorAll("#app details.card").forEach((el,i) => { if (i in openState) el.open = openState[i]; });
   render._last = ui.view + ui.day + ui.area + segKey;
   upgradeInputs(app);
+  fillMedia();
   if (keepScroll) scrollTo(0, y);
   fillEvents();
 }
@@ -1091,7 +1321,9 @@ document.addEventListener("input", e => {
   if (t.type === "range" && t.nextElementSibling) t.nextElementSibling.textContent = t.value + "%";
 });
 document.addEventListener("input", e => {
-  const t = e.target; if (!t.dataset || t.dataset.tk === undefined) return;
+  const t = e.target;
+  if (t.dataset && /^toolkit\.prayers\.\d+\.title$/.test(t.dataset.k || "")){ const sm = t.closest("details") && t.closest("details").querySelector("summary"); if (sm && sm.lastChild) sm.lastChild.textContent = t.value || "Untitled prayer"; }
+  if (!t.dataset || t.dataset.tk === undefined) return;
   const i = +t.dataset.tk, j = t.dataset.sj;
   editTasks(ui.day, arr => { if (!arr[i]) return; if (j === undefined) arr[i].t = t.value; else if (arr[i].s && arr[i].s[+j]) arr[i].s[+j].t = t.value; });
 });
@@ -1101,6 +1333,8 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target, k = t.dataset && t.dataset.k;
+  if (t.id === "rd-file" && t.files && t.files[0]){ importReadings(t.files[0]); t.value = ""; return; }
+  if (t.dataset && t.dataset.mediafile !== undefined && t.files && t.files[0]){ attachMedia(+t.dataset.mediafile, t.files[0]); return; }
   if (t.dataset && t.dataset.cal){ const off = new Set(S.settings.calOff || []); if (t.checked) off.delete(t.dataset.cal); else off.add(t.dataset.cal); set("settings.calOff", [...off]); Object.keys(evCache).forEach(x => delete evCache[x]); render(); return; }
   if (!k) return;
   if (t.type === "checkbox"){
@@ -1114,7 +1348,7 @@ document.addEventListener("change", e => {
     }
   }
   if (t.tagName === "SELECT") set(k, t.value);
-  if (t.dataset.rr) { flush(); render(); }
+  if (t.dataset.rr) { flush(); setTimeout(() => { if (editing()) pendingRender = true; else render(); }, 0); }
 });
 let tmpEv = {};
 document.addEventListener("click", e => {
@@ -1158,29 +1392,33 @@ document.addEventListener("click", e => {
     case "export": exportBackup(); break;
     case "copy": {
       const txt = JSON.stringify(stripT(S));
-      try { navigator.clipboard.writeText(txt).then(() => { S.settings.lastBackup = new Date().toISOString(); save(); markDirty("settings"); toast("Backup copiado. Cole num arquivo ou nota no seu Drive."); render(); }, () => toast("Não deu para copiar neste aparelho.")); }
-      catch (err) { toast("Não deu para copiar neste aparelho."); }
+      try { navigator.clipboard.writeText(txt).then(() => { S.settings.lastBackup = new Date().toISOString(); save(); markDirty("settings"); toast("Backup copied. Paste it into a file or note in your Drive."); render(); }, () => toast("Couldn't copy on this device.")); }
+      catch (err) { toast("Couldn't copy on this device."); }
       break; }
     case "import": document.getElementById("imp").click(); break;
     case "pasteImp": importText(document.getElementById("paste").value); break;
     case "wipe":
-      ask("Apagar todos os dados deste planner, em todos os aparelhos? Isso não pode ser desfeito.", "Apagar tudo").then(ok => {
+      ask("Erase all planner data on every device? This can't be undone.", "Erase everything").then(ok => {
         if (!ok) return;
-        const old = allChunks(); S = {}; defaults(); old.forEach(k => { S._t[k] = Date.now(); dirty.add(k); }); schedulePush(); flush(); render(false); toast("Dados apagados.");
+        const old = allChunks(); S = {}; defaults(); old.forEach(k => { S._t[k] = Date.now(); dirty.add(k); }); schedulePush(); flush(); render(false); toast("Data erased.");
       });
       break;
     case "rerender": render(); break;
+    case "prAdd": S.toolkit.prayers.push({ id:newId(), title:"", text:"", tr:"", link:"" }); save(); markDirty("toolkit"); render(); { const c = document.querySelectorAll("#app details.card"); const last = c[c.length-1]; if (last){ last.open = true; last.querySelectorAll("textarea").forEach(autosize); const f = last.querySelector("textarea"); if (f) f.focus(); } } break;
+    case "prDel": { const i = +a.dataset.i; ask("Delete this prayer or mantra?", "Delete").then(ok => { if (!ok) return; const it = S.toolkit.prayers[i]; if (it && it.media) idb.del("media-" + it.media.id).catch(() => {}); S.toolkit.prayers.splice(i, 1); save(); markDirty("toolkit"); render(); }); break; }
+    case "mediaDel": { const i = +a.dataset.i; ask("Remove this audio or video?", "Remove").then(ok => { if (!ok) return; const it = S.toolkit.prayers[i]; if (it && it.media){ idb.del("media-" + it.media.id).catch(() => {}); set(`toolkit.prayers.${i}.media`, null); } render(); }); break; }
+    case "rdDel": ask("Remove the daily readings from this device?", "Remove").then(ok => { if (!ok) return; READ = null; idb.del("readings").catch(() => {}); render(); }); break;
     case "tkAdd": { const el = document.getElementById("tk-new"); const t = el ? el.value.trim() : ""; if (!t){ if (el) el.focus(); break; } editTasks(ui.day, arr => arr.push({ id:newId(), t, d:false, s:[] })); render(); const n = document.getElementById("tk-new"); if (n) n.focus(); break; }
     case "tk": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x) x.d = !x.d; }); render(); break;
-    case "tkDel": { const i = +a.dataset.i; ask("Apagar esta tarefa?", "Apagar").then(ok => { if (!ok) return; editTasks(ui.day, arr => arr.splice(i, 1)); render(); }); break; }
+    case "tkDel": { const i = +a.dataset.i; ask("Delete this task?", "Delete").then(ok => { if (!ok) return; editTasks(ui.day, arr => arr.splice(i, 1)); render(); }); break; }
     case "tksAdd": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x){ x.s = x.s || []; x.s.push({ t:"", d:false }); x.so = true; } }); render(); { const r = document.querySelectorAll(`textarea[data-tk="${a.dataset.i}"][data-sj]`); if (r.length) r[r.length-1].focus(); } break;
     case "tks": editTasks(ui.day, arr => { const z = arr[+a.dataset.i] && arr[+a.dataset.i].s[+a.dataset.j]; if (z) z.d = !z.d; }); render(); break;
     case "tksDel": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x && x.s){ x.s.splice(+a.dataset.j, 1); if (!x.s.length) x.so = false; } }); render(); break;
     case "dose": { const pth = `days.${ui.day}.dose.${a.dataset.m}.${a.dataset.t}`, cur = get(pth) || {}; const now = new Date(); set(pth, cur.ok ? {} : { ok:true, at:pad(now.getHours()) + ":" + pad(now.getMinutes()) }); render(); break; }
     case "medAdd": medList(); S.settings.medsV2.push({ id:newId(), n:"", first:"08:00", every:24, from:todayKey(), to:"" }); save(); markDirty("settings"); render(); { const r = document.querySelectorAll('textarea[data-k$=".n"][data-k^="settings.medsV2"]'); if (r.length) r[r.length-1].focus(); } break;
-    case "medStop": { const m = medList()[+a.dataset.i]; if (m){ m.to = todayKey(); save(); markDirty("settings"); toast("A partir de amanhã, este remédio não aparece mais."); render(); } break; }
+    case "medStop": { const m = medList()[+a.dataset.i]; if (m){ m.to = todayKey(); save(); markDirty("settings"); toast("From tomorrow on, this medication won't show up."); render(); } break; }
     case "medResume": { const m = medList()[+a.dataset.i]; if (m){ m.to = ""; if (!m.from || m.from > todayKey()) m.from = todayKey(); save(); markDirty("settings"); render(); } break; }
-    case "medDel": { const i = +a.dataset.i; ask("Excluir este remédio da lista? O histórico das doses continua guardado.", "Excluir").then(ok => { if (!ok) return; medList().splice(i, 1); save(); markDirty("settings"); render(); }); break; }
+    case "medDel": { const i = +a.dataset.i; ask("Delete this medication? Your dose history stays saved.", "Delete").then(ok => { if (!ok) return; medList().splice(i, 1); save(); markDirty("settings"); render(); }); break; }
     case "evRefresh": Object.keys(evCache).forEach(x => delete evCache[x]); cals = null; render(); break;
     case "seg": ui.seg = ui.seg || {}; ui.seg[a.dataset.view] = a.dataset.v; saveUI(); render(); break;
     case "wk": ui.day = dkey(addDays(d, 7 * (+a.dataset.s))); render(false); break;
@@ -1188,37 +1426,37 @@ document.addEventListener("click", e => {
     case "openc": { const c = document.querySelector(`#app details.card[data-id="${a.dataset.v}"]`); if (c){ c.open = true; c.querySelectorAll("textarea").forEach(autosize); c.scrollIntoView({behavior:"smooth", block:"start"}); } break; }
     case "hab": { const pth = `months.${mkey(d)}.hab.${a.dataset.i}.${a.dataset.d}`; set(pth, !get(pth)); render(); break; }
     case "addGasto": ui.seg = ui.seg || {}; ui.seg.fin = "gastos"; saveUI(); render(false); { const v = document.getElementById("fx-v"); if (v) v.focus(); } break;
-    case "thAdd": { const el = document.getElementById("th-new"); const t = el ? el.value.trim() : ""; if (!t){ if (el) el.focus(); break; } S.therapy.push({ t, ts:Date.now(), d:false }); save(); markDirty("therapy"); ui.seg = ui.seg || {}; ui.seg.terapia = "pend"; render(); toast("Ideia anotada."); break; }
-    case "thDel": { const i = +a.dataset.i; ask("Apagar esta ideia?", "Apagar").then(ok => { if (!ok) return; S.therapy.splice(i, 1); save(); markDirty("therapy"); render(); }); break; }
+    case "thAdd": { const el = document.getElementById("th-new"); const t = el ? el.value.trim() : ""; if (!t){ if (el) el.focus(); break; } S.therapy.push({ t, ts:Date.now(), d:false }); save(); markDirty("therapy"); ui.seg = ui.seg || {}; ui.seg.terapia = "pend"; render(); toast("Idea saved."); break; }
+    case "thDel": { const i = +a.dataset.i; ask("Delete this idea?", "Delete").then(ok => { if (!ok) return; S.therapy.splice(i, 1); save(); markDirty("therapy"); render(); }); break; }
     case "login": login(false); break;
-    case "logout": ask("Desconectar a conta Google deste aparelho? Seus dados continuam salvos aqui e no Drive.", "Desconectar").then(ok => { if (!ok) return; G.tok = ""; G.connected = false; G.needLogin = false; saveG(); fileId = null; cals = null; setSync("local"); render(); }); break;
-    case "saveCid": { const v = (document.getElementById("cid").value || "").trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { toast("Esse não parece um Client ID do Google. Ele termina em .apps.googleusercontent.com"); break; } G.cid = v; G.err = ""; saveG(); toast("Client ID salvo. Agora toque em Conectar."); break; }
+    case "logout": ask("Disconnect your Google account from this device? Your data stays saved here and in Drive.", "Disconnect").then(ok => { if (!ok) return; G.tok = ""; G.connected = false; G.needLogin = false; saveG(); fileId = null; cals = null; setSync("local"); render(); }); break;
+    case "saveCid": { const v = (document.getElementById("cid").value || "").trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { toast("That doesn't look like a Google Client ID. It ends in .apps.googleusercontent.com"); break; } G.cid = v; G.err = ""; saveG(); toast("Client ID saved. Now tap Connect."); break; }
     case "syncNow": sync(); break;
     case "mkEvent": createEvent(); break;
     case "newEv": tmpEv = { d:a.dataset.d }; ui.view = "agenda"; ui.day = a.dataset.d; saveUI(); render(false); scrollTo(0,0); { const c = document.querySelectorAll("#app details.card")[1]; if (c){ c.open = true; c.scrollIntoView(); } } break;
-    case "copyTxt": try { navigator.clipboard.writeText(a.dataset.txt).then(() => toast("Copiado.")); } catch (err) { toast("Não deu para copiar."); } break;
+    case "copyTxt": try { navigator.clipboard.writeText(a.dataset.txt).then(() => toast("Copied.")); } catch (err) { toast("Couldn't copy."); } break;
   }
 });
 function stripT(o){ const c = Object.assign({}, o); delete c._t; return c; }
 async function exportBackup(){
-  const data = JSON.stringify(stripT(S), null, 1), filename = `meu-planner-backup-${todayKey()}.json`;
+  const data = JSON.stringify(stripT(S), null, 1), filename = `my-planner-backup-${todayKey()}.json`;
   let ok = false;
     if (!ok){
     try { const blob = new Blob([data], { type:"application/json" }), u = URL.createObjectURL(blob), l = document.createElement("a");
       l.href = u; l.download = filename; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); ok = true; } catch (err) {}
   }
   if (ok){ S.settings.lastBackup = new Date().toISOString(); save(); markDirty("settings"); render(); }
-  else toast("Não deu para baixar aqui. Use “Copiar backup”.");
+  else toast("Couldn't download here. Use “Copy backup”.");
 }
 function importText(txt){
   let data;
   try { data = JSON.parse(txt); if (!data || typeof data !== "object" || !data.settings) throw 0; }
-  catch (err) { toast("Esse texto não parece um backup do Meu Planner."); return; }
-  ask("Substituir os dados atuais pelos dados do backup?", "Substituir").then(ok => {
+  catch (err) { toast("That doesn't look like a My Planner backup."); return; }
+  ask("Replace your current data with the backup?", "Replace").then(ok => {
     if (!ok) return;
     const old = allChunks(); S = data; defaults(); S._t = {};
     new Set([...old, ...allChunks()]).forEach(k => { S._t[k] = Date.now(); dirty.add(k); });
-    schedulePush(); flush(); render(false); toast("Backup importado.");
+    schedulePush(); flush(); render(false); toast("Backup imported.");
   });
 }
 document.getElementById("imp").addEventListener("change", e => {
@@ -1230,6 +1468,7 @@ document.getElementById("imp").addEventListener("change", e => {
 
 handleRedirect();
 render(false);
+loadReadings();
 startGoogle();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
