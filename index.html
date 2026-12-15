@@ -407,13 +407,13 @@ async function sync(){
     if (needUp) await upload();
     flush(); G.last = Date.now(); saveG(); setSync("ok");
     if (!G.email) fetchEmail();
+    if (reconcileCarried()) changed = true;
     maybeCarry();
     if (!READ) loadReadings();
     if (changed) maybeRender();
   } catch (e){
     if (e && e.auth){ if (!renew()){ setSync("off"); maybeRender(); } }
     else { if (e && e.status === 404) fileId = null; setSync("err"); }
-    maybeCarry();
   } finally {
     syncing = false;
     if (again){ again = false; schedulePush(); }
@@ -445,11 +445,11 @@ function watchExpiry(){
 function maybeRender(){ if (editing()) pendingRender = true; else render(); }
 function startGoogle(){
   if (!G.connected){ setSync("local"); maybeCarry(); return; }
-  if (tokenOK()){ sync(); watchExpiry(); setTimeout(maybeCarry, 15000); return; }
+  if (tokenOK()){ sync(); watchExpiry(); return; }
   if (renew()) return;
-  setSync(navigator.onLine ? "off" : "offline"); maybeCarry();
+  setSync(navigator.onLine ? "off" : "offline");
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (carriedFor && carriedFor !== todayKey()){ ui.day = todayKey(); if (!G.connected || !tokenOK()) maybeCarry(); } if (tokenOK()){ sync(); watchExpiry(); } else renew(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (carriedFor && carriedFor !== todayKey()){ ui.day = todayKey(); if (!G.connected) maybeCarry(); } if (tokenOK()){ sync(); watchExpiry(); } else renew(); });
 addEventListener("online", () => { if (tokenOK()) sync(); else setSync(G.connected ? "off" : "local"); });
 addEventListener("offline", () => { if (G.connected) setSync("offline"); });
 
@@ -675,6 +675,17 @@ function carryOver(){
   });
   if (moved.length) editTasks(tk, arr => moved.forEach(m => { if (!arr.some(c => c.id === m.id)) arr.push(m); }));
   return moved.length;
+}
+function reconcileCarried(){
+  const tk = todayKey(); let fixed = 0;
+  for (let b = 0; b <= 7; b++){
+    const k = dkey(addDays(parse(tk), -b));
+    const copies = getTasks(k).filter(x => x.from && !x.d);
+    if (!copies.length) continue;
+    const drop = copies.filter(x => { const o = getTasks(x.from).find(y => y.id === x.id); return o && o.d; }).map(x => x.id);
+    if (drop.length){ editTasks(k, arr => { for (let i = arr.length - 1; i >= 0; i--) if (arr[i].from && !arr[i].d && drop.includes(arr[i].id)) arr.splice(i, 1); }); fixed += drop.length; }
+  }
+  return fixed;
 }
 function maybeCarry(){
   const t = todayKey(); if (carriedFor === t) return;
@@ -1223,7 +1234,7 @@ function vConfig(){
   h += card("How it works",
     `<div class="muted"><p><b>Today</b>: top priority, to do list (unfinished tasks move to the next day), habits, sleep, medication, calendar and a short end-of-day check-in.</p><p><b>Week</b>: three priorities, each day's priority, meals, shopping and a short review.</p><p><b>Habits</b>: your month of habits, sleep and medication.</p><p><b>Money</b>: income, expenses by category and a pause before buying.</p><p><b>More</b>: your month, life areas, spiritual toolkit (prayers, circles and daily reading), therapy ideas, Google Calendar and settings.</p><p>Everything saves as you type, even offline.</p></div>`, {open:false});
   h += card("Erase everything", `<p class="muted">Deletes all planner data on every connected device. Make a backup first.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Erase all data</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">My Planner · version 12</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">My Planner · version 13</p>`;
   return h;
 }
 
@@ -1409,10 +1420,10 @@ document.addEventListener("click", e => {
     case "mediaDel": { const i = +a.dataset.i; ask("Remove this audio or video?", "Remove").then(ok => { if (!ok) return; const it = S.toolkit.prayers[i]; if (it && it.media){ idb.del("media-" + it.media.id).catch(() => {}); set(`toolkit.prayers.${i}.media`, null); } render(); }); break; }
     case "rdDel": ask("Remove the daily readings from this device?", "Remove").then(ok => { if (!ok) return; READ = null; idb.del("readings").catch(() => {}); render(); }); break;
     case "tkAdd": { const el = document.getElementById("tk-new"); const t = el ? el.value.trim() : ""; if (!t){ if (el) el.focus(); break; } editTasks(ui.day, arr => arr.push({ id:newId(), t, d:false, s:[] })); render(); const n = document.getElementById("tk-new"); if (n) n.focus(); break; }
-    case "tk": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x) x.d = !x.d; }); render(); break;
+    case "tk": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x){ x.d = !x.d; if (x.d && x.s) x.s.forEach(q => q.d = true); } }); render(); break;
     case "tkDel": { const i = +a.dataset.i; ask("Delete this task?", "Delete").then(ok => { if (!ok) return; editTasks(ui.day, arr => arr.splice(i, 1)); render(); }); break; }
     case "tksAdd": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x){ x.s = x.s || []; x.s.push({ t:"", d:false }); x.so = true; } }); render(); { const r = document.querySelectorAll(`textarea[data-tk="${a.dataset.i}"][data-sj]`); if (r.length) r[r.length-1].focus(); } break;
-    case "tks": editTasks(ui.day, arr => { const z = arr[+a.dataset.i] && arr[+a.dataset.i].s[+a.dataset.j]; if (z) z.d = !z.d; }); render(); break;
+    case "tks": editTasks(ui.day, arr => { const x = arr[+a.dataset.i], z = x && x.s[+a.dataset.j]; if (!z) return; z.d = !z.d; const real = x.s.filter(q => q.t && String(q.t).trim()); if (real.length && real.every(q => q.d)) x.d = true; else if (!z.d) x.d = false; }); render(); break;
     case "tksDel": editTasks(ui.day, arr => { const x = arr[+a.dataset.i]; if (x && x.s){ x.s.splice(+a.dataset.j, 1); if (!x.s.length) x.so = false; } }); render(); break;
     case "dose": { const pth = `days.${ui.day}.dose.${a.dataset.m}.${a.dataset.t}`, cur = get(pth) || {}; const now = new Date(); set(pth, cur.ok ? {} : { ok:true, at:pad(now.getHours()) + ":" + pad(now.getMinutes()) }); render(); break; }
     case "medAdd": medList(); S.settings.medsV2.push({ id:newId(), n:"", first:"08:00", every:24, from:todayKey(), to:"" }); save(); markDirty("settings"); render(); { const r = document.querySelectorAll('textarea[data-k$=".n"][data-k^="settings.medsV2"]'); if (r.length) r[r.length-1].focus(); } break;
