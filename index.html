@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#f6f1e9">
 <title>Meu Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="lua-apple.png">
+<link rel="icon" type="image/png" href="lua-192.png">
 <meta name="apple-mobile-web-app-title" content="Planner">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1087,8 +1087,6 @@ function vHoje(){
 
   h += `<div class="hello">${saudacao()}${S.settings.name ? ", " + esc(S.settings.name.trim()) : ""}</div>`;
   h += weekStrip();
-  const wp = weekProgress();
-  h += `<div class="panel"><h3>Esta semana <b>${wp.pct}%</b></h3><div class="prog"><i style="width:${wp.pct}%"></i></div><p class="sum" style="margin:6px 0 0">${wp.total ? `${wp.done} de ${wp.total} hábitos e tarefas concluídos` : "Adicione hábitos e tarefas para acompanhar sua semana"}</p></div>`;
 
   h += skyPanel(k);
 
@@ -1399,7 +1397,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 26</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 27</p>`;
   return h;
 }
 
