@@ -278,6 +278,27 @@ div.hrow{cursor:pointer}
 .pr-media audio,.pr-media video{width:100%;margin-top:6px;border-radius:12px}
 .pr-media iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:6px}
 .pr-media{margin-bottom:12px}
+.ai figure{margin:0 0 12px}.ai img{width:100%;display:block;border-radius:10px;background:#fff}.ai figcaption{font-size:.8rem;color:var(--soft);text-align:center;margin-top:4px}
+.sky summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.sky summary::-webkit-details-marker{display:none}.sky>summary::after{content:"›";color:var(--faint);font-size:1.3rem;transform:rotate(90deg);transition:.2s}.sky:not([open])>summary::after{transform:none}
+.sky-moon{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.sky-moon .sum{display:inline-block;margin-top:2px;line-height:1.4}
+.mph{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at calc(100% - var(--i)*1%) 50%,#f4e7c5 0 60%,#3b3550 61%);box-shadow:inset 0 0 0 1px #d9cbb5;margin-top:2px}
+.sky-tr p,.sky-more p{margin:0 0 12px;line-height:1.45;font-size:.93rem}.sky-g{display:block;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.05rem;margin-bottom:2px;letter-spacing:.06em}
+.sky-more{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}.sky-more summary{cursor:pointer;color:var(--roxo);font-size:.9rem;margin-bottom:8px}
+.mgrid.a3{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid.a3 b{font-size:1.02rem;word-break:normal}
+.aw{width:100%;max-width:420px;display:block;margin:0 auto;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",sans-serif}
+.at{width:100%;border-collapse:collapse;font-size:.92rem}.at td{padding:6px 4px;border-bottom:1px solid var(--line)}.at td.sum{white-space:nowrap}.at .g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.1rem;width:26px;text-align:center}
+.ab{display:grid;grid-template-columns:72px 1fr 22px;align-items:center;gap:8px;font-size:.88rem;margin:4px 0}.ab i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--w),#efe7da var(--w))}.ab b{text-align:right}
+.apl{display:grid;grid-template-columns:30px 1fr;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.apl .g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.3rem;color:var(--roxo);text-align:center;padding-top:4px}.apl-n{font-weight:600;font-size:.92rem}
+.apl-f{display:flex;flex-wrap:wrap;gap:0 8px}.apl-f .f{flex:1 1 48px;min-width:48px}.apl-f .f:first-child{flex:2 1 110px}.apl .g.t{font-size:.85rem;font-weight:700;padding-top:8px}.ahc{flex:1 1 140px;display:flex;flex-wrap:wrap;gap:0 6px;align-items:end}.ahc b{width:100%;font-size:.8rem;color:var(--soft)}
+.rk{font-family:var(--sans);font-size:.7rem;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 8px;margin-left:6px}
+.vb-head{text-align:center;margin:0 0 14px}.vb-head small{display:block;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}.vb-head b{font-family:var(--serif);font-weight:400;font-style:italic;font-size:2rem;color:var(--terra)}
+.vb{column-count:2;column-gap:10px}@media(min-width:700px){.vb{column-count:3}}
+.vb-it{break-inside:avoid;margin:0 0 10px;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vb-it img{width:100%;display:block}.vb-it figcaption{font-family:var(--serif);font-style:italic;font-size:1.02rem;padding:10px 12px;line-height:1.35;color:var(--ink)}
+.vbe{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.vbe-it{position:relative;display:flex;flex-direction:column;gap:4px}.vbe-it img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.vbe-q{aspect-ratio:1;border-radius:12px;background:#f3ece1;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:.75rem;text-align:center;padding:6px}
+.vbe-it .del{position:absolute;top:4px;right:4px;background:rgba(255,255,255,.9);border-radius:50%;width:26px;height:26px}
 body.locked #app,body.locked header,body.locked #drawer{display:none}
 #lock:empty{display:none}#lock{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 .lk{width:min(340px,100%);text-align:center}.lk h2{font-family:var(--serif);font-weight:400;font-size:1.8rem;margin:8px 0 4px}.lk h2 em{color:var(--terra)}
@@ -329,6 +350,7 @@ nav.bottom button{flex:1 0 66px;min-width:66px;scroll-snap-align:center}
 <div id="drawer" aria-hidden="true"><div class="dr-back" data-act="drClose"></div><nav class="dr-panel" aria-label="Seções"><div class="dr-h"><span class="dr-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor"/></svg></span>Meu <em>Planner</em></div><div id="bnav"></div></nav></div>
 <main id="app"></main>
 <input type="file" id="imp" accept="application/json,.json" hidden>
+<script src="astronomy.js"></script>
 <script>
 "use strict";
 /* ================= DADOS ================= */
@@ -356,7 +378,7 @@ const COLS = { d:"days", w:"weeks", m:"months" };
 function chunkOf(p){
   const [a,b] = p.split(".");
   if ((a === "days" || a === "weeks" || a === "months") && b) return a[0] + "_" + b;
-  if (["settings","ciclo","areas","buy","therapy","toolkit","health","moon"].includes(a)) return a;
+  if (["settings","ciclo","areas","buy","therapy","toolkit","health","moon","love","vision","astro"].includes(a)) return a;
   return null;
 }
 function getChunk(k){ return k[1] === "_" ? S[COLS[k[0]]][k.slice(2)] : S[k]; }
@@ -366,7 +388,7 @@ function putChunk(k, v){
   else S[k] = v;
   defaults();
 }
-function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy","toolkit","health","moon", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
+function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy","toolkit","health","moon","love","vision","astro", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
 function allChunks(){ return chunksOf(S); }
 function markDirty(k){ if (!k) return; S._t[k] = Date.now(); dirty.add(k); schedulePush(); }
 function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(sync, 2500); }
@@ -675,10 +697,13 @@ const ICO = {
   chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   spirit:'<path d="M12 20c-4.5 0-8-3-8-7.5 3.2 0 5.8 1.6 8 4.3 2.2-2.7 4.8-4.3 8-4.3 0 4.5-3.5 7.5-8 7.5z"/><path d="M12 16.8c-2.2-2.3-2.2-6.6 0-10.8 2.2 4.2 2.2 8.5 0 10.8z"/>',
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><circle cx="16.5" cy="6.5" r=".8"/>',
+  flame:'<path d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.1 2.2-5 3.6-7.2.5 1.6 1.4 2.6 2.4 3C11 7 12.2 4.6 14 3c.4 2.8 2 4.4 3.3 6.2A7 7 0 0 1 19 14.4C19 18.2 15.9 21 12 21z"/><path d="M12 21c-1.7 0-3-1.3-3-3 0-1.6 1.2-2.6 2-3.8.3.9.8 1.4 1.4 1.6.2-1.1.8-2 1.6-2.6.3 1.3 1 2.1 1 3.6 0 2.3-1.3 4.2-3 4.2z"/>',
+  ball:'<circle cx="12" cy="10" r="7"/><path d="M9 7.5a3.5 3.5 0 0 1 3-1.5"/><path d="M7.5 16.5 6 20h12l-1.5-3.5"/><path d="M15.5 9.5l.5-1 .5 1 1 .5-1 .5-.5 1-.5-1-1-.5z"/>',
+  lamp:'<path d="M3 15h13.5c2 0 3.6-1.3 4.2-3.2.2-.6.6-.8 1.3-.8"/><path d="M5 15c0-3 2.5-5 6-5s6 2 6 5"/><path d="M11 10V8.5M9.5 8.5h3"/><path d="M7 15l-1 3h11l-1-3M4 21h15"/><path d="M3 15c-.8-1-1-2.2-.5-3.4"/>',
   book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||""}</svg>`;
-const NAV = [["hoje","Hoje","home"],["semana","Semana","week"],["track","Sono e remédios","bed"],["saude","Saúde","heart"],["fin","Finanças","wallet"],["mes","Mês","month"],["lua","Lua","moon"],["spirit","Espiritual","spirit"],["terapia","Terapia","chat"],["agenda","Agenda","clock"],["config","Ajustes","gear"]];
+const NAV = [["hoje","Hoje","home"],["semana","Semana","week"],["track","Sono e remédios","bed"],["saude","Saúde","heart"],["fin","Finanças","wallet"],["mes","Mês","month"],["lua","Lua","moon"],["spirit","Espiritual","spirit"],["love","Love","flame"],["vision","Vision Board","lamp"],["astro","Mapa Astral","ball"],["terapia","Terapia","chat"],["agenda","Agenda","clock"],["config","Ajustes","gear"]];
 const navShown = () => NAV.filter(([k]) => k === "hoje" || k === "config" || !(S.settings.navHide || []).includes(k));
 const UNDER_MAIS = ["mes","areas","agenda","config","terapia","spirit","mais"];
 function segBar(view, opts){
@@ -1014,8 +1039,8 @@ const LEMBRETES = [
 ];
 
 /* ================= COMPONENTES ================= */
-const card = (title, body, {open=true, c="", id=""}={}) =>
-  `<details class="card" ${id?`data-id="${id}"`:""}><summary>${c?`<span class="dot" style="--c:${c}"></span>`:""}${title}</summary><div class="cb">${body}</div></details>`;
+const card = (title, body, {open=null, c="", id=""}={}) =>
+  `<details class="card" ${id?`data-id="${id}"`:""} ${open===true?"open":""}><summary>${c?`<span class="dot" style="--c:${c}"></span>`:""}${title}</summary><div class="cb">${body}</div></details>`;
 const inp = (p, label, ph="", type="text", extra="") =>
   `<label class="f">${label?`<span>${label}</span>`:""}<input type="${type}" data-k="${p}" value="${val(p)}" placeholder="${esc(ph)}" ${type==="number"?'inputmode="decimal"':""} ${extra}></label>`;
 const ta = (p, label, hint="", rows=3, ph="") =>
@@ -1065,6 +1090,8 @@ function vHoje(){
   const wp = weekProgress();
   h += `<div class="panel"><h3>Esta semana <b>${wp.pct}%</b></h3><div class="prog"><i style="width:${wp.pct}%"></i></div><p class="sum" style="margin:6px 0 0">${wp.total ? `${wp.done} de ${wp.total} hábitos e tarefas concluídos` : "Adicione hábitos e tarefas para acompanhar sua semana"}</p></div>`;
 
+  h += skyPanel(k);
+
   // prioridade
   const prio = get(`${p}.prio`) ?? get(`${p}.umaCoisa`) ?? get(`${p}.mit`) ?? "";
   const ontem = get(`days.${dkey(addDays(d, -1))}.intAmanha`);
@@ -1084,10 +1111,6 @@ function vHoje(){
   h += `<div class="tadd"><textarea class="one" rows="1" id="tk-new" placeholder="${tasks.length ? "Adicionar outra tarefa" : "Escreva uma tarefa"}"></textarea><button class="btn round" data-act="tkAdd" aria-label="Adicionar tarefa" title="Adicionar tarefa" style="flex:none;font-size:1.35rem;background:var(--ink);color:#fff;border-color:var(--ink)">+</button></div>`;
   h += `<p class="sum" style="margin:8px 0 0">O que não for concluído passa sozinho para o dia seguinte.</p></div>`;
 
-  // hábitos
-  const hb = S.settings.habits.map((n,i) => [n,i]).filter(([n]) => n && n.trim());
-  const hDone = hb.filter(([,i]) => get(`months.${mk}.hab.${i}.${dn}`)).length;
-  h += `<div class="panel"><h3>Hábitos <b>${hDone}/${hb.length}</b></h3>` + (hb.length ? hb.map(([n,i]) => { const hp = `months.${mk}.hab.${i}.${dn}`, on = !!get(hp); return `<label class="hrow ${on?"on":""}"><input type="checkbox" data-k="${hp}" data-rr="1" ${on?"checked":""}><span class="ck"></span><span class="nm">${esc(n)}</span></label>`; }).join("") : `<p class="muted" style="margin:0">Adicione seus hábitos em <a href="#" data-act="habGo">Lua → Legenda</a>.</p>`) + `</div>`;
 
   // sono e remédios
   const doses = dosesFor(k);
@@ -1374,9 +1397,9 @@ function vConfig(){
      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="export">⬇ Baixar backup</button><button class="btn" data-act="copy">Copiar backup</button><button class="btn" data-act="import">⬆ Importar arquivo</button></div>
      <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Importar colando o texto</summary><textarea id="paste" rows="4" placeholder="Cole aqui o texto do backup" style="margin-top:8px;font-family:var(--sans);font-size:14px"></textarea><button class="btn sm" data-act="pasteImp" style="margin-top:6px">Importar</button></details>`, {open:false, c:"var(--salvia)"});
   h += card("Como funciona",
-    `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), hábitos, sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
+    `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 21</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 26</p>`;
   return h;
 }
 
@@ -1404,7 +1427,7 @@ function vTerapia(){
 
 function vSpirit(){
   let h = `<div class="hello">Caixa espiritual</div>`;
-  const sg = segBar("spirit", [["pray","Mantras e orações"],["circ","Meus círculos"],["read","Leitura do dia"]]);
+  const sg = segBar("spirit", [["pray","Mantras e orações"],["read","Leitura do dia"]]);
   h += sg.html;
   if (sg.cur === "pray"){
     const L = S.toolkit.prayers;
@@ -1475,14 +1498,14 @@ async function hfBlob(f){
   return b;
 }
 async function hfUrl(f){ if (hfUrls[f.id]) return hfUrls[f.id]; const b = await hfBlob(f); return b ? (hfUrls[f.id] = URL.createObjectURL(b)) : null; }
-function hfGrid(path, files){
+function hfGrid(path, files, kinds=true){
   files = files || [];
   return `<span class="lbl" style="margin-top:6px">Fotos e documentos</span><div class="hfg">${files.map((f,j) => `<div class="hf">
       <button class="hf-th" data-act="hfOpen" data-p="${path}" data-j="${j}" data-hf="${esc(f.id)}" data-pdf="${/pdf/.test(f.type) ? 1 : ""}">${/pdf/.test(f.type) ? `<span class="pdf">PDF</span>` : `<span class="sum">…</span>`}</button>
-      <select data-k="${path}.${j}.kind">${FKIND.map(k => `<option ${f.kind===k?"selected":""}>${k}</option>`).join("")}</select>
+      ${kinds ? `<select data-k="${path}.${j}.kind">${FKIND.map(k => `<option ${f.kind===k?"selected":""}>${k}</option>`).join("")}</select>` : ""}
       <small title="${esc(f.name)}">${esc(f.name || "")}</small>
       <button class="del" data-act="hfDel" data-p="${path}" data-j="${j}" aria-label="Remover arquivo">×</button></div>`).join("")}
-    <label class="hf hf-add filebtn">＋<small>Foto ou PDF</small><input type="file" accept="image/*,application/pdf" multiple data-hfadd="${path}"></label></div>`;
+    <label class="hf hf-add filebtn">＋<small>${kinds ? "Foto ou PDF" : "Imagem"}</small><input type="file" accept="${kinds ? "image/*,application/pdf" : "image/*"}" multiple data-hfadd="${path}"></label></div>`;
 }
 async function fillHealthFiles(){
   for (const el of document.querySelectorAll("[data-hf]")){
@@ -1511,12 +1534,16 @@ async function hfUpload(){
   if (hfBusy || !tokenOK() || !navigator.onLine) return;
   hfBusy = true;
   try {
-    const h = H();
-    for (const list of ["visits","exams"]) for (const r of h[list]) for (const f of (r.files || [])){
+    const h = H(), todo = [];
+    for (const list of ["visits","exams"]) for (const r of h[list]) for (const f of (r.files || [])) todo.push([f, "health"]);
+    for (const f of LV().hus.files) todo.push([f, "love"]);
+    for (const x of VB().items) if (x.f) todo.push([x.f, "vision"]);
+    for (const f of AS().files) todo.push([f, "astro"]);
+    for (const [f, ch] of todo){
       if (f.up) continue;
       let b = null; try { b = await idb.get("media-" + f.id); } catch (e){}
       if (!b) continue;
-      try { await driveSave("media-" + f.id, b, f.type || "application/octet-stream"); f.up = true; save(); markDirty("health"); } catch (e){ if (e && e.auth) return; }
+      try { await driveSave("media-" + f.id, b, f.type || "application/octet-stream"); f.up = true; save(); markDirty(ch); } catch (e){ if (e && e.auth) return; }
     }
   } finally { hfBusy = false; }
 }
@@ -1743,7 +1770,8 @@ function vLua(){
     const k = inL ? ui.moonDay : (todayKey() >= dkey(L.start) && todayKey() <= dkey(L.end) ? todayKey() : dkey(L.start));
     ui.moonDay = k;
     h += `<div class="panel" style="padding:8px">${mandalaSvg(L)}</div>`;
-    if (L.start > new Date() || todayKey() > dkey(L.end)) h += `<p style="text-align:center;margin:-4px 0 12px"><button class="btn sm" data-act="moonToday">Ir para a lunação atual</button></p>`;
+    h += `<p style="text-align:center;margin:-4px 0 12px"><button class="btn sm" data-act="moonShare">⤴ Compartilhar imagem</button>${L.start > new Date() || todayKey() > dkey(L.end) ? " " : "</p>"}`;
+    if (L.start > new Date() || todayKey() > dkey(L.end)) h += `<button class="btn sm" data-act="moonToday">Ir para a lunação atual</button></p>`;
     const d = parse(k);
     let ed = `<h3>${d.toLocaleDateString("pt-BR", { weekday:"long", day:"numeric", month:"long" })} <span style="font-weight:400">${moonEmo(d)}</span></h3><p class="sum" style="margin:-4px 0 10px">Toque num dia da mandala para trocar. Toque nos símbolos para marcar.</p>`;
     M.rings.forEach(r => {
@@ -1859,6 +1887,427 @@ document.addEventListener("visibilitychange", () => {
 });
 ["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, () => { if (!touchUnlock.t || Date.now() - touchUnlock.t > 20000){ touchUnlock.t = Date.now(); touchUnlock(); } }, true));
 
+/* ===== compartilhar a imagem da mandala ===== */
+async function shareMandala(){
+  const L = lunationAt(ui.moonRef ? parse(ui.moonRef) : new Date()), M = moonCfg();
+  const mf = d => d.toLocaleDateString("pt-BR", { day:"numeric", month:"long" });
+  const serif = "Georgia, 'Palatino Linotype', serif", sans = "Roboto, 'Segoe UI', Arial, sans-serif";
+  let inner = mandalaSvg(L).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/var\(--serif\)/g, serif).replace(/ data-act="moonDay" data-d="[^"]*" style="cursor:pointer"/g, "");
+  inner = inner.replace(/stroke="#2f2a26" stroke-width="1.6"/g, 'stroke="#6d6258" stroke-width=".7"').replace(/fill="#f3ece1" fill-opacity="1"/g, 'fill="#fffdf9" fill-opacity="1"');
+  const used = M.rings.map(r => { const n = Math.round((L.end - L.start) / 864e5) + 1, set = new Map(); for (let i = 0; i < n; i++){ const k = dkey(addDays(L.start, i)); cellMarks(k, r).forEach(s => set.set(s.id, s)); } return [r, [...set.values()]]; }).filter(([, s]) => s.length);
+  const W = 1080, top = 190, mand = 1000, rows = used.length;
+  const H = top + mand + 40 + rows * 62 + 70;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#f6f1e9"/>`;
+  svg += `<text x="70" y="105" font-family="${serif}" font-size="64" fill="#2f2a26">Lunação ${L.n} <tspan fill="#b3a797">${L.year}</tspan></text>`;
+  svg += `<text x="72" y="152" font-family="${sans}" font-size="28" fill="#7a6f64" letter-spacing="2">${esc((mf(L.start) + " a " + mf(L.end)).toUpperCase())}</text>`;
+  svg += `<g transform="translate(${W/2} ${top + mand/2}) scale(${mand/468})" font-family="${sans}">${inner}</g>`;
+  let y = top + mand + 40;
+  used.forEach(([r, syms]) => {
+    svg += `<rect x="70" y="${y}" width="26" height="26" rx="6" fill="${r.c}"/><text x="112" y="${y + 21}" font-family="${sans}" font-size="25" font-weight="700" fill="#2f2a26">${esc(r.n)}</text>`;
+    svg += `<text x="112" y="${y + 52}" font-family="${sans}" font-size="22" fill="#5a5047">${esc(syms.map(s => `${s.s} ${s.t}`).join("   ·   ").slice(0, 110))}</text>`;
+    y += 62;
+  });
+  svg += `<text x="${W - 70}" y="${H - 30}" text-anchor="end" font-family="${serif}" font-style="italic" font-size="24" fill="#b3a797">Meu Planner</text></svg>`;
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  try { await img.decode(); } catch (e){ toast("Não deu para gerar a imagem."); return; }
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  cv.getContext("2d").drawImage(img, 0, 0);
+  const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+  if (!blob){ toast("Não deu para gerar a imagem."); return; }
+  const file = new File([blob], `mandala-lunacao-${L.n}-${L.year}.png`, { type:"image/png" });
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file], title:`Lunação ${L.n}` }); return; } catch (e){ if (e && e.name === "AbortError") return; }
+  }
+  const u = URL.createObjectURL(blob), l = document.createElement("a");
+  l.href = u; l.download = file.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  toast("Imagem da mandala baixada.");
+}
+
+/* ===== Love: círculos, histórico e Marido ===== */
+function LV(){
+  if (!S.love || typeof S.love !== "object") S.love = {};
+  if (!Array.isArray(S.love.partners)) S.love.partners = [];
+  if (!S.love.hus || typeof S.love.hus !== "object") S.love.hus = {};
+  if (!Array.isArray(S.love.hus.files)) S.love.hus.files = [];
+  return S.love;
+}
+function circlesHtml(){
+  const C = [["inner","Círculo interno","#c96f7e","#f9ecee","Comportamentos dos quais me comprometo a ficar longe."],["middle","Círculo do meio","#d39a2f","#fbf3e2","Sinais de alerta e situações escorregadias para observar."],["outer","Círculo externo","#6f9a7a","#eef4ef","Ações saudáveis que apoiam minha recuperação e meu bem-estar."]];
+  return C.map(([k,t,c,b,d]) => `<div class="circ" style="--c:${c};--b:${b}"><h4><i></i>${t}</h4><span class="sum">${d}</span>${dynList(`toolkit.circles.${k}`, "", "Adicionar item", false)}</div>`).join("");
+}
+const RISK = { "":["—","var(--faint)"], b:["Baixo","var(--salvia)"], m:["Médio","var(--ocre)"], a:["Alto","var(--terra)"] };
+const selF = (p, label, opts) => `<label class="f"><span>${label}</span><select data-k="${p}" data-rr="1">${opts.map(([v,t]) => `<option value="${v}" ${String(get(p) ?? "") === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+const cks = (p, label, opts) => `<div class="f"><span class="lbl">${label}</span><div class="chips">${opts.map(([v,t]) => `<label class="chip ${get(p + "." + v) ? "on" : ""}" style="--c:var(--rosa)"><input type="checkbox" data-k="${p}.${v}" ${get(p + "." + v) ? "checked" : ""}>${get(p + "." + v) ? "✓ " : ""}${t}</label>`).join("")}</div></div>`;
+function partnerCard(x, i){
+  const p = `love.partners.${i}`;
+  let b = g2(hfield(`${p}.n`, "Nome ou apelido", "text", "", 1, 'data-rr="1"'), hfield(`${p}.idade`, "Idade", "number", "", 1, 'inputmode="numeric"'));
+  b += g2(hfield(`${p}.cid`, "Cidade", "text", "", 1, 'data-rr="1"'), hfield(`${p}.onde`, "Onde / como nos conhecemos", "text", "ex.: app, festa, amigos"));
+  b += g2(hfield(`${p}.d`, "Data do encontro", "date", "", 1, 'data-rr="1"'), hfield(`${p}.ult`, "Último encontro", "date"));
+  b += selF(`${p}.tipo`, "Tipo de relação", [["","—"],["enc","Encontro único"],["cas","Casual / ficante"],["rec","Recorrente"],["nam","Namoro"],["aim","Amizade / afeto"]]);
+  b += selF(`${p}.sexo`, "Tivemos relação sexual?", [["","—"],["s","Sim"],["n","Não"]]);
+  if (x.sexo === "s"){
+    b += cks(`${p}.prat`, "Práticas", [["beijo","Beijo"],["masturb","Masturbação mútua"],["oralD","Oral (fiz)"],["oralR","Oral (recebi)"],["analA","Anal ativo"],["analP","Anal passivo"],["vag","Vaginal"],["outro","Outro"]]);
+    b += selF(`${p}.camisinha`, "Preservativo", [["","—"],["sempre","Sempre, do início ao fim"],["parcial","Em parte / às vezes"],["rompeu","Rompeu ou saiu"],["nao","Não usamos"]]);
+    b += cks(`${p}.prev`, "Prevenção", [["prep","Eu estava em PrEP"],["pep","Fiz PEP depois"],["prepO","A pessoa usa PrEP"]]);
+    b += selF(`${p}.sor`, "Status da pessoa (se sei)", [["","Não sei"],["neg","Negativo (testado)"],["ind","Positivo indetectável"],["pos","Positivo"],["ist","Tinha alguma IST"]]);
+  }
+  b += selF(`${p}.risco`, "Nível de risco", [["","—"],["b","Baixo"],["m","Médio"],["a","Alto"]]);
+  b += `<p class="sum" style="margin:-6px 0 12px">Referência geral: baixo sem penetração ou com preservativo do início ao fim; médio com oral sem preservativo ou preservativo em parte; alto com anal ou vaginal sem preservativo e sem PrEP. Confirme com seu médico.</p>`;
+  b += g2(hfield(`${p}.teste`, "Testagem depois", "date"), hfield(`${p}.res`, "Resultado", "text", "ex.: tudo negativo"));
+  b += hfield(`${p}.cont`, "Contato", "text", "telefone, Instagram…");
+  b += hfield(`${p}.sent`, "Como me senti / o que aprendi", "ta", "", 2);
+  b += scale(`${p}.nota`, "Como foi a experiência", 5, "ruim", "ótima", "var(--rosa)");
+  b += `<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm ghost" data-act="lvDel" data-i="${i}" style="color:var(--terra)">Excluir registro</button></div>`;
+  const r = RISK[x.risco || ""];
+  const t = `<span class="hd-d">${x.d ? brDate(x.d).slice(0,5) + "/" + x.d.slice(2,4) : "—"}</span> ${esc(x.n || "Sem nome")}${x.cid ? ` <span class="sum">· ${esc(x.cid)}</span>` : ""}${x.risco ? ` <span class="rk" style="--c:${r[1]}">${r[0]}</span>` : ""}`;
+  return card(t, b, { c:"var(--rosa)", id:"lv-" + x.id });
+}
+function vLove(){
+  const L = LV(), tk = todayKey();
+  let h = `<div class="hello">Love</div>`;
+  const sg = segBar("love", [["circ","Círculos"],["hist",`Histórico · ${L.partners.length}`],["hus","Marido"]]);
+  h += sg.html;
+  if (sg.cur === "circ") h += circlesHtml();
+  if (sg.cur === "hist"){
+    const risk = L.partners.filter(x => (x.risco === "m" || x.risco === "a") && x.d).sort((a,b) => b.d.localeCompare(a.d))[0];
+    const lastT = L.partners.map(x => x.teste).filter(Boolean).sort().pop();
+    let s = `<div class="mgrid"><div class="money"><span class="lbl">Registros</span><b>${L.partners.length}</b></div><div class="money"><span class="lbl">Última testagem</span><b>${lastT ? brDate(lastT) : "—"}</b></div></div>`;
+    if (risk){ const dd = Math.round((parse(tk) - parse(risk.d)) / 864e5); s += `<p class="sum" style="margin:10px 0 0">Última exposição de risco ${RISK[risk.risco][0].toLowerCase()}: ${brDate(risk.d)} (há ${dd} dia${dd === 1 ? "" : "s"}).${dd <= 3 ? " <b>A PEP precisa começar em até 72 horas.</b> Procure um serviço de saúde." : !lastT || lastT < risk.d ? " Ainda não há testagem registrada depois dela." : ""}</p>`; }
+    h += `<div class="panel">${s}</div><button class="bigbtn" data-act="lvAdd" style="margin:0 0 12px">+ Novo registro</button>`;
+    const Ls = L.partners.map((x,i) => [x,i]).sort((a,b) => String(b[0].d || "9999").localeCompare(String(a[0].d || "9999")));
+    h += Ls.length ? Ls.map(([x,i]) => partnerCard(x,i)).join("") : `<p class="muted" style="text-align:center">Nenhum registro ainda.</p>`;
+    h += `<p class="sum" style="text-align:center;margin-top:12px">Este histórico é privado: não entra no resumo de saúde nem em imagens compartilhadas.</p>`;
+  }
+  if (sg.cur === "hus"){
+    const p = "love.hus";
+    h += `<p class="hint" style="margin:0 2px 12px">Descreva o amor da sua vida como se ele já estivesse a caminho. Escreva no presente, com detalhes e com o coração.</p>`;
+    h += `<div class="panel">${hfield(`${p}.carta`, "Carta para o meu marido", "ta", "Meu amor, …", 5)}</div>`;
+    h += card("Quem ele é", hfield(`${p}.quem`, "Como ele é (jeito, valores, como me trata)", "ta", "", 3) + strList(`${p}.qual`, "Qualidades essenciais", "ex.: gentil, leal, bem-humorado") + strList(`${p}.nao`, "Inegociáveis", "o que precisa existir (ou não)"), { c:"var(--rosa)" });
+    h += card("Nossa vida juntos", hfield(`${p}.sentir`, "Como eu me sinto ao lado dele", "ta", "", 2) + hfield(`${p}.vida`, "Nosso dia a dia, nossa casa, nossos planos", "ta", "", 3) + hfield(`${p}.enc`, "Como imagino nosso encontro", "ta", "", 2), { c:"var(--rosa)" });
+    h += card("Eu me preparo", hfield(`${p}.prep`, "O que estou fazendo para estar pronto para esse amor", "ta", "", 3) + hfield(`${p}.soltar`, "O que estou soltando", "ta", "padrões, medos, histórias antigas", 2), { c:"var(--ocre)" });
+    h += card("Afirmações", strList(`${p}.afirm`, "", "ex.: Eu sou digno de um amor tranquilo e recíproco.") + hfield(`${p}.grat`, "Gratidão antecipada", "ta", "Obrigado por…", 2), { c:"var(--ocre)" });
+    h += card("Imagens", hfGrid(`${p}.files`, L.hus.files, false), { c:"var(--roxo)" });
+    const af = (L.hus.afirm || []).filter(x => x && x.trim());
+    if (af.length){ const a = af[(new Date().getDate()) % af.length]; h += `<div class="remind"><span class="lbl">Afirmação do dia</span><p>${esc(a)}</p></div>`; }
+  }
+  return h;
+}
+
+/* ===== Vision Board ===== */
+const VIS_AREAS = ["Amor","Carreira","Saúde e corpo","Viagens","Finanças","Espiritualidade","Casa","Estudos"];
+function VB(){
+  if (!S.vision || typeof S.vision !== "object") S.vision = {};
+  if (!Array.isArray(S.vision.areas)) S.vision.areas = VIS_AREAS.slice();
+  if (!Array.isArray(S.vision.items)) S.vision.items = [];
+  return S.vision;
+}
+function vVision(){
+  const V = VB();
+  let h = `<div class="hello">Vision Board</div>`;
+  const sg = segBar("vision", [["ver","Meu quadro"],["edit","Montar"]]);
+  h += sg.html;
+  const areas = V.areas.map((n,i) => [n,i]).filter(([n]) => n && n.trim());
+  if (sg.cur === "ver"){
+    if (V.word || V.year) h += `<div class="vb-head">${V.year ? `<small>${esc(V.year)}</small>` : ""}${V.word ? `<b>${esc(V.word)}</b>` : ""}</div>`;
+    const used = areas.filter(([,i]) => V.items.some(x => x.a === i));
+    if (used.length > 1) h += `<div class="chips" style="margin-bottom:12px">${[["",-1], ...used].map(([n,i]) => `<button class="chip ${(ui.vbA ?? -1) === i ? "on" : ""}" style="--c:var(--ocre)" data-act="vbA" data-v="${i}">${n ? esc(n) : "Tudo"}</button>`).join("")}</div>`;
+    const its = V.items.filter(x => (ui.vbA ?? -1) < 0 || x.a === ui.vbA);
+    h += its.length ? `<div class="vb">${its.map(x => `<figure class="vb-it">${x.f ? `<img data-img="${esc(x.f.id)}" alt="">` : ""}${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : `<p class="muted" style="text-align:center;margin:24px 0">Seu quadro está vazio. Toque em <a href="#" data-act="seg" data-view="vision" data-v="edit">Montar</a> para adicionar imagens e frases.</p>`;
+  }
+  if (sg.cur === "edit"){
+    h += `<div class="panel"><div class="g2">${hfield("vision.year", "Título do quadro", "text", "ex.: Meu 2027")}${hfield("vision.word", "Palavra do ano", "text", "ex.: Florescer")}</div></div>`;
+    areas.forEach(([n,i]) => {
+      const L = V.items.map((x,j) => [x,j]).filter(([x]) => x.a === i);
+      let b = `<label class="f"><span>Nome da área</span><input type="text" data-k="vision.areas.${i}" data-rr="1" value="${esc(n)}"></label>`;
+      b += `<div class="vbe">${L.map(([x,j]) => `<div class="vbe-it">${x.f ? `<img data-img="${esc(x.f.id)}" alt="">` : `<div class="vbe-q">“”</div>`}<textarea class="one" rows="1" data-k="vision.items.${j}.cap" placeholder="frase ou legenda">${esc(x.cap || "")}</textarea><button class="del" data-act="vbDel" data-j="${j}" aria-label="Remover">×</button></div>`).join("")}</div>`;
+      b += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><label class="btn sm pri filebtn">+ Imagens<input type="file" accept="image/*" multiple data-vbadd="${i}"></label><button class="btn sm" data-act="vbTxt" data-i="${i}">+ Só frase</button><button class="btn sm ghost" data-act="vbAreaDel" data-i="${i}" style="color:var(--terra);margin-left:auto">Excluir área</button></div>`;
+      h += card(`${esc(n)} <span class="sum" style="flex:1;text-align:right;margin-right:8px">${L.length}</span>`, b, { c:"var(--ocre)", id:"vb-" + i });
+    });
+    h += `<button class="bigbtn" data-act="vbAreaAdd" style="margin-top:4px">+ Nova área</button>`;
+  }
+  return h;
+}
+async function vbAdd(area, files){
+  let n = 0;
+  for (const file of files){
+    if (file.size > 25 * 1024 * 1024){ toast(`${file.name} passa de 25 MB.`); continue; }
+    const id = newId();
+    try { await idb.set("media-" + id, file); } catch (e){ continue; }
+    VB().items.push({ id:newId(), a:area, f:{ id, name:file.name, type:file.type || "image/jpeg", up:false }, cap:"" }); n++;
+  }
+  save(); markDirty("vision"); render();
+  if (n) toast(n === 1 ? "Imagem adicionada." : `${n} imagens adicionadas.`);
+  hfUpload();
+}
+async function fillImgs(){
+  for (const el of document.querySelectorAll("img[data-img]")){
+    const u = await hfUrl({ id:el.dataset.img });
+    if (u && document.body.contains(el)) el.src = u;
+    else if (!u) el.replaceWith(Object.assign(document.createElement("div"), { className:"vbe-q", textContent:G.connected ? "imagem não carregou" : "imagem em outro aparelho" }));
+  }
+}
+
+/* ===== Mapa Astral ===== */
+const SIGNS = ["Áries","Touro","Gêmeos","Câncer","Leão","Virgem","Libra","Escorpião","Sagitário","Capricórnio","Aquário","Peixes"];
+const SIGN_EN = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+const SGL = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map(x => x + "\uFE0E");
+const SCOL = ["#c8553d","#6f9a7a","#d39a2f","#4f7cac"];
+const PLAN = [["sol","Sol","☉"],["lua","Lua","☽"],["asc","Ascendente","AC"],["mer","Mercúrio","☿"],["ven","Vênus","♀"],["mar","Marte","♂"],["jup","Júpiter","♃"],["sat","Saturno","♄"],["ura","Urano","♅"],["net","Netuno","♆"],["plu","Plutão","♇"],["mc","Meio do Céu","MC"],["nod","Nodo Norte","☊"],["qui","Quíron","⚷"],["lil","Lilith","⚸"],["fort","Roda da Fortuna","⊗"]];
+const PLAN_ALIAS = { sol:["sol","sun"], lua:["lua","moon"], asc:["ascendente","ascendant","asc"], mer:["mercurio","mercury"], ven:["venus"], mar:["marte","mars"], jup:["jupiter"], sat:["saturno","saturn"], ura:["urano","uranus"], net:["netuno","neptune"], plu:["plutao","pluto"], mc:["meio do ceu","meio-do-ceu","midheaven","mc"], nod:["nodo norte","no norte","north node","nodo lunar norte","true node","node"], qui:["quiron","chiron"], lil:["lilith","black moon"], fort:["roda da fortuna","parte da fortuna","fortune","fortuna"] };
+const ASP = [[0,"Conjunção","☌",8,"#8a6fb0"],[60,"Sextil","⚹",5,"#4f7cac"],[90,"Quadratura","□",7,"#c8553d"],[120,"Trígono","△",8,"#6f9a7a"],[180,"Oposição","☍",8,"#c8553d"]];
+function AS(){
+  if (!S.astro || typeof S.astro !== "object") S.astro = {};
+  const A = S.astro;
+  if (!A.p || typeof A.p !== "object") A.p = {};
+  if (!Array.isArray(A.h)) A.h = [];
+  if (!Array.isArray(A.files)) A.files = [];
+  if (!A.n || typeof A.n !== "object") A.n = {};
+  return A;
+}
+const lonOf = x => (x && x.s !== undefined && x.s !== "" && x.s !== null) ? (+x.s) * 30 + (+x.g || 0) + (+x.m || 0) / 60 : null;
+const dms = x => `${+x.g || 0}°${String(+x.m || 0).padStart(2,"0")}'`;
+const noAcc = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function astroParse(txt){
+  const A = AS(); let n = 0;
+  const signRx = SIGNS.map((s,i) => [i, [noAcc(s), SIGN_EN[i]]]);
+  for (const raw of String(txt).split(/\n|;/)){
+    const line = noAcc(raw).replace(/\s+/g, " ").trim(); if (!line) continue;
+    let hm = line.match(/^(?:casa|house|cuspide da casa)\s*(\d{1,2})\b/) || line.match(/^(\d{1,2})\s*(?:a|ª|º)?\s*casa\b/);
+    let key = null;
+    if (!hm) for (const [k, al] of Object.entries(PLAN_ALIAS)){ if (al.some(a => new RegExp("(^|[^a-z])" + a + "([^a-z]|$)").test(line))){ key = k; break; } }
+    if (!key && !hm) continue;
+    let sg = -1, at = 1e9;
+    for (const [i, names] of signRx) for (const nm of names){ const j = line.indexOf(nm); if (j >= 0 && j < at){ sg = i; at = j; } }
+    if (sg < 0) continue;
+    const dg = line.match(/(\d{1,2})\s*[°º]\s*(\d{1,2})?/) || line.match(/(\d{1,2})[,.](\d{1,2})/);
+    const o = { s:sg }; if (dg){ o.g = +dg[1]; o.m = +(dg[2] || 0); }
+    if (hm){ const c = +hm[1]; if (c >= 1 && c <= 12){ A.h[c-1] = o; n++; } continue; }
+    const cm = line.match(/(?:casa|house)\s*(\d{1,2})\b/) || line.match(/(\d{1,2})\s*(?:a|ª|º|st|nd|rd|th)?\s*(?:casa|house)\b/);
+    if (cm) o.c = +cm[1];
+    if (/\br\b|retrogrado|retrograde|\(r\)/.test(line)) o.r = true;
+    A.p[key] = Object.assign({}, A.p[key] || {}, o); n++;
+  }
+  return n;
+}
+function astroAspects(){
+  const A = AS(), L = PLAN.filter(([k]) => !["fort"].includes(k)).map(([k,n,g]) => [k,n,g,lonOf(A.p[k])]).filter(x => x[3] !== null), out = [];
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){
+    if ((L[i][0] === "asc" && L[j][0] === "mc") || (L[i][0] === "mc" && L[j][0] === "asc")) continue;
+    let d = Math.abs(L[i][3] - L[j][3]); if (d > 180) d = 360 - d;
+    for (const [ang, nm, gl, orb, col] of ASP){ const o = Math.abs(d - ang); if (o <= orb){ out.push({ a:L[i], b:L[j], nm, gl, col, o, ang }); break; } }
+  }
+  return out.sort((x,y) => x.o - y.o);
+}
+function astroWheel(){
+  const A = AS(), R = 150, c = 160;
+  const asc = lonOf(A.p.asc), base = asc !== null ? asc : 0;
+  const pt = (lon, r) => { const a = Math.PI * (180 + (lon - base)) / 180; return [c + r * Math.cos(a), c - r * Math.sin(a)]; };
+  let s = `<svg viewBox="0 0 320 320" class="aw" role="img" aria-label="Roda do mapa astral"><circle cx="${c}" cy="${c}" r="${R}" fill="#fffdf8" stroke="#d9cbb5"/><circle cx="${c}" cy="${c}" r="${R-30}" fill="none" stroke="#d9cbb5"/><circle cx="${c}" cy="${c}" r="${R-90}" fill="#fbf6ee" stroke="#e6dccb"/>`;
+  for (let i = 0; i < 12; i++){
+    const [x1,y1] = pt(i*30, R), [x2,y2] = pt(i*30, R-30), [tx,ty] = pt(i*30+15, R-15);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9cbb5"/><text x="${tx}" y="${ty}" fill="${SCOL[i%4]}" font-size="15" text-anchor="middle" dominant-baseline="central">${SGL[i]}</text>`;
+  }
+  A.h.forEach((h, i) => { const l = lonOf(h); if (l === null) return; const [x1,y1] = pt(l, R-30), [x2,y2] = pt(l, R-90), [tx,ty] = pt(l + 4, R-84); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 3 === 0 ? "#b39a7a" : "#e3d6c2"}" stroke-width="${i % 3 === 0 ? 1.4 : 1}"/><text x="${tx}" y="${ty}" font-size="7" fill="#a8977f" text-anchor="middle" dominant-baseline="central">${i+1}</text>`; });
+  for (const x of astroAspects()) if (x.ang){ const [x1,y1] = pt(x.a[3], R-92), [x2,y2] = pt(x.b[3], R-92); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${x.col}" stroke-opacity=".55" stroke-width="1"/>`; }
+  const pl = PLAN.map(([k,n,g]) => [k,g,lonOf(A.p[k])]).filter(x => x[2] !== null).sort((a,b) => a[2] - b[2]);
+  let last = -99, lvl = 0;
+  for (const [k,g,l] of pl){
+    lvl = (l - last < 7) ? (lvl + 1) % 3 : 0; last = l;
+    const r = R - 44 - lvl * 14, [x,y] = pt(l, r), [x1,y1] = pt(l, R-30), [x2,y2] = pt(l, R-34);
+    const ax = k === "asc" || k === "mc";
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7a6a58"/><text x="${x}" y="${y}" font-size="${ax ? 9 : 14}" font-weight="${ax ? 700 : 400}" fill="${ax ? "#c8553d" : "#4a3f35"}" text-anchor="middle" dominant-baseline="central">${g}${g.length === 1 ? "\uFE0E" : ""}</text>`;
+  }
+  return s + `</svg>`;
+}
+const astroImpBtn = () => `<label class="btn sm pri filebtn" style="margin-top:10px">Importar arquivo do mapa<input type="file" accept=".json,application/json" data-astroimp="1"></label>`;
+const signSel = (p, label) => `<label class="f"><span>${label}</span><select data-k="${p}.s" data-rr="1"><option value="">—</option>${SIGNS.map((n,i) => `<option value="${i}" ${String(get(p + ".s") ?? "") === String(i) ? "selected" : ""}>${SGL[i]} ${n}</option>`).join("")}</select></label>`;
+const numF = (p, label, max) => `<label class="f"><span>${label}</span><input type="number" inputmode="numeric" min="0" max="${max}" data-k="${p}" data-rr="1" value="${esc(get(p) ?? "")}"></label>`;
+async function astroImport(file){
+  let o; try { o = JSON.parse(await file.text()); } catch (e){ toast("Esse arquivo não é um mapa válido."); return; }
+  if (!o || o.tipo !== "meu-planner-mapa" || !o.astro){ toast("Esse arquivo não é um mapa do planner."); return; }
+  const A = AS(), src = o.astro;
+  ["nome","data","hora","cid","site"].forEach(k => { if (src[k] && !A[k]) A[k] = src[k]; });
+  if (src.p) for (const [k,v] of Object.entries(src.p)) A.p[k] = Object.assign({}, A.p[k] || {}, v);
+  if (Array.isArray(src.h)) src.h.forEach((v,i) => { if (v) A.h[i] = v; });
+  let n = 0;
+  for (const im of (o.imagens || [])){
+    if (A.files.some(f => f.name === im.name)) continue;
+    try {
+      const bin = atob(im.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const id = newId(); await idb.set("media-" + id, new Blob([u8], { type:im.type || "image/png" }));
+      A.files.push({ id, name:im.name, type:im.type || "image/png", up:false }); n++;
+    } catch (e){}
+  }
+  save(); markDirty("astro"); ui.seg = ui.seg || {}; ui.seg.astro = "mapa"; saveUI(); render(); scrollTo(0,0);
+  toast(`Mapa importado${n ? ` com ${n} ${n > 1 ? "imagens" : "imagem"}` : ""}.`);
+  hfUpload();
+}
+function vAstro(){
+  const A = AS();
+  let h = `<div class="hello">Mapa Astral</div>`;
+  const sg = segBar("astro", [["mapa","Meu mapa"],["pos","Posições"],["ler","Leituras"]]);
+  h += sg.html;
+  const filled = PLAN.filter(([k]) => lonOf(A.p[k]) !== null);
+  if (sg.cur === "mapa"){
+    if (A.nome || A.data) h += `<p class="sum" style="text-align:center;margin:-4px 0 10px">${esc(A.nome || "")}${A.data ? ` · ${brDate(A.data)}` : ""}${A.hora ? ` · ${esc(A.hora)}` : ""}${A.cid ? ` · ${esc(A.cid)}` : ""}</p>`;
+    if (!filled.length){
+      h += `<div class="panel"><p style="margin:0 0 8px">Seu mapa ainda está vazio.</p><p class="sum" style="margin:0">Em <b>Posições</b> você escolhe o signo e o grau de cada planeta, ou cola o texto do site do mapa e o app preenche sozinho. Também dá para guardar o print do mapa.</p>${astroImpBtn()}</div>`;
+    } else {
+      const big = [["sol","Sol"],["lua","Lua"],["asc","Ascendente"]].map(([k,n]) => { const x = A.p[k]; return `<div class="money"><span class="lbl">${n}</span><b>${x && x.s !== undefined && x.s !== "" ? `${SGL[x.s]} ${SIGNS[x.s]}` : "—"}</b></div>`; }).join("");
+      h += `<div class="mgrid a3">${big}</div>`;
+      h += `<div class="panel" style="padding:8px">${astroWheel()}</div>`;
+      const el = [0,0,0,0], md = [0,0,0];
+      PLAN.slice(0, 11).forEach(([k]) => { const x = A.p[k]; if (x && x.s !== undefined && x.s !== ""){ el[x.s % 4]++; md[x.s % 3]++; } });
+      const bar = (lst, cols) => lst.map(([n,v],i) => `<div class="ab"><span>${n}</span><i style="--w:${v * 9}%;--c:${cols[i]}"></i><b>${v}</b></div>`).join("");
+      h += card("Elementos e modalidades", bar([["Fogo",el[0]],["Terra",el[1]],["Ar",el[2]],["Água",el[3]]], SCOL) + `<div style="height:8px"></div>` + bar([["Cardinal",md[0]],["Fixo",md[1]],["Mutável",md[2]]], ["#8a6fb0","#8a6fb0","#8a6fb0"]), { c:"var(--ocre)", open:true });
+      h += card("Planetas", `<table class="at">${filled.map(([k,n,g]) => { const x = A.p[k]; return `<tr><td class="g">${g}${g.length === 1 ? "\uFE0E" : ""}</td><td>${n}${x.r ? ` <span class="sum">℞</span>` : ""}</td><td>${SGL[x.s]} ${SIGNS[x.s]}</td><td class="sum">${dms(x)}</td><td class="sum">${x.c ? "casa " + x.c : ""}</td></tr>`; }).join("")}</table>`, { c:"var(--roxo)", open:true });
+      const asp = astroAspects();
+      if (asp.length) h += card(`Aspectos <span class="sum" style="flex:1;text-align:right;margin-right:8px">${asp.length}</span>`, `<table class="at">${asp.map(x => `<tr><td>${x.a[1]}</td><td class="g" style="color:${x.col}">${x.gl}</td><td>${x.b[1]}</td><td class="sum">${x.nm} · orbe ${x.o.toFixed(1).replace(".", ",")}°</td></tr>`).join("")}</table><p class="sum" style="margin:8px 0 0">Calculados pelo app a partir dos graus, com orbes padrão. Podem diferir um pouco do site.</p>`, { c:"var(--roxo)", open:false });
+    }
+    if (A.files.length) h += `<div class="panel ai">${A.files.map(f => `<figure><img data-img="${esc(f.id)}" alt="${esc(f.name)}"><figcaption>${esc(f.name.replace(/\.[a-z0-9]+$/i, ""))}</figcaption></figure>`).join("")}</div>`;
+  }
+  if (sg.cur === "pos"){
+    h += `<div class="panel"><p class="sum" style="margin:0">Tem um arquivo de mapa (.json) pronto? Importe aqui: ele preenche as posições e as imagens sem apagar o que você já escreveu.</p>${astroImpBtn()}</div>`;
+    h += card("Dados de nascimento", g2(hfield("astro.nome", "Nome", "text"), hfield("astro.data", "Data", "date")) + g2(hfield("astro.hora", "Hora", "time"), hfield("astro.cid", "Cidade", "text")) + hfield("astro.site", "Site / sistema de casas", "text", "ex.: Astro.com, Placidus"), { c:"var(--ocre)" });
+    h += card("Colar texto do site", `<p class="sum" style="margin:0 0 8px">Copie a lista de posições do site (ex.: “Sol em Leão 12°34' Casa 10”) e cole aqui. Funciona em português ou inglês.</p><textarea id="astroTxt" rows="5" placeholder="Sol em Leão 12°34' casa 10&#10;Lua em Peixes 3°10' casa 5&#10;Ascendente em Escorpião 22°"></textarea><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sm pri" data-act="astroParse">Preencher</button></div>`, { c:"var(--ocre)", open:!filled.length });
+    h += card(`Planetas e pontos <span class="sum" style="flex:1;text-align:right;margin-right:8px">${filled.length}/${PLAN.length}</span>`, PLAN.map(([k,n,g]) => { const p = `astro.p.${k}`; return `<div class="apl"><b class="g${g.length > 1 ? " t" : ""}">${g}${g.length === 1 ? "\uFE0E" : ""}</b><div><div class="apl-n">${n}</div><div class="apl-f">${signSel(p, "Signo")}${numF(p + ".g", "Grau", 29)}${numF(p + ".m", "Min", 59)}${["asc","mc"].includes(k) ? "" : numF(p + ".c", "Casa", 12)}${["sol","lua","asc","mc","fort"].includes(k) ? "" : `<label class="chip ${get(p + ".r") ? "on" : ""}" style="--c:var(--roxo);align-self:end;margin-bottom:12px"><input type="checkbox" data-k="${p}.r" data-rr="1" ${get(p + ".r") ? "checked" : ""}>℞</label>`}</div></div></div>`; }).join(""), { c:"var(--roxo)", open:true });
+    h += card("Cúspides das casas", `<div class="apl-f">${Array.from({ length:12 }, (_, i) => `<div class="ahc"><b>Casa ${i+1}</b>${signSel(`astro.h.${i}`, "Signo")}${numF(`astro.h.${i}.g`, "Grau", 29)}</div>`).join("")}</div>`, { c:"var(--roxo)", open:false });
+    h += card("Imagem do mapa", `<p class="sum" style="margin:0 0 8px">Guarde aqui o print ou PDF do mapa.</p>` + hfGrid("astro.files", A.files, false), { c:"var(--roxo)" });
+  }
+  if (sg.cur === "ler"){
+    h += `<p class="hint" style="margin:0 2px 12px">Anote o que cada posição significa para você: interpretações do site, de livros ou da sua astróloga.</p>`;
+    h += `<div class="panel">${hfield("astro.n.geral", "Síntese do meu mapa", "ta", "o que mais me descreve", 4)}</div>`;
+    const L = filled.length ? filled : PLAN.slice(0, 3);
+    h += L.map(([k,n,g]) => { const x = A.p[k]; const t = `${g}${g.length === 1 ? "\uFE0E" : ""} ${n}${x && x.s !== undefined && x.s !== "" ? ` <span class="sum">· ${SIGNS[x.s]}${x.c ? ", casa " + x.c : ""}</span>` : ""}`; return card(t, hfield(`astro.n.${k}`, "", "ta", "interpretação", 3), { c:"var(--roxo)", open:!!get(`astro.n.${k}`) }); }).join("");
+    h += card("Trânsitos e previsões", hfield("astro.n.trans", "", "ta", "datas, retornos, o que observar", 4), { c:"var(--ocre)", open:!!A.n.trans });
+  }
+  return h;
+}
+
+/* ===== Céu de hoje: posições calculadas no app (astronomy-engine) + trânsitos no mapa natal ===== */
+const SKY_B = [["sol","Sun"],["lua","Moon"],["mer","Mercury"],["ven","Venus"],["mar","Mars"],["jup","Jupiter"],["sat","Saturn"],["ura","Uranus"],["net","Neptune"],["plu","Pluto"]];
+const PNAME = Object.fromEntries(PLAN.map(([k,n,g]) => [k, n]));
+const PGLY = Object.fromEntries(PLAN.map(([k,n,g]) => [k, g.length === 1 ? g + "\uFE0E" : g]));
+const n360 = x => ((x % 360) + 360) % 360;
+function skyLon(k, d){
+  const AE = window.Astronomy; if (!AE) return null;
+  const b = (SKY_B.find(x => x[0] === k) || [])[1];
+  if (k === "lua") return n360(AE.EclipticGeoMoon(d).lon);
+  if (b) return n360(AE.Ecliptic(AE.GeoVector(b, d, true)).elon);
+  const t = AE.MakeTime(d), T = t.tt / 36525, r = Math.PI / 180;
+  if (k === "nod" || k === "lil"){
+    if (k === "lil") return n360(83.3532465 + 4069.0137287*T - 0.01032*T*T + 180); // Lilith média
+    // Nodo verdadeiro: nó da órbita instantânea da Lua (r × v)
+    const cart = dd => { const m = AE.EclipticGeoMoon(dd), la = m.lat*r, lo = m.lon*r; return [m.dist*Math.cos(la)*Math.cos(lo), m.dist*Math.cos(la)*Math.sin(lo), m.dist*Math.sin(la)]; };
+    const p0 = cart(d), pa = cart(new Date(+d - 36e5)), pb = cart(new Date(+d + 36e5)), v = [pb[0]-pa[0], pb[1]-pa[1], pb[2]-pa[2]];
+    return n360(Math.atan2(p0[1]*v[2] - p0[2]*v[1], -(p0[2]*v[0] - p0[0]*v[2])) / r);
+  }
+  if (k === "qui"){ // Quíron: órbita kepleriana ajustada (ajustada às efemérides suíças, 1980–2070)
+    const a = 13.656726, e = 0.380656, i = 7.140673*r, O = 209.567456*r, w = 339.265014*r, jd = t.tt + 2451545;
+    let M = (0.9856076686 / Math.pow(a, 1.5) * (jd - 2450126.48346) % 360) * r, E = M;
+    for (let j = 0; j < 30; j++) E = M + e * Math.sin(E);
+    const xv = a*(Math.cos(E) - e), yv = a*Math.sqrt(1 - e*e)*Math.sin(E), v = Math.atan2(yv, xv), rr = Math.hypot(xv, yv);
+    const x = rr*(Math.cos(O)*Math.cos(v+w) - Math.sin(O)*Math.sin(v+w)*Math.cos(i)), y = rr*(Math.sin(O)*Math.cos(v+w) + Math.cos(O)*Math.sin(v+w)*Math.cos(i));
+    const Ev = AE.HelioVector("Earth", d), eps = 23.4392911*r, ex = Ev.x, ey = Ev.y*Math.cos(eps) + Ev.z*Math.sin(eps);
+    return n360(Math.atan2(y - ey, x - ex) / r + 1.3969713*T);
+  }
+  return null;
+}
+const SAB = ["Ári","Tou","Gêm","Cân","Leo","Vir","Lib","Esc","Sag","Cap","Aqu","Pei"];
+const SKY_K = ["sol","lua","mer","ven","mar","jup","sat","ura","net","plu","qui","lil","nod"];
+function skyAt(d){
+  const out = {};
+  for (const k of SKY_K){
+    const l = skyLon(k, d); if (l === null) continue;
+    let dl = skyLon(k, new Date(+d + 6*36e5)) - skyLon(k, new Date(+d - 6*36e5)); if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+    out[k] = { lon:l, r:dl < 0 && !["sol","lua","lil"].includes(k), sp:dl };
+  }
+  return out;
+}
+const fmtLon = l => { const s = Math.floor(l / 30), g = l - s*30; return { s, txt:`${String(Math.floor(g)).padStart(2,"0")}°${String(Math.floor((g % 1) * 60)).padStart(2,"0")}'` }; };
+function moonPhaseInfo(d){
+  const a = window.Astronomy ? Astronomy.MoonPhase(d) : 0;
+  const nm = a < 90 ? "Nova" : a < 180 ? "Crescente" : a < 270 ? "Cheia" : "Minguante";
+  const ill = Math.round((1 - Math.cos(a * Math.PI / 180)) / 2 * 100);
+  return { a, nm, ill };
+}
+/* textos próprios */
+const T_PLAN = { sol:"foco e vitalidade", lua:"emoções e clima do dia", mer:"mente, conversas e decisões", ven:"afeto, prazer, beleza e dinheiro", mar:"ação, desejo e coragem", jup:"expansão, confiança e oportunidades", sat:"responsabilidade, limites e maturidade", ura:"mudanças, surpresas e liberdade", net:"sensibilidade, intuição e sonhos", plu:"transformação profunda e poder pessoal", qui:"feridas antigas e cura", nod:"crescimento da alma", lil:"desejos reprimidos e autenticidade" };
+const T_NAT = { sol:"sua identidade e seu propósito", lua:"seu mundo emocional e sua necessidade de acolhimento", asc:"seu jeito de se mostrar, seu corpo e sua presença", mer:"sua forma de pensar e de se comunicar", ven:"sua forma de amar e aquilo que você valoriza", mar:"sua energia, seu desejo e sua assertividade", jup:"sua fé e sua vontade de crescer", sat:"suas estruturas, compromissos e medos", ura:"sua originalidade e necessidade de liberdade", net:"sua espiritualidade e imaginação", plu:"sua intensidade e capacidade de se regenerar", mc:"sua carreira, sua vocação e sua imagem pública", nod:"seu propósito de alma", qui:"sua ferida mais sensível e seu dom de cura", lil:"sua parte mais selvagem e autêntica", fort:"seu ponto de alegria e prosperidade" };
+const T_ASP = {
+  0:["Conjunção","se funde com","Tudo o que envolve esse tema fica em evidência e mais intenso: é um começo, um ponto de virada."],
+  60:["Sextil","abre uma porta suave para","Há uma oportunidade leve no ar; ela aparece se você der o primeiro passo."],
+  90:["Quadratura","pressiona","Pode surgir atrito, pressa ou incômodo. O desafio pede ajuste e ação consciente, não reação."],
+  120:["Trígono","flui a favor de","As coisas tendem a acontecer com naturalidade. Bom momento para aproveitar e confiar."],
+  180:["Oposição","faz contraponto a","Outras pessoas ou circunstâncias espelham esse tema. Busque equilíbrio entre o que você quer e o que o outro pede."]
+};
+const T_TIP = {
+  sol:["Dê atenção a si e ao que te faz brilhar.","Evite querer ter razão em tudo; respire antes de impor sua vontade."],
+  lua:["Escute o que você sente e cuide do seu conforto.","Emoções à flor da pele: não decida nada no calor do momento."],
+  mer:["Bom para conversar, estudar, escrever e resolver pendências.","Revise mensagens e combinados; mal-entendidos acontecem fácil."],
+  ven:["Abra espaço para carinho, beleza, encontros e pequenos prazeres.","Cuidado com gastos por impulso e com carência mal resolvida."],
+  mar:["Ótimo para começar, se exercitar e defender o que quer.","Atenção à impaciência e a brigas; gaste essa energia no corpo."],
+  jup:["Aposte, peça, planeje grande: a sorte favorece quem se mexe.","Não prometa mais do que pode cumprir nem exagere nos excessos."],
+  sat:["Construa com calma e disciplina; o esforço de agora rende frutos.","Pode pesar ou atrasar. Aceite limites e foque no essencial."],
+  ura:["Abra-se ao novo; uma ideia ou encontro inesperado pode libertar você.","Imprevistos e ansiedade: mantenha flexibilidade e evite rupturas bruscas."],
+  net:["Confie na intuição, medite, crie, sonhe acordado.","Névoa e confusão: confirme as informações antes de acreditar."],
+  plu:["Momento poderoso para soltar o que já não serve e se renovar.","Controle e ciúme podem aparecer; olhe para o que você teme perder."],
+  qui:["Bom para terapia, autocuidado e acolher a própria história.","Uma ferida antiga pode doer; trate-se com gentileza."],
+  nod:["Siga o que te faz crescer, mesmo que dê frio na barriga.","Repare se você está voltando para velhos padrões confortáveis."],
+  lil:["Honre um desejo verdadeiro, sem culpa.","Cuidado com reações extremas vindas de algo reprimido."]
+};
+const T_MSIGN = ["dia de iniciativa e impulso: faça, comece, mexa o corpo","dia de calma e prazer sensorial: coma bem, desacelere, cuide do conforto","dia curioso e falante: troque ideias, leia, mande mensagens","dia sensível e caseiro: acolha-se e fique perto de quem você ama","dia de brilho e coração aberto: crie, se divirta, mostre quem você é","dia de organizar e cuidar: arrume, planeje, cuide da saúde","dia de harmonia e encontros: busque beleza, diálogo e parceria","dia intenso e profundo: emoções fortes, bom para ir à raiz das coisas","dia de otimismo e horizonte: estude, viaje (nem que seja nas ideias)","dia de foco e responsabilidade: trabalhe nos seus objetivos","dia livre e coletivo: amigos, ideias novas, causas maiores","dia sensível e intuitivo: sonhe, descanse, conecte-se com o espiritual"];
+const T_HOUSE = ["você, seu corpo e suas iniciativas","dinheiro, recursos e autoestima","comunicação, estudos e o dia a dia por perto","casa, família e raízes","amor, prazer, criatividade e diversão","rotina, trabalho e saúde","relacionamentos e parcerias","intimidade, sexualidade e transformações","viagens, estudos superiores e fé","carreira e reputação","amigos, grupos e projetos de futuro","descanso, espiritualidade e o inconsciente"];
+const TR_ORB = { lua:4, sol:2, mer:2, ven:2, mar:2, jup:2, sat:2, ura:1.5, net:1.5, plu:1.5, qui:1.5, nod:1.5, lil:1 };
+const TR_W = { lua:1, sol:2, mer:2, ven:2, mar:2.5, jup:3, sat:4, ura:4, net:4, plu:4.5, qui:3, nod:2.5, lil:1 };
+const NAT_W = { sol:3, lua:3, asc:3, mc:2.5, mer:2, ven:2, mar:2, jup:1.5, sat:1.5, ura:1, net:1, plu:1, nod:1.2, qui:1, lil:.8, fort:.6 };
+function natHouse(lon){
+  const A = AS(), cus = A.h.map(lonOf);
+  if (cus.filter(x => x !== null).length === 12){
+    for (let i = 0; i < 12; i++){ const a = cus[i], b = cus[(i + 1) % 12]; const w = n360(b - a), x = n360(lon - a); if (x < w) return i + 1; }
+  }
+  const asc = lonOf(A.p.asc); if (asc === null) return null;
+  return Math.floor(n360(lon - asc) / 30) + 1;
+}
+function transits(sky, d){
+  const A = AS(), out = [];
+  const nat = PLAN.map(([k]) => [k, lonOf(A.p[k])]).filter(x => x[1] !== null);
+  const later = skyAt(new Date(+d + 3*36e5));
+  for (const t of Object.keys(sky)) for (const [n, nl] of nat){
+    let dd = Math.abs(n360(sky[t].lon - nl)); if (dd > 180) dd = 360 - dd;
+    for (const ang of [0,60,90,120,180]){
+      const o = Math.abs(dd - ang); if (o > TR_ORB[t]) continue;
+      let d2 = Math.abs(n360(later[t].lon - nl)); if (d2 > 180) d2 = 360 - d2;
+      const app = Math.abs(d2 - ang) < o;
+      out.push({ t, n, ang, o, app, w:TR_W[t] * (NAT_W[n] || 1) * (1.6 - o / TR_ORB[t]) * (ang === 0 ? 1.2 : 1) });
+    }
+  }
+  return out.sort((a,b) => b.w - a.w);
+}
+function trText(x){
+  const [nm, verb, gen] = T_ASP[x.ang], harm = x.ang === 60 || x.ang === 120 || (x.ang === 0 && ["ven","jup","sol","lua","mer","nod"].includes(x.t));
+  const fem = ["lua","ven","lil","fort"].includes(x.n);
+  return `<b>${PNAME[x.t]} em ${nm.toLowerCase()} com ${fem ? "sua" : "seu"} ${PNAME[x.n]}.</b> ${PNAME[x.t]}, ${["lua","ven","lil"].includes(x.t) ? "ligada" : "ligado"} a ${T_PLAN[x.t]}, ${verb} ${T_NAT[x.n]}. ${gen} ${T_TIP[x.t][harm ? 0 : 1]}`;
+}
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+function skyPanel(k){
+  if (!window.Astronomy) return "";
+  const now = new Date(), d = k === todayKey() ? now : new Date(parse(k).setHours(now.getHours(), now.getMinutes()));
+  const sky = skyAt(d), ph = moonPhaseInfo(d), A = AS();
+  const hasNat = lonOf(A.p.sol) !== null;
+  const mL = fmtLon(sky.lua.lon), mh = hasNat ? natHouse(sky.lua.lon) : null;
+  const sun = fmtLon(sky.sol.lon);
+  let b = `<p class="sky-moon"><span class="mph" style="--i:${ph.ill}"></span><span><b>Lua ${ph.nm.toLowerCase()} em ${SIGNS[mL.s]}</b> · ${ph.ill}% iluminada<br><span class="sum">Sol em ${SIGNS[sun.s]}. ${cap1(T_MSIGN[mL.s])}${mh ? `. Para você, a Lua passa pela casa ${mh}: ${T_HOUSE[mh-1]}` : ""}.</span></span></p>`;
+  if (hasNat){
+    const tr = transits(sky, d), top = tr.slice(0, 3);
+    b += top.length ? `<div class="sky-tr">${top.map(x => `<p><span class="sky-g" style="color:${(ASP.find(a => a[0] === x.ang) || [])[4]}">${PGLY[x.t]} ${(ASP.find(a => a[0] === x.ang) || [])[2]} ${PGLY[x.n]}</span>${trText(x)}</p>`).join("")}</div>` : `<p class="sum">Hoje o céu não forma aspectos fortes com o seu mapa: um dia mais neutro, bom para seguir o seu ritmo.</p>`;
+    if (tr.length > 3) b += `<details class="sky-more"><summary>Ver todos os ${tr.length} aspectos com o seu mapa</summary>${tr.slice(3).map(x => `<p><span class="sky-g" style="color:${(ASP.find(a => a[0] === x.ang) || [])[4]}">${PGLY[x.t]} ${(ASP.find(a => a[0] === x.ang) || [])[2]} ${PGLY[x.n]}</span>${trText(x)} <span class="sum">(orbe ${x.o.toFixed(1).replace(".", ",")}°, ${x.app ? "se aproximando" : "se afastando"})</span></p>`).join("")}</details>`;
+  } else b += `<p class="sum">Preencha seu mapa em <a href="#" data-act="tab" data-v="astro">Mapa Astral</a> para ver como o céu de hoje toca você.</p>`;
+  b += `<details class="sky-more"><summary>Céu agora · ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}</summary><table class="at">${SKY_K.filter(k => sky[k]).map(k => { const f = fmtLon(sky[k].lon), hh = hasNat ? natHouse(sky[k].lon) : null; return `<tr><td class="g">${PGLY[k]}</td><td>${PNAME[k]}</td><td><span style="color:${SCOL[f.s % 4]}">${SGL[f.s]}</span> ${f.txt} ${SAB[f.s]}${sky[k].r ? " ℞" : ""}</td><td class="sum">${hh ? "casa " + hh : ""}</td></tr>`; }).join("")}</table><p class="sum" style="margin:6px 0 0">Calculado no próprio app. Precisão conferida com as efemérides suíças. As casas usam ${A.h.map(lonOf).filter(x => x !== null).length === 12 ? "as cúspides do seu mapa" : "casas iguais a partir do seu Ascendente"}.</p></details>`;
+  return `<details class="panel sky" ${ui.skyClosed ? "" : "open"}><summary data-act="skyTog"><h3 style="margin:0">Céu de hoje</h3></summary>${b}</details>`;
+}
+
 /* ===== aviso de sono na página do dia ===== */
 const SPK = KEY + "-sleeppop";
 const hm = s => { const [a,b] = String(s || "").split(":").map(Number); return isNaN(a) ? null : a*60 + (b||0); };
@@ -1914,7 +2363,7 @@ function sleepCheck(){
 setInterval(sleepCheck, 60000);
 
 /* ================= RENDER ================= */
-const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, saude:vSaude, lua:vLua, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig, mais:vMais, terapia:vTerapia, spirit:vSpirit };
+const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, saude:vSaude, lua:vLua, love:vLove, vision:vVision, astro:vAstro, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig, mais:vMais, terapia:vTerapia, spirit:vSpirit };
 function render(keepScroll=true){
   const y = scrollY;
   // lembra quais cards estão abertos/fechados
@@ -1937,7 +2386,8 @@ function render(keepScroll=true){
   upgradeInputs(app);
   fillMedia();
   fillHealthFiles();
-  if (ui.view === "saude") hfUpload();
+  fillImgs();
+  if (["saude","love","vision","astro"].includes(ui.view)) hfUpload();
   if (keepScroll) scrollTo(0, y);
   fillEvents();
   if (ui.view === "hoje") setTimeout(sleepCheck, 500);
@@ -1970,6 +2420,8 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target, k = t.dataset && t.dataset.k;
+  if (t.dataset && t.dataset.vbadd !== undefined && t.files && t.files.length){ vbAdd(+t.dataset.vbadd, [...t.files]); t.value = ""; return; }
+  if (t.dataset && t.dataset.astroimp && t.files && t.files.length){ astroImport(t.files[0]); t.value = ""; return; }
   if (t.dataset && t.dataset.hfadd && t.files && t.files.length){ hfAdd(t.dataset.hfadd, [...t.files]); t.value = ""; return; }
   if (t.id === "fx-c"){ ui.fxc = t.value; const c = finCats().find(x => x.id === t.value); const sel = document.getElementById("fx-i"); if (sel) sel.innerHTML = itemOpts(c); return; }
   if (t.id === "rd-file" && t.files && t.files[0]){ importReadings(t.files[0]); t.value = ""; return; }
@@ -2097,6 +2549,16 @@ document.addEventListener("click", e => {
     case "moonNav": { const L = lunationAt(ui.moonRef ? parse(ui.moonRef) : new Date()); ui.moonRef = dkey(+a.dataset.s < 0 ? addDays(L.start, -1) : addDays(L.end, 1)); ui.moonDay = ""; render(false); break; }
     case "moonToday": ui.moonRef = ""; ui.moonDay = ""; render(false); break;
     case "moonSym": { const pth = a.dataset.r === "hab" ? habPath(ui.moonDay, +a.dataset.s.slice(1)) : `moon.d.${ui.moonDay}.${a.dataset.r}.${a.dataset.s}`; set(pth, !get(pth)); render(); break; }
+    case "lvAdd": { const id = newId(); LV().partners.push({ id, d:todayKey() }); save(); markDirty("love"); render(); const c = document.querySelector(`#app details.card[data-id="lv-${id}"]`); if (c){ c.open = true; c.querySelectorAll("textarea").forEach(autosize); c.scrollIntoView({ block:"start" }); } break; }
+    case "lvDel": { const i = +a.dataset.i; ask("Excluir este registro?", "Excluir").then(ok => { if (!ok) return; LV().partners.splice(i, 1); save(); markDirty("love"); render(); }); break; }
+    case "vbA": ui.vbA = +a.dataset.v; render(); break;
+    case "vbTxt": VB().items.push({ id:newId(), a:+a.dataset.i, cap:"" }); save(); markDirty("vision"); render(); { const t = document.querySelectorAll('textarea[data-k$=".cap"]'); if (t.length) t[t.length-1].focus(); } break;
+    case "vbDel": { const j = +a.dataset.j; ask("Remover este item do quadro?", "Remover").then(ok => { if (!ok) return; const x = VB().items.splice(j, 1)[0]; if (x && x.f) idb.del("media-" + x.f.id).catch(() => {}); save(); markDirty("vision"); render(); }); break; }
+    case "vbAreaAdd": VB().areas.push("Nova área"); save(); markDirty("vision"); render(); break;
+    case "vbAreaDel": { const i = +a.dataset.i; ask("Excluir esta área e os itens dela?", "Excluir").then(ok => { if (!ok) return; const V = VB(); V.items.filter(x => x.a === i && x.f).forEach(x => idb.del("media-" + x.f.id).catch(() => {})); V.items = V.items.filter(x => x.a !== i); V.areas[i] = ""; save(); markDirty("vision"); render(); }); break; }
+    case "skyTog": { const dt = a.closest("details"); dt.open = !dt.open; ui.skyClosed = !dt.open; break; }
+    case "astroParse": { const t = document.getElementById("astroTxt"); const n = astroParse(t ? t.value : ""); if (n){ save(); markDirty("astro"); ui.seg.astro = "mapa"; render(); toast(`${n} posições preenchidas.`); } else toast("Não reconheci posições nesse texto."); break; }
+    case "moonShare": shareMandala(); break;
     case "habAdd": S.settings.habits.push(""); save(); markDirty("settings"); render(); { const r = document.querySelectorAll('[data-k^="settings.habits."]'); if (r.length) r[r.length-1].focus(); } break;
     case "habDel": { const j = +a.dataset.j; ask("Remover este hábito? As marcações antigas continuam guardadas.", "Remover").then(ok => { if (!ok) return; if (j === S.settings.habits.length - 1) S.settings.habits.pop(); else S.settings.habits[j] = ""; save(); markDirty("settings"); render(); }); break; }
     case "habGo": ui.view = "lua"; ui.seg = ui.seg || {}; ui.seg.lua = "leg"; saveUI(); render(false); scrollTo(0,0); break;
