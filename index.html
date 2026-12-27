@@ -284,6 +284,28 @@ div.hrow{cursor:pointer}
 .mph{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at calc(100% - var(--i)*1%) 50%,#f4e7c5 0 60%,#3b3550 61%);box-shadow:inset 0 0 0 1px #d9cbb5;margin-top:2px}
 .sky-tr p,.sky-more p{margin:0 0 12px;line-height:1.45;font-size:.93rem}.sky-g{display:block;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.05rem;margin-bottom:2px;letter-spacing:.06em}
 .sky-more{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}.sky-more summary{cursor:pointer;color:var(--roxo);font-size:.9rem;margin-bottom:8px}
+#bnav button{font-family:var(--serif);font-size:1.12rem}#bnav button.on{font-style:italic;color:var(--terra);font-weight:400}
+.sky>summary>span{display:flex;flex-direction:column;gap:2px}.sky>summary small{font-size:.82rem}
+.mh-it{border-bottom:1px solid var(--line);padding:4px 0}.mh-it:last-child{border-bottom:0}.mh-b{padding:4px 0 10px 40px}.mh-txt{font-family:var(--serif);font-size:1.02rem;line-height:1.5;margin:0 0 8px;white-space:normal}
+.mh-ed{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:#fffdf9}
+#pomo{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 30px}#pomo[hidden]{display:none}
+.pm-in{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px}.pm-top{display:flex;justify-content:space-between;align-items:center}
+.pm-ring{position:relative;width:min(78vw,300px);margin:6px auto}.pm-ring svg{width:100%;display:block}.pm-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pm-t b{font-family:var(--serif);font-weight:400;font-size:3.6rem;letter-spacing:.02em}.pm-t small{color:var(--soft)}
+.pm-lbl{text-align:center;font-family:var(--serif);font-style:italic;font-size:1.05rem}
+.pm-btns{display:flex;justify-content:center;gap:12px}.pm-btns .btn{min-width:56px;font-size:1.2rem}.pm-go{min-width:150px!important;font-size:1.05rem!important}
+.pm-cfg summary{cursor:pointer;color:var(--roxo)}.pm-cg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px}
+.pm-log p{margin:4px 0;font-size:.92rem}body.pomo-on{overflow:hidden}
+.ed-ban{position:sticky;top:0;z-index:4;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--ocre-l);border:1px solid #ecd3a0;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:.88rem}
+body.editing .ed-t{outline:1.5px dashed var(--ocre);outline-offset:3px;border-radius:6px;cursor:text}
+body.editing .ed-t::after{content:" ✎";color:var(--ocre);font-style:normal}body.editing .seg button.ed-t::after{content:""}
+.ed-in{font:inherit;width:min(100%,260px);padding:2px 6px!important;border:1px solid var(--ocre)!important;border-radius:8px;background:#fff}
+.edsec{border:1.5px dashed #e3c88f;border-radius:18px;padding:6px;margin:0 0 12px}.edsec.off{opacity:.55}.edsec>.panel,.edsec>details,.edsec>.remind{margin-bottom:0}
+.ed-bar{display:flex;align-items:center;gap:6px;padding:2px 4px 6px;font-size:.82rem;color:var(--soft)}.ed-bar span{flex:1;font-weight:600;letter-spacing:.04em}
+.ed-x{border:1px solid var(--line);background:#fff;border-radius:10px;min-width:34px;height:32px;font:inherit;font-size:.85rem;cursor:pointer;padding:0 8px}.ed-x:disabled{opacity:.3}
+.dr-er{display:flex;align-items:center;gap:6px;padding:4px 6px}.dr-er svg{width:20px;height:20px;color:var(--soft);flex:none}.dr-er input{flex:1;min-width:0;font-family:var(--serif)!important;font-size:1rem!important;padding:6px 8px!important}.dr-er.off{opacity:.5}.dr-er span.ed-x{border:0;background:none}
+#bnav .dr-er button.ed-x{width:auto;min-width:32px;height:32px;padding:0 6px;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--sans);font-size:.9rem;gap:0;flex:none}#bnav .dr-er span.ed-x{width:32px;flex:none}#bnav .dr-er input{flex:1 1 auto;width:10px;border:1px solid var(--line)!important;border-radius:8px;background:#fff}
+#bnav .dr-ed{margin-top:8px;border-top:1px solid var(--line);border-radius:0;color:var(--ocre)}
 .mgrid.a3{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid.a3 b{font-size:1.02rem;word-break:normal}
 .aw{width:100%;max-width:420px;display:block;margin:0 auto;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",sans-serif}
 .at{width:100%;border-collapse:collapse;font-size:.92rem}.at td{padding:6px 4px;border-bottom:1px solid var(--line)}.at td.sum{white-space:nowrap}.at .g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.1rem;width:26px;text-align:center}
@@ -704,11 +726,12 @@ const ICO = {
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||""}</svg>`;
 const NAV = [["hoje","Hoje","home"],["semana","Semana","week"],["track","Sono e remédios","bed"],["saude","Saúde","heart"],["fin","Finanças","wallet"],["mes","Mês","month"],["lua","Lua","moon"],["spirit","Espiritual","spirit"],["love","Love","flame"],["vision","Vision Board","lamp"],["astro","Mapa Astral","ball"],["terapia","Terapia","chat"],["agenda","Agenda","clock"],["config","Ajustes","gear"]];
-const navShown = () => NAV.filter(([k]) => k === "hoje" || k === "config" || !(S.settings.navHide || []).includes(k));
+const navShown = () => navAll().filter(([k]) => ui.edit || k === "hoje" || k === "config" || !(S.settings.navHide || []).includes(k));
 const UNDER_MAIS = ["mes","areas","agenda","config","terapia","spirit","mais"];
 function segBar(view, opts){
+  opts = opts.map(([k,t]) => [k, LAY().labels[`seg:${view}.${k}`] || t, t]);
   const cur = (ui.seg && ui.seg[view] && opts.some(o => o[0] === ui.seg[view])) ? ui.seg[view] : opts[0][0];
-  return { cur, html:`<div class="seg" role="tablist">${opts.map(([k,t]) => `<button role="tab" data-act="seg" data-view="${view}" data-v="${k}" class="${cur===k?"on":""}">${t}</button>`).join("")}</div>` };
+  return { cur, html:`<div class="seg" role="tablist">${opts.map(([k,t,t0]) => `<button role="tab" data-act="seg" data-view="${view}" data-v="${k}" class="${cur===k?"on":""}${ui.edit ? " ed-t" : ""}" data-lk="seg:${view}.${k}" data-lo="${esc(String(t0).replace(/<[^>]+>/g, "").trim())}">${t}</button>`).join("")}</div>` };
 }
 const mshort = d => fmt(d,{month:"short"}).replace(".","");
 const rangeLab = (a, b) => `${a.getDate()}${a.getMonth()!==b.getMonth()?" "+mshort(a):""} – ${b.getDate()} ${mshort(b)}`;
@@ -1088,14 +1111,15 @@ function vHoje(){
   h += `<div class="hello">${saudacao()}${S.settings.name ? ", " + esc(S.settings.name.trim()) : ""}</div>`;
   h += weekStrip();
 
+  h += "\u0001sky\u0002";
   h += skyPanel(k);
-
-  // prioridade
-  const prio = get(`${p}.prio`) ?? get(`${p}.umaCoisa`) ?? get(`${p}.mit`) ?? "";
-  const ontem = get(`days.${dkey(addDays(d, -1))}.intAmanha`);
-  h += `<div class="panel"><h3>Prioridade do dia</h3><textarea class="one" rows="1" data-k="${p}.prio" placeholder="O que faria o dia de hoje valer a pena?">${esc(prio)}</textarea>${ontem ? `<p class="sum" style="margin:6px 0 0">Ontem você escreveu: ${esc(ontem)}</p>` : ""}</div>`;
+  h += "\u0001foco\u0002";
+  h += focoPanel(k);
+  h += "\u0001mh\u0002";
+  h += mhPanel(k);
 
   // tarefas
+  h += "\u0001tasks\u0002";
   const tasks = getTasks(k), live = tasks.filter(x => !x.mv);
   h += `<div class="panel"><h3>Tarefas <b>${live.filter(isDone).length}/${live.length}</b></h3>`;
   tasks.forEach((x,i) => {
@@ -1111,6 +1135,7 @@ function vHoje(){
 
 
   // sono e remédios
+  h += "\u0001sono\u0002";
   const doses = dosesFor(k);
   let sr = g2(inp(`months.${mk}.sleep.${dn}.h`, "Horas de sono", "ex.: 7,5", "number", 'step="0.5" min="0" max="24"'), scale(`months.${mk}.sleep.${dn}.e`, "Energia", 5, "baixa", "alta", "var(--salvia)"));
   if (doses.length) sr += doses.map(({m,tm,key}) => { const r = get(`${p}.dose.${m.id}.${key}`) || {}; return `<div class="hrow ${r.ok ? "on" : ""}" data-act="dose" data-m="${esc(m.id)}" data-t="${key}" role="button"><span class="ck"></span><span class="nm">${tm} · ${esc(m.n || "Remédio")}</span>${r.ok && r.at ? `<small class="at">tomado às ${esc(r.at)}</small>` : ""}</div>`; }).join("");
@@ -1118,18 +1143,19 @@ function vHoje(){
   h += `<div class="panel"><h3>Sono e remédios</h3>${sr}</div>`;
 
   // agenda
+  h += "\u0001agenda\u0002";
   h += `<div class="panel"><h3>Agenda <span><button class="btn sm ghost" data-act="evRefresh" aria-label="Atualizar agenda">↻</button> <button class="btn sm" data-act="newEv" data-d="${k}">+ evento</button></span></h3><div id="evbox" data-from="${k}" data-days="1"><p class="muted">Carregando…</p></div></div>`;
 
+  h += "\u0001read\u0002";
   const rdg = readingFor(k);
   if (rdg) h += card(`Leitura do dia · ${fmt(d,{day:"numeric",month:"long"})}`, readingHtml(rdg), {c:"var(--ocre)", id:"reading"});
+  h += "\u0001livre\u0002";
   h += card("Anotações", ta(`${p}.livre`, "", "", 3, "Escreva o que quiser"), {c:"var(--salvia)", id:"livre"});
-  h += card("Fechamento do dia",
-    scale(`${p}.dia`, "Como foi o seu dia?", 5, "difícil", "ótimo", "var(--terra)") +
-    `<label class="f"><span>Amanhã eu quero</span><textarea rows="1" class="one" data-k="${p}.intAmanha">${val(`${p}.intAmanha`)}</textarea></label>`, {c:"var(--terra)", id:"fech"});
 
   const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
+  h += "\u0001remind\u0002";
   h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
-  return h;
+  return hojeArrange(h);
 }
 function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
 
@@ -1369,6 +1395,7 @@ function vConfig(){
   let h = `<div class="pnav"><h2><small>Ajustes</small>Seu planner, do seu jeito</h2></div>`;
   h += card("Sobre mim", inp("settings.name", "Meu nome", "Como devo te chamar?") , {c:"var(--roxo)"});
   h += pwCard();
+  h += card("Modo editor", `<p class="muted" style="margin:0 0 10px">Mude os nomes do menu, das abas e dos títulos, a ordem do menu e as seções da tela Hoje, sem precisar de código.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="edToggle">${ui.edit ? "Sair do modo editor" : "Ligar modo editor"}</button><button class="btn ghost" data-act="labReset">Voltar ao padrão</button></div>`, {c:"var(--ocre)"});
   const hid = S.settings.navHide || [];
   h += card("Menu", `<p class="muted" style="margin:0 0 8px">Escolha as seções que aparecem no menu da Lua, no canto de cima.</p><div class="navpick">${NAV.filter(([k]) => k !== "hoje" && k !== "config").map(([k,t,icn]) => `<label><input type="checkbox" data-nav="${k}" ${hid.includes(k) ? "" : "checked"}>${ic(icn)}${t}</label>`).join("")}</div>`, {c:"var(--ink)"});
   const last = G.last ? new Date(G.last).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : "ainda não";
@@ -1397,7 +1424,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 27</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 29</p>`;
   return h;
 }
 
@@ -1537,6 +1564,7 @@ async function hfUpload(){
     for (const f of LV().hus.files) todo.push([f, "love"]);
     for (const x of VB().items) if (x.f) todo.push([x.f, "vision"]);
     for (const f of AS().files) todo.push([f, "astro"]);
+    for (const x of MH()) if (x.media) todo.push([x.media, "toolkit"]);
     for (const [f, ch] of todo){
       if (f.up) continue;
       let b = null; try { b = await idb.get("media-" + f.id); } catch (e){}
@@ -1964,9 +1992,15 @@ function partnerCard(x, i){
 function vLove(){
   const L = LV(), tk = todayKey();
   let h = `<div class="hello">Love</div>`;
-  const sg = segBar("love", [["circ","Círculos"],["hist",`Histórico · ${L.partners.length}`],["hus","Marido"]]);
+  const sg = segBar("love", [["circ","Círculos"],["prom","My promises"],["hist",`Histórico · ${L.partners.length}`],["hus","Marido"]]);
   h += sg.html;
   if (sg.cur === "circ") h += circlesHtml();
+  if (sg.cur === "prom"){
+    const pr = (L.prom || []).filter(x => x && x.trim());
+    if (pr.length){ const a = pr[(new Date().getDate()) % pr.length]; h += `<div class="remind"><span class="lbl">Promessa do dia</span><p>${esc(a)}</p></div>`; }
+    h += `<div class="panel"><h3>My promises</h3><p class="sum" style="margin:0 0 8px">Escreva aqui as promessas do 9º passo, uma por linha.</p>${strList("love.prom", "", "Escreva uma promessa")}</div>`;
+    h += card("Onde vejo as promessas se cumprindo", hfield("love.promNota", "", "ta", "datas, situações, pequenos milagres", 4), { c:"var(--rosa)", open:!!L.promNota });
+  }
   if (sg.cur === "hist"){
     const risk = L.partners.filter(x => (x.risco === "m" || x.risco === "a") && x.d).sort((a,b) => b.d.localeCompare(a.d))[0];
     const lastT = L.partners.map(x => x.teste).filter(Boolean).sort().pop();
@@ -2303,9 +2337,195 @@ function skyPanel(k){
     if (tr.length > 3) b += `<details class="sky-more"><summary>Ver todos os ${tr.length} aspectos com o seu mapa</summary>${tr.slice(3).map(x => `<p><span class="sky-g" style="color:${(ASP.find(a => a[0] === x.ang) || [])[4]}">${PGLY[x.t]} ${(ASP.find(a => a[0] === x.ang) || [])[2]} ${PGLY[x.n]}</span>${trText(x)} <span class="sum">(orbe ${x.o.toFixed(1).replace(".", ",")}°, ${x.app ? "se aproximando" : "se afastando"})</span></p>`).join("")}</details>`;
   } else b += `<p class="sum">Preencha seu mapa em <a href="#" data-act="tab" data-v="astro">Mapa Astral</a> para ver como o céu de hoje toca você.</p>`;
   b += `<details class="sky-more"><summary>Céu agora · ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}</summary><table class="at">${SKY_K.filter(k => sky[k]).map(k => { const f = fmtLon(sky[k].lon), hh = hasNat ? natHouse(sky[k].lon) : null; return `<tr><td class="g">${PGLY[k]}</td><td>${PNAME[k]}</td><td><span style="color:${SCOL[f.s % 4]}">${SGL[f.s]}</span> ${f.txt} ${SAB[f.s]}${sky[k].r ? " ℞" : ""}</td><td class="sum">${hh ? "casa " + hh : ""}</td></tr>`; }).join("")}</table><p class="sum" style="margin:6px 0 0">Calculado no próprio app. Precisão conferida com as efemérides suíças. As casas usam ${A.h.map(lonOf).filter(x => x !== null).length === 12 ? "as cúspides do seu mapa" : "casas iguais a partir do seu Ascendente"}.</p></details>`;
-  return `<details class="panel sky" ${ui.skyClosed ? "" : "open"}><summary data-act="skyTog"><h3 style="margin:0">Céu de hoje</h3></summary>${b}</details>`;
+  return `<details class="panel sky" ${ui.skyOpen ? "open" : ""}><summary data-act="skyTog"><span><h3 style="margin:0">Céu de hoje</h3><small class="sum">Lua ${ph.nm.toLowerCase()} em ${SIGNS[mL.s]}${hasNat ? ` · toque para ver como o céu toca o seu mapa` : ""}</small></span></summary>${b}</details>`;
 }
 
+/* ===== Morning Hygiene (rotina da manhã, igual todos os dias) ===== */
+const MH_CAT = [["ora","Oração","var(--roxo)"],["yoga","Yoga / ásana","var(--salvia)"],["along","Alongamento","var(--ocre)"],["med","Meditação","#4f8fc0"],["out","Outro","var(--terra)"]];
+function MH(){ if (!S.toolkit || typeof S.toolkit !== "object") S.toolkit = {}; if (!Array.isArray(S.toolkit.morning)) S.toolkit.morning = []; return S.toolkit.morning; }
+function mhPanel(k){
+  const L = MH(), p = `days.${k}.mh`, done = L.filter(x => get(`${p}.${x.id}`)).length, ed = ui.mhEdit;
+  let b = "";
+  if (!L.length && !ed) b += `<p class="sum" style="margin:4px 0 8px">Monte sua rotina da manhã: orações, ásanas de yoga, alongamentos. Ela aparece aqui todos os dias.</p>`;
+  if (!ed) b += L.map(x => {
+    const c = MH_CAT.find(z => z[0] === x.cat) || MH_CAT[4], on = !!get(`${p}.${x.id}`), emb = linkEmbed(x.link || "");
+    const has = emb || x.media || (x.text && x.text.trim()) || (x.link && !emb);
+    const body = has ? `<div class="mh-b">${x.text && x.text.trim() ? `<p class="mh-txt">${esc(x.text).replace(/\n/g, "<br>")}</p>` : ""}${emb ? `<div class="pr-media">${emb}</div>` : x.link ? `<p><a href="${esc(x.link)}" target="_blank" rel="noopener">Abrir link ↗</a></p>` : ""}${x.media ? `<div class="pr-media" data-mhm="${esc(x.media.id)}" data-t="${esc(x.media.type || "")}"><p class="sum">Carregando…</p></div>` : ""}</div>` : "";
+    return `<div class="mh-it ${on ? "on" : ""}"><div class="hrow ${on ? "on" : ""}" style="margin:0"><button class="ck" data-act="mhCk" data-id="${esc(x.id)}" aria-label="Marcar como feito"></button><span class="nm" ${has ? `data-act="mhOpen" data-id="${esc(x.id)}" role="button" style="cursor:pointer;flex:1"` : 'style="flex:1"'}>${esc(x.t || "Sem título")}${x.dur ? ` <span class="sum">· ${esc(x.dur)} min</span>` : ""}<small style="display:block;color:${c[2]}">${c[1]}${has ? ` · ${ui.mhOpen === x.id ? "fechar" : "ver"}` : ""}</small></span></div>${ui.mhOpen === x.id ? body : ""}</div>`;
+  }).join("");
+  if (ed){
+    b += L.map((x,i) => {
+      const q = `toolkit.morning.${i}`;
+      return `<div class="mh-ed"><div class="g2">${hfield(`${q}.t`, "Título", "text", "ex.: Saudação ao sol")}<label class="f"><span>Tipo</span><select data-k="${q}.cat">${MH_CAT.map(([v,t]) => `<option value="${v}" ${x.cat === v ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
+      <div class="g2">${hfield(`${q}.dur`, "Minutos", "number", "")}${hfield(`${q}.link`, "Link (YouTube ou outro)", "url", "https://…")}</div>
+      ${hfield(`${q}.text`, "Texto (oração, instruções, sequência)", "ta", "", 3)}
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="btn sm filebtn">${x.media ? "Trocar áudio/vídeo" : "+ Áudio ou vídeo"}<input type="file" accept="audio/*,video/*" data-mhfile="${i}"></label>${x.media ? `<span class="sum">${esc(x.media.name)}</span><button class="btn sm ghost" data-act="mhFileDel" data-i="${i}">remover arquivo</button>` : ""}
+      <span style="margin-left:auto;display:flex;gap:4px"><button class="btn sm ghost" data-act="mhMv" data-i="${i}" data-d="-1" aria-label="Subir">↑</button><button class="btn sm ghost" data-act="mhMv" data-i="${i}" data-d="1" aria-label="Descer">↓</button><button class="btn sm ghost" data-act="mhDel" data-i="${i}" style="color:var(--terra)">Excluir</button></span></div></div>`;
+    }).join("") + `<button class="bigbtn" data-act="mhAdd" style="margin:4px 0 8px">+ Novo item</button>`;
+  }
+  const head = `<h3>Morning Hygiene ${L.length && !ed ? `<b>${done}/${L.length}</b>` : ""}<span><button class="btn sm ${ed ? "pri" : "ghost"}" data-act="mhEdit">${ed ? "Pronto" : L.length ? "Editar" : "Montar"}</button></span></h3>`;
+  return `<div class="panel mh">${head}${L.length && !ed ? `<div class="prog" style="margin:0 0 10px"><i style="width:${Math.round(done / L.length * 100)}%;background:var(--salvia)"></i></div>` : ""}${b}</div>`;
+}
+async function mhAttach(i, file){
+  const x = MH()[i]; if (!x || !file) return;
+  if (file.size > 150 * 1024 * 1024){ toast("Arquivo grande demais. Use até 150 MB ou um link."); return; }
+  const id = newId();
+  try { await idb.set("media-" + id, file); } catch (e){ toast("Não deu para salvar o arquivo neste aparelho."); return; }
+  if (x.media) idb.del("media-" + x.media.id).catch(() => {});
+  x.media = { id, name:file.name, type:file.type || "audio/mpeg", up:false };
+  save(); markDirty("toolkit"); render(); toast("Arquivo adicionado."); hfUpload();
+}
+async function fillMH(){
+  for (const el of document.querySelectorAll("[data-mhm]")){
+    const u = await hfUrl({ id:el.dataset.mhm }); if (!document.body.contains(el)) continue;
+    el.innerHTML = !u ? `<p class="sum">${G.connected ? "Não deu para carregar o arquivo agora." : "Arquivo em outro aparelho. Conecte o Google para trazê-lo."}</p>` : /^video/.test(el.dataset.t) ? `<video controls playsinline preload="metadata" src="${u}"></video>` : `<audio controls preload="metadata" src="${u}"></audio>`;
+  }
+}
+
+/* ===== Foco: Pomodoro ===== */
+const PK = KEY + "-pomo";
+function pomoCfg(){ const c = S.settings.pomo || {}; return { w:+c.w || 25, s:+c.s || 5, l:+c.l || 15, n:+c.n || 4 }; }
+function pomoGet(){ try { return JSON.parse(localStorage.getItem(PK)) || null; } catch (e){ return null; } }
+function pomoSet(st){ try { st ? localStorage.setItem(PK, JSON.stringify(st)) : localStorage.removeItem(PK); } catch (e){} }
+function pomoState(){ let st = pomoGet(); if (!st){ st = { mode:"w", run:false, left:pomoCfg().w * 60, end:0, cnt:0, lbl:"" }; } return st; }
+const pomoLeft = st => st.run ? Math.max(0, Math.round((st.end - Date.now()) / 1000)) : st.left;
+const POMO_N = { w:"Foco", s:"Pausa curta", l:"Pausa longa" };
+function focoPanel(k){
+  const f = get(`days.${k}.foco`) || [], min = f.reduce((a,x) => a + (+x.min || 0), 0), st = pomoGet();
+  const live = st && st.run ? ` · <b style="color:var(--terra)">${POMO_N[st.mode]} em andamento ${fmtMS(pomoLeft(st))}</b>` : "";
+  return `<div class="panel foco"><h3>Foco <span><button class="btn sm pri" data-act="pomoOpen">⏱ Abrir Pomodoro</button></span></h3><p class="sum" style="margin:0">${f.length ? `Hoje: ${f.length} sess${f.length > 1 ? "ões" : "ão"} · ${min} min de foco` : "Nenhuma sessão de foco hoje ainda."}${live}</p></div>`;
+}
+const fmtMS = s => `${String(Math.floor(s / 60)).padStart(2,"0")}:${String(s % 60).padStart(2,"0")}`;
+function pomoOpen(){
+  let m = document.getElementById("pomo");
+  if (!m){ m = document.createElement("div"); m.id = "pomo"; document.body.appendChild(m); }
+  m.hidden = false; document.body.classList.add("pomo-on"); pomoDraw();
+}
+function pomoClose(){ const m = document.getElementById("pomo"); if (m) m.hidden = true; document.body.classList.remove("pomo-on"); if (ui.view === "hoje") render(); }
+function pomoDraw(){
+  const m = document.getElementById("pomo"); if (!m || m.hidden) return;
+  const st = pomoState(), c = pomoCfg(), tot = (st.mode === "w" ? c.w : st.mode === "s" ? c.s : c.l) * 60, left = pomoLeft(st), pct = 1 - left / tot;
+  const R = 110, C = 2 * Math.PI * R, col = st.mode === "w" ? "var(--terra)" : "var(--salvia)";
+  const f = get(`days.${todayKey()}.foco`) || [];
+  m.innerHTML = `<div class="pm-in"><div class="pm-top"><span class="lbl">Pomodoro</span><button class="btn sm ghost" data-act="pomoClose">Fechar ✕</button></div>
+  <div class="seg pm-seg">${["w","s","l"].map(x => `<button class="${st.mode === x ? "on" : ""}" data-act="pomoMode" data-v="${x}">${POMO_N[x]}</button>`).join("")}</div>
+  <div class="pm-ring"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="${R}" fill="none" stroke="#efe7da" stroke-width="12"/><circle id="pm-arc" cx="130" cy="130" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" transform="rotate(-90 130 130)"/></svg><div class="pm-t"><b id="pm-time">${fmtMS(left)}</b><small>${POMO_N[st.mode]} · ciclo ${(st.cnt % c.n) + 1} de ${c.n}</small></div></div>
+  <input type="text" class="pm-lbl" id="pm-lbl" placeholder="No que você vai trabalhar ou estudar?" value="${esc(st.lbl || "")}">
+  <div class="pm-btns"><button class="btn" data-act="pomoReset" title="Recomeçar">↺</button><button class="btn pri pm-go" data-act="pomoGo">${st.run ? "Pausar" : left < tot ? "Continuar" : "Começar"}</button><button class="btn" data-act="pomoSkip" title="Pular">⏭</button></div>
+  <details class="pm-cfg"><summary>Tempos</summary><div class="pm-cg">${[["w","Foco"],["s","Pausa curta"],["l","Pausa longa"],["n","Ciclos até a longa"]].map(([kk,t]) => `<label class="f"><span>${t}</span><input type="number" min="1" max="${kk === "n" ? 12 : 120}" data-pomocfg="${kk}" value="${c[kk]}"></label>`).join("")}</div></details>
+  <div class="pm-log"><span class="lbl">Hoje</span>${f.length ? f.slice().reverse().map(x => `<p><b>${esc(x.h)}</b> · ${x.min} min${x.lbl ? ` · ${esc(x.lbl)}` : ""}</p>`).join("") : `<p class="sum">As sessões concluídas aparecem aqui.</p>`}</div></div>`;
+  const lb = m.querySelector("#pm-lbl"); lb.oninput = () => { const s2 = pomoState(); s2.lbl = lb.value; pomoSet(s2); };
+}
+function pomoStep(){
+  const st = pomoGet(); if (!st || !st.run) return;
+  const left = pomoLeft(st), el = document.getElementById("pm-time");
+  if (el){ el.textContent = fmtMS(left); const c = pomoCfg(), tot = (st.mode === "w" ? c.w : st.mode === "s" ? c.s : c.l) * 60, a = document.getElementById("pm-arc"); if (a){ const C = 2 * Math.PI * 110; a.setAttribute("stroke-dashoffset", C * left / tot); } }
+  document.title = `${fmtMS(left)} · ${POMO_N[st.mode]}`;
+  if (left <= 0) pomoDone(st);
+}
+function pomoDone(st){
+  const c = pomoCfg();
+  if (st.mode === "w"){
+    const k = todayKey(), f = (get(`days.${k}.foco`) || []).slice(), now = new Date();
+    f.push({ h:`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`, min:c.w, lbl:st.lbl || "" }); set(`days.${k}.foco`, f); flush();
+    st.cnt++; st.mode = st.cnt % c.n === 0 ? "l" : "s";
+  } else st.mode = "w";
+  st.run = false; st.left = (st.mode === "w" ? c.w : st.mode === "s" ? c.s : c.l) * 60; pomoSet(st);
+  document.title = "Meu Planner"; pomoBeep();
+  const msg = st.mode === "w" ? "Pausa terminada. Hora de focar!" : "Sessão de foco concluída. Hora da pausa!";
+  toast(msg);
+  try { if ("Notification" in window && Notification.permission === "granted") new Notification("Meu Planner", { body:msg, icon:"lua-192.png" }); } catch (e){}
+  if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+  pomoDraw();
+}
+function pomoBeep(){
+  try { const ac = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.3, ac.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + t + .3); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .32); }); } catch (e){}
+}
+function pomoAct(act, a){
+  const st = pomoState(), c = pomoCfg(), dur = m => (m === "w" ? c.w : m === "s" ? c.s : c.l) * 60;
+  if (act === "pomoGo"){
+    if (st.run){ st.left = pomoLeft(st); st.run = false; document.title = "Meu Planner"; }
+    else { st.end = Date.now() + st.left * 1000; st.run = true; try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e){} }
+  }
+  if (act === "pomoReset"){ st.run = false; st.left = dur(st.mode); document.title = "Meu Planner"; }
+  if (act === "pomoSkip"){ st.run = false; st.mode = st.mode === "w" ? ((st.cnt + 1) % c.n === 0 ? "l" : "s") : "w"; st.left = dur(st.mode); }
+  if (act === "pomoMode"){ st.run = false; st.mode = a.dataset.v; st.left = dur(st.mode); document.title = "Meu Planner"; }
+  pomoSet(st); pomoDraw();
+}
+
+setInterval(pomoStep, 1000);
+
+/* ===== Modo editor: nomes, ordem do menu e seções de Hoje ===== */
+function LAY(){
+  const st = S.settings; if (!st.lay || typeof st.lay !== "object") st.lay = {};
+  const L = st.lay; if (!L.names || typeof L.names !== "object") L.names = {}; if (!L.labels || typeof L.labels !== "object") L.labels = {};
+  if (!Array.isArray(L.hojeHide)) L.hojeHide = [];
+  return L;
+}
+function navAll(){
+  const L = LAY(), o = L.navOrder || [], rank = k => { const i = o.indexOf(k); return i < 0 ? 1000 + NAV.findIndex(x => x[0] === k) : i; };
+  return NAV.slice().sort((a,b) => rank(a[0]) - rank(b[0])).map(([k,t,i]) => [k, L.names[k] || t, i]);
+}
+function navEditHtml(){
+  const hid = S.settings.navHide || [], all = navAll();
+  return `<p class="sum" style="margin:2px 12px 8px">Renomeie, mova ou oculte. Hoje e Ajustes não podem ser ocultados.</p>` + all.map(([k,t,icn], i) => {
+    const off = hid.includes(k) && k !== "hoje" && k !== "config";
+    return `<div class="dr-er ${off ? "off" : ""}">${ic(icn)}<input type="search" data-navname="${k}" value="${esc(t)}" aria-label="Nome"><button class="ed-x" data-act="navMv" data-k="${k}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="navMv" data-k="${k}" data-d="1" ${i === all.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button>${k === "hoje" || k === "config" ? `<span class="ed-x"></span>` : `<button class="ed-x" data-act="navHid" data-k="${k}" aria-label="${off ? "Mostrar" : "Ocultar"}" title="${off ? "Mostrar" : "Ocultar"}">${off ? "◌" : "👁"}</button>`}</div>`;
+  }).join("");
+}
+const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"],["remind","Para lembrar"]];
+function hojeOrder(){
+  const o = (LAY().hojeOrder || []).filter(id => HOJE_SECS.some(x => x[0] === id));
+  HOJE_SECS.forEach(([id]) => { if (!o.includes(id)) o.push(id); });
+  return o;
+}
+function hojeArrange(h){
+  const parts = h.split("\u0001"), head = parts.shift(), map = {};
+  parts.forEach(p => { const j = p.indexOf("\u0002"); map[p.slice(0, j)] = p.slice(j + 1); });
+  const L = LAY(), o = hojeOrder();
+  return head + o.map((id, i) => {
+    const html = map[id] || "", off = L.hojeHide.includes(id);
+    if (!ui.edit) return off ? "" : html;
+    const n0 = (HOJE_SECS.find(x => x[0] === id) || [])[1], nm = L.labels[`hoje:${n0}`] || n0;
+    return `<div class="edsec ${off ? "off" : ""}"><div class="ed-bar"><span>${esc(nm)}${off ? " · oculta" : ""}${!html ? " · vazia hoje" : ""}</span><button class="ed-x" data-act="secMv" data-id="${id}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="secMv" data-id="${id}" data-d="1" ${i === o.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button><button class="ed-x" data-act="secHid" data-id="${id}">${off ? "Mostrar" : "Ocultar"}</button></div>${off ? "" : html}</div>`;
+  }).join("");
+}
+function firstText(el){ for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return n; return null; }
+function applyLabels(){
+  const L = LAY(), v = ui.view;
+  document.querySelectorAll("#app .panel>h3, #app details.card>summary, #app .sky>summary h3, #app .hello, #app .remind>.lbl").forEach(el => {
+    if (el.classList.contains("hello") && v === "hoje") return;
+    const tn = firstText(el); if (!tn) return;
+    const orig = tn.textContent.trim(), key = `${v}:${orig}`, hello = el.classList.contains("hello");
+    let nm = L.labels[key];
+    if (!nm && hello && L.names[v]) nm = L.names[v];
+    const sp = document.createElement("span"); sp.className = "lab" + (ui.edit ? " ed-t" : ""); sp.dataset.lk = key; sp.dataset.lo = orig; if (hello) sp.dataset.hello = "1";
+    sp.textContent = nm || orig;
+    const raw = tn.textContent, i0 = raw.indexOf(orig);
+    if (i0 > 0) el.insertBefore(document.createTextNode(raw.slice(0, i0)), tn);
+    if (i0 + orig.length < raw.length) el.insertBefore(document.createTextNode(raw.slice(i0 + orig.length)), tn.nextSibling);
+    tn.replaceWith(sp);
+  });
+}
+function edRename(el){
+  if (el.querySelector("input.ed-in")) return;
+  const L = LAY(), key = el.dataset.lk, orig = el.dataset.lo || "", hello = !!el.dataset.hello;
+  const cur = L.labels[key] || (hello && L.names[ui.view]) || orig;
+  const inp = document.createElement("input"); inp.type = "search"; inp.className = "ed-in"; inp.value = cur; inp.placeholder = orig;
+  let done = false;
+  const save1 = () => {
+    if (done) return; done = true;
+    const v = inp.value.trim();
+    if (hello){ if (v && v !== (NAV.find(x => x[0] === ui.view) || [])[1]) L.names[ui.view] = v; else delete L.names[ui.view]; delete L.labels[key]; }
+    else if (v && v !== orig) L.labels[key] = v; else delete L.labels[key];
+    save(); markDirty("settings"); render();
+  };
+  inp.addEventListener("keydown", ev => { ev.stopPropagation(); if (ev.key === "Enter"){ ev.preventDefault(); inp.blur(); } if (ev.key === "Escape"){ done = true; render(); } });
+  inp.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); });
+  inp.onblur = save1;
+  el.textContent = ""; el.appendChild(inp);
+  inp.focus(); inp.select();
+}
 /* ===== aviso de sono na página do dia ===== */
 const SPK = KEY + "-sleeppop";
 const hm = s => { const [a,b] = String(s || "").split(":").map(Number); return isNaN(a) ? null : a*60 + (b||0); };
@@ -2372,11 +2592,12 @@ function render(keepScroll=true){
   if (ui.view === "mais" || !VIEWS[ui.view]) ui.view = "hoje";
   const navOn = ui.view;
   const bn = document.getElementById("bnav");
-  bn.innerHTML = navShown().map(([k,t,icn]) => `<button data-act="tab" data-v="${k}" class="${navOn===k?"on":""}" aria-label="${t}">${ic(icn)}<span>${t}</span></button>`).join("") + (lockOn() ? `<button data-act="pwLock" style="margin-top:8px;border-top:1px solid var(--line);border-radius:0">🔒<span>Bloquear agora</span></button>` : "");
+  bn.innerHTML = (ui.edit ? navEditHtml() : navShown().map(([k,t,icn]) => `<button data-act="tab" data-v="${k}" class="${navOn===k?"on":""}" aria-label="${esc(t)}">${ic(icn)}<span>${esc(t)}</span></button>`).join("")) + `<button data-act="edToggle" class="dr-ed">✎<span>${ui.edit ? "Sair do modo editor" : "Modo editor"}</span></button>` + (lockOn() ? `<button data-act="pwLock" style="margin-top:8px;border-top:1px solid var(--line);border-radius:0">🔒<span>Bloquear agora</span></button>` : "");
   const onB = bn.querySelector(".on"); if (onB && bn.scrollWidth > bn.clientWidth){ const l = onB.offsetLeft - (bn.clientWidth - onB.offsetWidth) / 2; bn.scrollLeft = Math.max(0, l); }
   const back = "";
   const app = document.getElementById("app");
-  app.innerHTML = back + (VIEWS[ui.view] || vHoje)();
+  app.innerHTML = (ui.edit ? `<div class="ed-ban"><span>✎ <b>Modo editor</b>: toque num título ou aba para renomear.${ui.view === "hoje" ? " Use as setas para mover as seções." : ""} O menu se edita na Lua.</span><button class="btn sm pri" data-act="edToggle">Concluir</button></div>` : "") + back + (VIEWS[ui.view] || vHoje)();
+  applyLabels();
   const cards = app.querySelectorAll("details.card");
   if (!sameView && ui.view !== "hoje" && cards.length === 1) cards[0].open = true;
   if (sameView) document.querySelectorAll("#app details.card").forEach((el,i) => { if (i in openState) el.open = openState[i]; });
@@ -2385,7 +2606,8 @@ function render(keepScroll=true){
   fillMedia();
   fillHealthFiles();
   fillImgs();
-  if (["saude","love","vision","astro"].includes(ui.view)) hfUpload();
+  fillMH();
+  if (["saude","love","vision","astro","hoje"].includes(ui.view)) hfUpload();
   if (keepScroll) scrollTo(0, y);
   fillEvents();
   if (ui.view === "hoje") setTimeout(sleepCheck, 500);
@@ -2419,6 +2641,9 @@ document.addEventListener("keydown", e => {
 document.addEventListener("change", e => {
   const t = e.target, k = t.dataset && t.dataset.k;
   if (t.dataset && t.dataset.vbadd !== undefined && t.files && t.files.length){ vbAdd(+t.dataset.vbadd, [...t.files]); t.value = ""; return; }
+  if (t.dataset && t.dataset.navname){ const L = LAY(), v = t.value.trim(), d0 = (NAV.find(x => x[0] === t.dataset.navname) || [])[1]; if (v && v !== d0) L.names[t.dataset.navname] = v; else delete L.names[t.dataset.navname]; save(); markDirty("settings"); render(); return; }
+  if (t.dataset && t.dataset.mhfile !== undefined && t.files && t.files.length){ mhAttach(+t.dataset.mhfile, t.files[0]); t.value = ""; return; }
+  if (t.dataset && t.dataset.pomocfg){ const c = Object.assign({}, S.settings.pomo || {}); c[t.dataset.pomocfg] = Math.max(1, +t.value || 1); set("settings.pomo", c); const st = pomoGet(); if (st && !st.run){ const cc = pomoCfg(); st.left = (st.mode === "w" ? cc.w : st.mode === "s" ? cc.s : cc.l) * 60; pomoSet(st); } pomoDraw(); return; }
   if (t.dataset && t.dataset.astroimp && t.files && t.files.length){ astroImport(t.files[0]); t.value = ""; return; }
   if (t.dataset && t.dataset.hfadd && t.files && t.files.length){ hfAdd(t.dataset.hfadd, [...t.files]); t.value = ""; return; }
   if (t.id === "fx-c"){ ui.fxc = t.value; const c = finCats().find(x => x.id === t.value); const sel = document.getElementById("fx-i"); if (sel) sel.innerHTML = itemOpts(c); return; }
@@ -2442,6 +2667,7 @@ document.addEventListener("change", e => {
 });
 let tmpEv = {};
 document.addEventListener("click", e => {
+  if (ui.edit){ const et = e.target.closest(".ed-t"); if (et && !e.target.closest("input,button.ed-x")){ e.preventDefault(); e.stopPropagation(); edRename(et); return; } }
   const sb = e.target.closest("[data-scale]");
   if (sb){
     const p = sb.dataset.scale, v = sb.dataset.v, cur = String(get(p) ?? "");
@@ -2554,7 +2780,23 @@ document.addEventListener("click", e => {
     case "vbDel": { const j = +a.dataset.j; ask("Remover este item do quadro?", "Remover").then(ok => { if (!ok) return; const x = VB().items.splice(j, 1)[0]; if (x && x.f) idb.del("media-" + x.f.id).catch(() => {}); save(); markDirty("vision"); render(); }); break; }
     case "vbAreaAdd": VB().areas.push("Nova área"); save(); markDirty("vision"); render(); break;
     case "vbAreaDel": { const i = +a.dataset.i; ask("Excluir esta área e os itens dela?", "Excluir").then(ok => { if (!ok) return; const V = VB(); V.items.filter(x => x.a === i && x.f).forEach(x => idb.del("media-" + x.f.id).catch(() => {})); V.items = V.items.filter(x => x.a !== i); V.areas[i] = ""; save(); markDirty("vision"); render(); }); break; }
-    case "skyTog": { const dt = a.closest("details"); dt.open = !dt.open; ui.skyClosed = !dt.open; break; }
+    case "mhEdit": ui.mhEdit = !ui.mhEdit; render(); break;
+    case "mhAdd": MH().push({ id:newId(), t:"", cat:"ora" }); save(); markDirty("toolkit"); render(); { const t = document.querySelectorAll('.mh-ed textarea[data-k$=".t"]'); if (t.length) t[t.length-1].focus(); } break;
+    case "mhDel": { const i = +a.dataset.i; ask("Excluir este item da rotina?", "Excluir").then(ok => { if (!ok) return; const x = MH().splice(i, 1)[0]; if (x && x.media) idb.del("media-" + x.media.id).catch(() => {}); save(); markDirty("toolkit"); render(); }); break; }
+    case "mhMv": { const L = MH(), i = +a.dataset.i, j = i + +a.dataset.d; if (j < 0 || j >= L.length) break; [L[i], L[j]] = [L[j], L[i]]; save(); markDirty("toolkit"); render(); break; }
+    case "mhFileDel": { const x = MH()[+a.dataset.i]; if (x && x.media){ idb.del("media-" + x.media.id).catch(() => {}); delete x.media; save(); markDirty("toolkit"); render(); } break; }
+    case "mhCk": { const q = `days.${ui.day}.mh.${a.dataset.id}`; set(q, !get(q)); render(); break; }
+    case "mhOpen": ui.mhOpen = ui.mhOpen === a.dataset.id ? null : a.dataset.id; render(); break;
+    case "pomoOpen": pomoOpen(); break;
+    case "pomoClose": pomoClose(); break;
+    case "pomoGo": case "pomoReset": case "pomoSkip": case "pomoMode": pomoAct(act, a); break;
+    case "edToggle": ui.edit = !ui.edit; document.body.classList.toggle("editing", ui.edit); if (!ui.edit) document.body.classList.remove("dr-open"); render(); toast(ui.edit ? "Modo editor ligado." : "Alterações salvas."); break;
+    case "navMv": { const o = navAll().map(x => x[0]), i = o.indexOf(a.dataset.k), j = i + +a.dataset.d; if (j < 0 || j >= o.length) break; [o[i], o[j]] = [o[j], o[i]]; LAY().navOrder = o; save(); markDirty("settings"); render(); break; }
+    case "navHid": { const hs = new Set(S.settings.navHide || []), k2 = a.dataset.k; hs.has(k2) ? hs.delete(k2) : hs.add(k2); set("settings.navHide", [...hs]); render(); break; }
+    case "secMv": { const o = hojeOrder(), i = o.indexOf(a.dataset.id), j = i + +a.dataset.d; if (j < 0 || j >= o.length) break; [o[i], o[j]] = [o[j], o[i]]; LAY().hojeOrder = o; save(); markDirty("settings"); render(); break; }
+    case "secHid": { const L = LAY(), hs = new Set(L.hojeHide), id = a.dataset.id; hs.has(id) ? hs.delete(id) : hs.add(id); L.hojeHide = [...hs]; save(); markDirty("settings"); render(); break; }
+    case "labReset": ask("Voltar todos os nomes, a ordem do menu e as seções de Hoje ao padrão?", "Restaurar").then(ok => { if (!ok) return; S.settings.lay = {}; save(); markDirty("settings"); render(); }); break;
+    case "skyTog": { const dt = a.closest("details"); dt.open = !dt.open; ui.skyOpen = dt.open; break; }
     case "astroParse": { const t = document.getElementById("astroTxt"); const n = astroParse(t ? t.value : ""); if (n){ save(); markDirty("astro"); ui.seg.astro = "mapa"; render(); toast(`${n} posições preenchidas.`); } else toast("Não reconheci posições nesse texto."); break; }
     case "moonShare": shareMandala(); break;
     case "habAdd": S.settings.habits.push(""); save(); markDirty("settings"); render(); { const r = document.querySelectorAll('[data-k^="settings.habits."]'); if (r.length) r[r.length-1].focus(); } break;
