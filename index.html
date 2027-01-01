@@ -1438,7 +1438,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 32</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 33</p>`;
   return h;
 }
 
@@ -2907,7 +2907,9 @@ function rlogHtml(){
   log.forEach(([x,i]) => {
     const p = `love.rlog.log.${i}`, B = F.bounds.map((t,j) => [t,j]).filter(([t]) => t && t.trim()), ok = B.filter(([,j]) => x.ok && x.ok[j]).length;
     const prev = F.log.filter(y => y.ts < x.ts).sort((a,b) => b.ts - a.ts)[0], dg = prev ? Math.floor((x.ts - prev.ts) / 864e5) : null;
-    let b = `${dg !== null && dg < 7 ? `<p class="sf-warn">${dg} dia${dg === 1 ? "" : "s"} depois do registro anterior.</p>` : ""}`;
+    const loc = (() => { const d0 = new Date(x.ts), z = n => String(n).padStart(2, "0"); return `${d0.getFullYear()}-${z(d0.getMonth()+1)}-${z(d0.getDate())}T${z(d0.getHours())}:${z(d0.getMinutes())}`; })();
+    let b = `<label class="f"><span>Data e hora</span><input type="datetime-local" data-sfts="${i}" value="${loc}" max="${(() => { const d0 = new Date(), z = n => String(n).padStart(2, "0"); return `${d0.getFullYear()}-${z(d0.getMonth()+1)}-${z(d0.getDate())}T23:59`; })()}"></label>`;
+    b += `${dg !== null && dg < 7 ? `<p class="sf-warn">${dg} dia${dg === 1 ? "" : "s"} depois do registro anterior.</p>` : ""}`;
     b += `<span class="lbl">Antes · como estou</span>${chipsK(`${p}.pre`, F.opts.pre || SF_PRE, "var(--azul, #4f8fc0)")}<span class="lbl" style="display:block;margin-top:8px">Intenção</span>${chipsK(`${p}.int`, F.opts.int || SF_INT, "var(--salvia)")}`;
     if (B.length) b += `<span class="lbl" style="display:block;margin-top:10px">Limites respeitados · ${ok}/${B.length}</span>${B.map(([t,j]) => `<label class="sf-b ${x.ok && x.ok[j] ? "on" : ""}"><input type="checkbox" data-k="${p}.ok.${j}" data-rr="1" ${x.ok && x.ok[j] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}`;
     b += `<span class="lbl" style="display:block;margin-top:10px">Depois · como me sinto</span>${chipsK(`${p}.post`, F.opts.post || SF_POST, "var(--roxo)")}<span class="lbl" style="display:block;margin-top:8px">Cuidado depois</span>${chipsK(`${p}.care`, F.opts.care || SF_CARE, "var(--ocre)")}`;
@@ -3047,6 +3049,7 @@ document.addEventListener("change", e => {
   if (t.dataset && t.dataset.vbadd !== undefined && t.files && t.files.length){ vbAdd(+t.dataset.vbadd, [...t.files]); t.value = ""; return; }
   if (t.dataset && t.dataset.navname){ const L = LAY(), v = t.value.trim(), d0 = (NAV.find(x => x[0] === t.dataset.navname) || [])[1]; if (v && v !== d0) L.names[t.dataset.navname] = v; else delete L.names[t.dataset.navname]; save(); markDirty("settings"); render(); return; }
   if (t.dataset && t.dataset.tabmove !== undefined && t.value){ tabMove(t.dataset.tabmove, t.dataset.from, t.value); return; }
+  if (t.dataset && t.dataset.sfts !== undefined){ const x = RLOG().log[+t.dataset.sfts], v = new Date(t.value); if (x && !isNaN(v)){ x.ts = +v; save(); markDirty("love"); render(); const c = document.querySelector(`#app details.card[data-id="sf-${x.id}"]`); if (c) c.open = true; } return; }
   if (t.dataset && t.dataset.loveimp && t.files && t.files.length){ loveImport(t.files[0]); t.value = ""; return; }
   if (t.dataset && t.dataset.trevo){ ui.trEvo = t.value; render(); return; }
   if (t.dataset && t.dataset.trimp && t.files && t.files.length){ trImport(t.files[0]); t.value = ""; return; }
