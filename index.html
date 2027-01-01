@@ -1172,7 +1172,8 @@ function vHoje(){
   const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
   h += "\u0001remind\u0002";
   h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
-  return hojeArrange(h);
+  hojeBlocks().forEach(([sid, b, i]) => { h += `\u0001${sid}\u0002` + cpBlock("x_hoje__dia", b, i, { noMv:true }); });
+  return hojeArrange(h) + (ui.edit ? cpAddPanel("x_hoje__dia") : "");
 }
 function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
 
@@ -1441,7 +1442,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 34</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 35</p>`;
   return h;
 }
 
@@ -2497,9 +2498,11 @@ function navEditHtml(){
   }).join("") + `<button class="btn sm" data-act="csNew" style="margin:8px 12px">+ Nova seção</button>`;
 }
 const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"],["remind","Para lembrar"]];
+function hojeBlocks(){ const pg = CU().pages.x_hoje__dia, B = pg && Array.isArray(pg.blocks) ? pg.blocks : []; B.forEach(b => { if (!b.id) b.id = newId(); }); return B.map((b, i) => ["b_" + b.id, b, i]); }
 function hojeOrder(){
-  const o = (LAY().hojeOrder || []).filter(id => HOJE_SECS.some(x => x[0] === id));
-  HOJE_SECS.forEach(([id]) => { if (!o.includes(id)) o.push(id); });
+  const ids = HOJE_SECS.map(x => x[0]).concat(hojeBlocks().map(x => x[0]));
+  const o = (LAY().hojeOrder || []).filter(id => ids.includes(id));
+  ids.forEach(id => { if (!o.includes(id)) o.push(id); });
   return o;
 }
 function hojeArrange(h){
@@ -2509,7 +2512,8 @@ function hojeArrange(h){
   return head + o.map((id, i) => {
     const html = map[id] || "", off = L.hojeHide.includes(id);
     if (!ui.edit) return off ? "" : html;
-    const n0 = (HOJE_SECS.find(x => x[0] === id) || [])[1], nm = L.labels[`hoje:${n0}`] || n0;
+    const hb = id.startsWith("b_") ? hojeBlocks().find(x => x[0] === id) : null;
+    const n0 = hb ? (hb[1].t || (BLK.find(x => x[0] === hb[1].type) || [,"Bloco"])[1]) : (HOJE_SECS.find(x => x[0] === id) || [])[1], nm = hb ? n0 : (L.labels[`hoje:${n0}`] || n0);
     return `<div class="edsec ${off ? "off" : ""}"><div class="ed-bar"><span>${esc(nm)}${off ? " · oculta" : ""}${!html ? " · vazia hoje" : ""}</span><button class="ed-x" data-act="secMv" data-id="${id}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="secMv" data-id="${id}" data-d="1" ${i === o.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button><button class="ed-x" data-act="secHid" data-id="${id}">${off ? "Mostrar" : "Ocultar"}</button></div>${off ? "" : html}</div>`;
   }).join("");
 }
@@ -2768,7 +2772,7 @@ function CU(){
 const CS_ICONS = ["star","heart","book","list","pen","flame","lamp","ball","moon","spirit","chat","clock","home","wallet","week","month","bed"];
 const isNavView = v => NAV.some(n => n[0] === v) || String(v).startsWith("cs_");
 const viewName = v => (navAll().find(x => x[0] === v) || [, v])[1];
-let segForce = null, segPend = null;
+let segForce = null, segPend = null, segCur = null;
 function segItems(view, opts){
   const L = LAY(), home = L.tabHome || {}, C = CU();
   let items = opts.filter(([k]) => !home[`${view}.${k}`] || home[`${view}.${k}`] === view).map(([k,t]) => ({ ref:k, lk:`seg:${view}.${k}`, t }));
@@ -2792,6 +2796,7 @@ function segBar(view, opts){
   const saved = ui.seg && ui.seg[view], cur = items.some(it => it.ref === saved) ? saved : (items[0] || {}).ref || "";
   const it = items.find(x => x.ref === cur);
   if (it && (it.custom || it.from) && view === ui.view) segPend = it.ref;
+  if (view === ui.view && segCur === null) segCur = cur;
   let html = items.length > 1 || ui.edit || (it && (it.custom || it.from)) ? `<div class="seg" role="tablist">${items.map(x => `<button role="tab" data-act="seg" data-view="${view}" data-v="${esc(x.ref)}" class="${cur === x.ref ? "on" : ""}${ui.edit ? " ed-t" : ""}" data-lk="${esc(x.lk)}" data-lo="${esc(String(x.t0).replace(/<[^>]+>/g, "").trim())}">${x.t}</button>`).join("")}</div>` : "";
   if (ui.edit && isNavView(view) && view === ui.view) html += tabManager(view, items);
   return { cur, html };
@@ -2810,11 +2815,23 @@ function renderRef(ref){
 }
 /* página personalizada (blocos) */
 const BLK = [["txt","Texto livre"],["list","Lista com caixinhas"],["daily","Diário (um texto por dia)"],["track","Registro de números (com gráfico)"],["imgs","Imagens"],["links","Links e vídeos"]];
+function cpAddPanel(id){ return `<div class="panel cp-add"><span class="lbl">Adicionar bloco</span><div class="chips" style="margin-top:6px">${BLK.map(([t,n]) => `<button class="chip" style="--c:var(--roxo)" data-act="cpAdd" data-id="${id}" data-t="${t}">+ ${n}</button>`).join("")}</div></div>`; }
 function customPage(id){
   const C = CU(), pg = C.pages[id]; if (!pg) return `<p class="muted">Esta aba foi excluída.</p>`;
   if (!Array.isArray(pg.blocks)) pg.blocks = [];
-  const P = `custom.pages.${id}.blocks`, tk = todayKey();
-  let h = pg.blocks.map((b, i) => {
+  let h = pg.blocks.map((b, i) => cpBlock(id, b, i)).join("");
+  if (!pg.blocks.length) h += `<p class="muted" style="text-align:center;margin:10px 0">Esta aba ainda está vazia. Escolha o que você quer colocar nela.</p>`;
+  h += cpAddPanel(id);
+  return h;
+}
+/* blocos extras dentro das abas originais (chave x_<tela>__<aba>) */
+function extraBlocks(id){
+  const pg = CU().pages[id], B = pg && Array.isArray(pg.blocks) ? pg.blocks : [];
+  return B.map((b, i) => cpBlock(id, b, i)).join("") + (ui.edit ? cpAddPanel(id) : "");
+}
+function cpBlock(id, b, i, opt = {}){
+  const P = `custom.pages.${id}.blocks`, tk = id === "x_hoje__dia" ? ui.day : todayKey();
+  {
     const q = `${P}.${i}`; let body = "";
     if (b.type === "txt") body = hfield(`${q}.v`, "", "ta", "Escreva aqui…", 4);
     if (b.type === "list") body = dynList(`${q}.items`, "", "Novo item");
@@ -2822,12 +2839,9 @@ function customPage(id){
     if (b.type === "track"){ const R = (b.rows || []).map((r,j) => [r,j]).sort((x,y) => String(x[0].d).localeCompare(String(y[0].d))); body = `${b.unit ? "" : ""}<div class="g2">${hfield(`${q}.unit`, "Unidade", "text", "ex.: kg, páginas, km")}</div>`; const pts = R.filter(([r]) => r.d && trNum(r.v) !== null).map(([r]) => ({ d:r.d, y:trNum(r.v) })); body += lineChart(pts, b.unit || "", "var(--roxo)"); body += R.slice().reverse().map(([r,j]) => `<div class="cp-tr"><input type="date" data-k="${q}.rows.${j}.d" data-rr="1" value="${esc(r.d || "")}"><input type="number" inputmode="decimal" step="any" data-k="${q}.rows.${j}.v" data-rr="1" value="${esc(r.v ?? "")}" placeholder="${esc(b.unit || "valor")}"><input type="search" data-k="${q}.rows.${j}.n" value="${esc(r.n || "")}" placeholder="nota"><button class="del" data-act="cpRowDel" data-id="${id}" data-i="${i}" data-j="${j}">×</button></div>`).join("") + `<button class="btn sm" data-act="cpRowAdd" data-id="${id}" data-i="${i}" style="margin-top:6px">+ registro de hoje</button>`; }
     if (b.type === "imgs"){ if (!Array.isArray(b.files)) b.files = []; body = hfGrid(`${q}.files`, b.files, false); }
     if (b.type === "links") body = (b.items || []).map((x,j) => `<div class="cp-ln">${linkEmbed(x.u || "") ? `<div class="pr-media">${linkEmbed(x.u)}</div>` : x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t || x.u)} ↗</a>` : ""}<div class="g2"><input type="search" data-k="${q}.items.${j}.t" value="${esc(x.t || "")}" placeholder="Título"><input type="url" data-k="${q}.items.${j}.u" data-rr="1" value="${esc(x.u || "")}" placeholder="https://…"></div><button class="btn sm ghost" data-act="cpLnDel" data-id="${id}" data-i="${i}" data-j="${j}" style="color:var(--terra)">remover</button></div>`).join("") + `<button class="btn sm" data-act="cpLnAdd" data-id="${id}" data-i="${i}">+ link ou vídeo</button>`;
-    const tools = ui.edit ? `<div class="row" style="gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap"><input type="search" data-k="${q}.t" data-rr="1" value="${esc(b.t || "")}" placeholder="Título do bloco" style="flex:1;min-width:120px"><button class="ed-x" data-act="cpMv" data-id="${id}" data-i="${i}" data-d="-1">↑</button><button class="ed-x" data-act="cpMv" data-id="${id}" data-i="${i}" data-d="1">↓</button><button class="ed-x" data-act="cpDel" data-id="${id}" data-i="${i}" style="color:var(--terra)">Excluir</button></div>` : "";
+    const tools = ui.edit ? `<div class="row" style="gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap"><input type="search" data-k="${q}.t" data-rr="1" value="${esc(b.t || "")}" placeholder="Título do bloco" style="flex:1;min-width:120px">${opt.noMv ? "" : `<button class="ed-x" data-act="cpMv" data-id="${id}" data-i="${i}" data-d="-1">↑</button><button class="ed-x" data-act="cpMv" data-id="${id}" data-i="${i}" data-d="1">↓</button>`}<button class="ed-x" data-act="cpDel" data-id="${id}" data-i="${i}" style="color:var(--terra)">Excluir</button></div>` : "";
     return `<div class="panel"><h3>${esc(b.t || (BLK.find(x => x[0] === b.type) || [,""])[1])}</h3>${body}${tools}</div>`;
-  }).join("");
-  if (!pg.blocks.length) h += `<p class="muted" style="text-align:center;margin:10px 0">Esta aba ainda está vazia. Escolha o que você quer colocar nela.</p>`;
-  h += `<div class="panel cp-add"><span class="lbl">Adicionar bloco</span><div class="chips" style="margin-top:6px">${BLK.map(([t,n]) => `<button class="chip" style="--c:var(--roxo)" data-act="cpAdd" data-id="${id}" data-t="${t}">+ ${n}</button>`).join("")}</div></div>`;
-  return h;
+  }
 }
 function csView(v){
   const C = CU(), sec = C.sections.find(s => "cs_" + s.id === v);
@@ -2854,7 +2868,7 @@ function tabAct(act, a){
     case "csNew": { const id = newId(); C.sections.push({ id, n:"Nova seção", icon:"star" }); const pid = newCustomTab("cs_" + id, "Geral"); ui.view = "cs_" + id; saveUI(); ch(["settings","custom"]); toast("Seção criada. Renomeie no menu."); break; }
     case "csIcon": { const s = C.sections.find(x => x.id === a.dataset.id); if (!s) break; s.icon = CS_ICONS[(CS_ICONS.indexOf(s.icon) + 1) % CS_ICONS.length]; ch(["custom"]); break; }
     case "csDel": ask("Excluir esta seção e todas as abas personalizadas dela?", "Excluir").then(ok => { if (!ok) return; const v = "cs_" + a.dataset.id; for (const [ref, dest] of Object.entries(L.tabHome || {})) if (dest === v){ if (ref.startsWith("c.")) delete C.pages[ref.slice(2)]; delete L.tabHome[ref]; } C.sections = C.sections.filter(x => x.id !== a.dataset.id); if (ui.view === v) ui.view = "hoje"; ch(["settings","custom"]); }); break;
-    case "cpAdd": { const pg = C.pages[a.dataset.id]; pg.blocks = pg.blocks || []; pg.blocks.push({ id:newId(), type:a.dataset.t, t:"" }); ch(["custom"]); break; }
+    case "cpAdd": { const pg = C.pages[a.dataset.id] || (C.pages[a.dataset.id] = { n:"", extra:1, blocks:[] }); pg.blocks = pg.blocks || []; pg.blocks.push({ id:newId(), type:a.dataset.t, t:"" }); ch(["custom"]); break; }
     case "cpDel": ask("Excluir este bloco?", "Excluir").then(ok => { if (!ok) return; C.pages[a.dataset.id].blocks.splice(+a.dataset.i, 1); ch(["custom"]); }); break;
     case "cpMv": { const B = C.pages[a.dataset.id].blocks, i = +a.dataset.i, j = i + +a.dataset.d; if (j < 0 || j >= B.length) break; [B[i], B[j]] = [B[j], B[i]]; ch(["custom"]); break; }
     case "cpRowAdd": { const b = C.pages[a.dataset.id].blocks[+a.dataset.i]; b.rows = b.rows || []; b.rows.push({ d:todayKey(), v:"" }); ch(["custom"]); break; }
@@ -3005,7 +3019,7 @@ function render(keepScroll=true){
   const onB = bn.querySelector(".on"); if (onB && bn.scrollWidth > bn.clientWidth){ const l = onB.offsetLeft - (bn.clientWidth - onB.offsetWidth) / 2; bn.scrollLeft = Math.max(0, l); }
   const back = "";
   const app = document.getElementById("app");
-  app.innerHTML = (ui.edit ? `<div class="ed-ban"><span>✎ <b>Modo editor</b>: toque num título ou aba para renomear.${ui.view === "hoje" ? " Use as setas para mover as seções." : ""} O menu se edita na Lua.</span><button class="btn sm pri" data-act="edToggle">Concluir</button></div>` : "") + back + (() => { segPend = null; let bd = (viewFn(ui.view) || vHoje)(); if (segPend){ bd += renderRef(segPend); segPend = null; } return bd; })();
+  app.innerHTML = (ui.edit ? `<div class="ed-ban"><span>✎ <b>Modo editor</b>: toque num título ou aba para renomear.${ui.view === "hoje" ? " Use as setas para mover as seções." : ""} O menu se edita na Lua.</span><button class="btn sm pri" data-act="edToggle">Concluir</button></div>` : "") + back + (() => { segPend = null; segCur = null; let bd = (viewFn(ui.view) || vHoje)(); if (segPend){ bd += renderRef(segPend); segPend = null; } else if (ui.view !== "hoje" && !String(segCur || "").includes(".")) bd += extraBlocks(`x_${ui.view}${segCur ? "__" + segCur : ""}`); return bd; })();
   applyLabels();
   const cards = app.querySelectorAll("details.card");
   if (!sameView && ui.view !== "hoje" && cards.length === 1) cards[0].open = true;
