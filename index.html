@@ -306,6 +306,25 @@ body.editing .ed-t::after{content:" ✎";color:var(--ocre);font-style:normal}bod
 .dr-er{display:flex;align-items:center;gap:6px;padding:4px 6px}.dr-er svg{width:20px;height:20px;color:var(--soft);flex:none}.dr-er input{flex:1;min-width:0;font-family:var(--serif)!important;font-size:1rem!important;padding:6px 8px!important}.dr-er.off{opacity:.5}.dr-er span.ed-x{border:0;background:none}
 #bnav .dr-er button.ed-x{width:auto;min-width:32px;height:32px;padding:0 6px;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--sans);font-size:.9rem;gap:0;flex:none}#bnav .dr-er span.ed-x{width:32px;flex:none}#bnav .dr-er input{flex:1 1 auto;width:10px;border:1px solid var(--line)!important;border-radius:8px;background:#fff}
 #bnav .dr-ed{margin-top:8px;border-top:1px solid var(--line);border-radius:0;color:var(--ocre)}
+.tr-h{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:2px 0 4px}.tr-obs{margin:-4px 0 8px;font-size:.85rem;color:var(--terra);font-style:italic}
+.tr-prev{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px solid var(--line)}.tr-prev:last-of-type{border:0}
+.tr-lh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.tr-clock{text-align:right}.tr-clock b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem}.tr-clock small{color:var(--soft)}
+.tr-live{position:sticky;top:0;z-index:3}.tr-ex.done{opacity:.6}
+.tr-sets{display:flex;flex-direction:column;gap:6px}.tr-sh,.tr-set{display:grid;grid-template-columns:34px 1fr 1fr 40px;gap:8px;align-items:center}.tr-sh{font-size:.72rem;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.tr-set .n{text-align:center;font-weight:600;color:var(--soft)}.tr-set input{text-align:center;font-size:1.1rem!important;padding:6px!important;border:1px solid var(--line)!important;border-radius:10px;background:#fff}.tr-set.ok input{background:var(--salvia-l)}
+.tr-set .ck{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer}.tr-set.ok .ck{background:var(--salvia);border-color:var(--salvia)}.tr-set.ok .ck::after{content:"✓";color:#fff;font-weight:700}
+.tr-ee{border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 8px;background:#fffdf9}.tr-ee>input{width:100%;font-weight:600}.tr-ef{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}.tr-eb{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.av-g{display:grid;grid-template-columns:repeat(2,1fr);gap:0 10px}@media(min-width:600px){.av-g{grid-template-columns:repeat(3,1fr)}}
+.lchart{width:100%;display:block}
+#restbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;background:var(--ink);color:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:520px;margin:0 auto}
+#restbar .rb-p{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.12)}#restbar .lbl{color:#cfc4b4}#restbar b{font-family:var(--serif);font-weight:400;font-size:1.6rem;flex:1}#restbar .btn{position:relative}
+.tabmgr .tm-r{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.tm-n{flex:1;min-width:0}.tm-s{max-width:120px;font-size:.82rem!important;padding:4px!important}
+.cp-tr{display:grid;grid-template-columns:auto 80px 1fr 28px;gap:6px;align-items:center;margin:4px 0}.cp-tr input{min-width:0}.cp-ln{border-bottom:1px solid var(--line);padding:6px 0 8px;margin-bottom:6px}
+.cp-add{background:transparent;border-style:dashed}
+.sob{text-align:center}.sob-c{display:flex;justify-content:center;gap:22px;margin:10px 0 4px}.sob-c b{display:block;font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;color:var(--rosa)}.sob-c small{color:var(--soft)}.sob-t{font-family:var(--serif);font-style:italic;margin:4px 0 12px}
+.sf-st{display:flex;align-items:center;justify-content:space-between;gap:10px;border-left:4px solid var(--c)}.sf-st b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;margin-top:2px}
+.sf-wk{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 4px}.sf-wk div{text-align:center}.sf-wk i{display:block;height:14px;border-radius:7px;background:#efe7da}.sf-wk .one i{background:var(--salvia)}.sf-wk .over i{background:var(--ocre)}.sf-wk small{font-size:.65rem;color:var(--soft)}
+.sf-b{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:.92rem}.sf-b input{margin-top:3px}.sf-b.on span{color:var(--salvia)}.sf-warn{background:var(--ocre-l);border-radius:10px;padding:6px 10px;margin:0 0 10px;font-size:.88rem}
 .mgrid.a3{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid.a3 b{font-size:1.02rem;word-break:normal}
 .aw{width:100%;max-width:420px;display:block;margin:0 auto;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",sans-serif}
 .at{width:100%;border-collapse:collapse;font-size:.92rem}.at td{padding:6px 4px;border-bottom:1px solid var(--line)}.at td.sum{white-space:nowrap}.at .g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.1rem;width:26px;text-align:center}
@@ -400,7 +419,7 @@ const COLS = { d:"days", w:"weeks", m:"months" };
 function chunkOf(p){
   const [a,b] = p.split(".");
   if ((a === "days" || a === "weeks" || a === "months") && b) return a[0] + "_" + b;
-  if (["settings","ciclo","areas","buy","therapy","toolkit","health","moon","love","vision","astro"].includes(a)) return a;
+  if (["settings","ciclo","areas","buy","therapy","toolkit","health","moon","love","vision","astro","treino","custom"].includes(a)) return a;
   return null;
 }
 function getChunk(k){ return k[1] === "_" ? S[COLS[k[0]]][k.slice(2)] : S[k]; }
@@ -410,7 +429,7 @@ function putChunk(k, v){
   else S[k] = v;
   defaults();
 }
-function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy","toolkit","health","moon","love","vision","astro", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
+function chunksOf(R){ if (!R) return []; return ["settings","ciclo","areas","buy","therapy","toolkit","health","moon","love","vision","astro","treino","custom", ...["days","weeks","months"].flatMap(c => Object.keys(R[c] || {}).map(x => c[0] + "_" + x))]; }
 function allChunks(){ return chunksOf(S); }
 function markDirty(k){ if (!k) return; S._t[k] = Date.now(); dirty.add(k); schedulePush(); }
 function schedulePush(){ clearTimeout(pushT); pushT = setTimeout(sync, 2500); }
@@ -728,11 +747,6 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]|
 const NAV = [["hoje","Hoje","home"],["semana","Semana","week"],["track","Sono e remédios","bed"],["saude","Saúde","heart"],["fin","Finanças","wallet"],["mes","Mês","month"],["lua","Lua","moon"],["spirit","Espiritual","spirit"],["love","Love","flame"],["vision","Vision Board","lamp"],["astro","Mapa Astral","ball"],["terapia","Terapia","chat"],["agenda","Agenda","clock"],["config","Ajustes","gear"]];
 const navShown = () => navAll().filter(([k]) => ui.edit || k === "hoje" || k === "config" || !(S.settings.navHide || []).includes(k));
 const UNDER_MAIS = ["mes","areas","agenda","config","terapia","spirit","mais"];
-function segBar(view, opts){
-  opts = opts.map(([k,t]) => [k, LAY().labels[`seg:${view}.${k}`] || t, t]);
-  const cur = (ui.seg && ui.seg[view] && opts.some(o => o[0] === ui.seg[view])) ? ui.seg[view] : opts[0][0];
-  return { cur, html:`<div class="seg" role="tablist">${opts.map(([k,t,t0]) => `<button role="tab" data-act="seg" data-view="${view}" data-v="${k}" class="${cur===k?"on":""}${ui.edit ? " ed-t" : ""}" data-lk="seg:${view}.${k}" data-lo="${esc(String(t0).replace(/<[^>]+>/g, "").trim())}">${t}</button>`).join("")}</div>` };
-}
 const mshort = d => fmt(d,{month:"short"}).replace(".","");
 const rangeLab = (a, b) => `${a.getDate()}${a.getMonth()!==b.getMonth()?" "+mshort(a):""} – ${b.getDate()} ${mshort(b)}`;
 function weekStrip(){
@@ -1424,7 +1438,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 29</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 32</p>`;
   return h;
 }
 
@@ -1565,6 +1579,7 @@ async function hfUpload(){
     for (const x of VB().items) if (x.f) todo.push([x.f, "vision"]);
     for (const f of AS().files) todo.push([f, "astro"]);
     for (const x of MH()) if (x.media) todo.push([x.media, "toolkit"]);
+    for (const pg of Object.values(CU().pages)) for (const b of (pg.blocks || [])) for (const f of (b.files || [])) todo.push([f, "custom"]);
     for (const [f, ch] of todo){
       if (f.up) continue;
       let b = null; try { b = await idb.get("media-" + f.id); } catch (e){}
@@ -1626,8 +1641,9 @@ const byDate = list => list.map((r,i) => [r,i]).sort((a,b) => String(b[0].d || "
 function vSaude(){
   const h = H(), tk = todayKey();
   let o = `<div class="hello">Saúde</div><datalist id="dl-esp">${ESPEC.map(e => `<option>${e}</option>`).join("")}</datalist><datalist id="dl-ex">${EXTIPO.map(e => `<option>${e}</option>`).join("")}</datalist>`;
-  const sg = segBar("saude", [["res","Resumo"],["cons",`Consultas · ${h.visits.length}`],["ex",`Exames · ${h.exams.length}`],["sint","Sintomas"],["ficha","Minha ficha"]]);
+  const sg = segBar("saude", [["res","Resumo"],["cons",`Consultas · ${h.visits.length}`],["ex",`Exames · ${h.exams.length}`],["sint","Sintomas"],["ficha","Minha ficha"],["treino","Treino"]]);
   o += sg.html;
+  if (sg.cur === "treino"){ o += treinoHtml(); return o; }
   if (sg.cur === "res"){
     o += `<div class="hs-add"><button class="tile" style="--b:var(--rosa-l)" data-act="hsAdd" data-l="visits">${ic("heart")}<b>+ Consulta</b></button><button class="tile" style="--b:var(--azul-l)" data-act="hsAdd" data-l="exams">${ic("list")}<b>+ Exame</b></button><button class="tile" style="--b:var(--ocre-l)" data-act="hsAdd" data-l="symp">${ic("pen")}<b>+ Sintoma</b></button></div>`;
     const prox = h.visits.filter(v => v.ret && v.ret >= tk).sort((a,b) => a.ret.localeCompare(b.ret));
@@ -1735,7 +1751,7 @@ const MOON_DEF = [
   ["lar","Extroversão e expressividade","Laríngeo","#a9d8ef",[["◎","criatividade / fluxo"],["💧","explosão de choro"],["△","isolamento"],["☹","tristeza"]]],
   ["car","Amorosidade","Cardíaco","#b9d77e",[["☀","intensa felicidade"],["•","carência"],["✿","muita gratidão"],["◊","coragem"]]],
   ["ple","Autoconfiança e autoestima","Plexo solar","#f3d64e",[["≠","vergonha"],["✕✕","conflito com pessoas"],["↓","tarefa difícil realizada"],["ϟ","fúria"],["∵","tristeza"]]],
-  ["sac","Energia sexual","Sacro","#f6a35c",[["♥","relação sexual"],["◐","masturbação"],["P","pornografia"]]],
+  ["sac","Energia sexual","Sacro","#f6a35c",[["♥","relação sexual"],["◐","momento solo"],["P","pornografia"]]],
   ["bas","Força de ação","Base","#f1a3a0",[["▲","estudos"],["∞","dança"],["⚬⚬","academia"],["▤","leitura"],["⌂","faxina"],["◌","lavanderia"]]],
   ["vit","Energia vital","","#c9a99a",[["☁","sonolência"],["✕","cansaço"],["→","preguiça"],["☕","café"],["⊠","distração"]]],
   ["die","Dieta","","#9fb7d9",[["🥦","comi bem"],["🍔","fugi da dieta"]]]
@@ -1973,7 +1989,7 @@ function partnerCard(x, i){
   b += selF(`${p}.tipo`, "Tipo de relação", [["","—"],["enc","Encontro único"],["cas","Casual / ficante"],["rec","Recorrente"],["nam","Namoro"],["aim","Amizade / afeto"]]);
   b += selF(`${p}.sexo`, "Tivemos relação sexual?", [["","—"],["s","Sim"],["n","Não"]]);
   if (x.sexo === "s"){
-    b += cks(`${p}.prat`, "Práticas", [["beijo","Beijo"],["masturb","Masturbação mútua"],["oralD","Oral (fiz)"],["oralR","Oral (recebi)"],["analA","Anal ativo"],["analP","Anal passivo"],["vag","Vaginal"],["outro","Outro"]]);
+    b += cks(`${p}.prat`, "Práticas", [["beijo","Beijo"],["masturb","Toque mútuo"],["oralD","Oral (fiz)"],["oralR","Oral (recebi)"],["analA","Anal ativo"],["analP","Anal passivo"],["vag","Vaginal"],["outro","Outro"]]);
     b += selF(`${p}.camisinha`, "Preservativo", [["","—"],["sempre","Sempre, do início ao fim"],["parcial","Em parte / às vezes"],["rompeu","Rompeu ou saiu"],["nao","Não usamos"]]);
     b += cks(`${p}.prev`, "Prevenção", [["prep","Eu estava em PrEP"],["pep","Fiz PEP depois"],["prepO","A pessoa usa PrEP"]]);
     b += selF(`${p}.sor`, "Status da pessoa (se sei)", [["","Não sei"],["neg","Negativo (testado)"],["ind","Positivo indetectável"],["pos","Positivo"],["ist","Tinha alguma IST"]]);
@@ -1992,9 +2008,11 @@ function partnerCard(x, i){
 function vLove(){
   const L = LV(), tk = todayKey();
   let h = `<div class="hello">Love</div>`;
-  const sg = segBar("love", [["circ","Círculos"],["prom","My promises"],["hist",`Histórico · ${L.partners.length}`],["hus","Marido"]]);
+  const sg = segBar("love", [["circ","Círculos"],["prom","My promises"],["cnt","Contador"],["rlog","Registro"],["hist",`Histórico · ${L.partners.length}`],["hus","Marido"]]);
   h += sg.html;
   if (sg.cur === "circ") h += circlesHtml();
+  if (sg.cur === "cnt") h += cntHtml();
+  if (sg.cur === "rlog") h += rlogHtml() + (RLOG().bounds.length ? "" : loveImpBtn());
   if (sg.cur === "prom"){
     const pr = (L.prom || []).filter(x => x && x.trim());
     if (pr.length){ const a = pr[(new Date().getDate()) % pr.length]; h += `<div class="remind"><span class="lbl">Promessa do dia</span><p>${esc(a)}</p></div>`; }
@@ -2464,14 +2482,16 @@ function LAY(){
 }
 function navAll(){
   const L = LAY(), o = L.navOrder || [], rank = k => { const i = o.indexOf(k); return i < 0 ? 1000 + NAV.findIndex(x => x[0] === k) : i; };
-  return NAV.slice().sort((a,b) => rank(a[0]) - rank(b[0])).map(([k,t,i]) => [k, L.names[k] || t, i]);
+  const base = NAV.concat(CU().sections.map(x => ["cs_" + x.id, x.n || "Nova seção", x.icon || "star"]));
+  const rank2 = k => { const i = o.indexOf(k); return i < 0 ? 1000 + base.findIndex(x => x[0] === k) : i; };
+  return base.slice().sort((a,b) => rank2(a[0]) - rank2(b[0])).map(([k,t,i]) => [k, L.names[k] || t, i]);
 }
 function navEditHtml(){
   const hid = S.settings.navHide || [], all = navAll();
   return `<p class="sum" style="margin:2px 12px 8px">Renomeie, mova ou oculte. Hoje e Ajustes não podem ser ocultados.</p>` + all.map(([k,t,icn], i) => {
     const off = hid.includes(k) && k !== "hoje" && k !== "config";
-    return `<div class="dr-er ${off ? "off" : ""}">${ic(icn)}<input type="search" data-navname="${k}" value="${esc(t)}" aria-label="Nome"><button class="ed-x" data-act="navMv" data-k="${k}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="navMv" data-k="${k}" data-d="1" ${i === all.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button>${k === "hoje" || k === "config" ? `<span class="ed-x"></span>` : `<button class="ed-x" data-act="navHid" data-k="${k}" aria-label="${off ? "Mostrar" : "Ocultar"}" title="${off ? "Mostrar" : "Ocultar"}">${off ? "◌" : "👁"}</button>`}</div>`;
-  }).join("");
+    return `<div class="dr-er ${off ? "off" : ""}">${ic(icn)}<input type="search" data-navname="${k}" value="${esc(t)}" aria-label="Nome"><button class="ed-x" data-act="navMv" data-k="${k}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="navMv" data-k="${k}" data-d="1" ${i === all.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button>${k.startsWith("cs_") ? `<button class="ed-x" data-act="csIcon" data-id="${k.slice(3)}" title="Trocar ícone">◐</button><button class="ed-x" data-act="csDel" data-id="${k.slice(3)}" style="color:var(--terra)" title="Excluir seção">×</button>` : k === "hoje" || k === "config" ? `<span class="ed-x"></span>` : `<button class="ed-x" data-act="navHid" data-k="${k}" aria-label="${off ? "Mostrar" : "Ocultar"}" title="${off ? "Mostrar" : "Ocultar"}">${off ? "◌" : "👁"}</button>`}</div>`;
+  }).join("") + `<button class="btn sm" data-act="csNew" style="margin:8px 12px">+ Nova seção</button>`;
 }
 const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"],["remind","Para lembrar"]];
 function hojeOrder(){
@@ -2526,6 +2546,390 @@ function edRename(el){
   el.textContent = ""; el.appendChild(inp);
   inp.focus(); inp.select();
 }
+/* ===== Saúde → Treino ===== */
+const EX_SUG = ["Supino reto","Supino inclinado","Crucifixo","Crossover","Desenvolvimento","Elevação lateral","Elevação frontal","Puxada frontal","Remada baixa","Remada curvada","Remada unilateral","Pulldown","Rosca direta","Rosca alternada","Rosca martelo","Tríceps pulley","Tríceps testa","Tríceps francês","Agachamento livre","Agachamento no smith","Leg press","Cadeira extensora","Mesa flexora","Cadeira flexora","Stiff","Levantamento terra","Afundo","Búlgaro","Cadeira abdutora","Cadeira adutora","Elevação pélvica","Panturrilha em pé","Panturrilha sentado","Abdominal","Prancha","Esteira","Bicicleta","Elíptico"];
+function TR(){
+  if (!S.treino || typeof S.treino !== "object") S.treino = {};
+  const T = S.treino; ["plans","sessions","aval"].forEach(k => { if (!Array.isArray(T[k])) T[k] = []; });
+  return T;
+}
+const trNum = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
+const exKey = n => String(n || "").trim().toLowerCase();
+function trNextPlan(){
+  const T = TR(), P = T.plans.filter(p => p.ex && p.ex.length); if (!P.length) return null;
+  const last = T.sessions.slice().sort((a,b) => (b.start || 0) - (a.start || 0))[0];
+  if (!last) return P[0];
+  const i = P.findIndex(p => p.id === last.plan);
+  return i < 0 ? P[0] : P[(i + 1) % P.length];
+}
+function trLastSets(name){ // últimas séries registradas desse exercício (por nome)
+  const T = TR(), k = exKey(name);
+  const ss = T.sessions.slice().sort((a,b) => (b.start || 0) - (a.start || 0));
+  for (const s of ss) for (const e of (s.list || [])) if (exKey(e.n) === k && e.sets && e.sets.some(x => x.ok && trNum(x.w) !== null)) return { d:s.d, sets:e.sets.filter(x => x.ok) };
+  return null;
+}
+function trHist(name){ // [{d, best, vol, top}]
+  const T = TR(), k = exKey(name), out = [];
+  T.sessions.slice().sort((a,b) => (a.start || 0) - (b.start || 0)).forEach(s => (s.list || []).forEach(e => {
+    if (exKey(e.n) !== k) return;
+    const ok = (e.sets || []).filter(x => x.ok && trNum(x.w) !== null); if (!ok.length) return;
+    const top = ok.reduce((m,x) => trNum(x.w) > trNum(m.w) ? x : m, ok[0]);
+    out.push({ d:s.d, best:trNum(top.w), top, vol:ok.reduce((a,x) => a + trNum(x.w) * (trNum(x.r) || 0), 0) });
+  }));
+  return out;
+}
+const fmtDur = m => m >= 60 ? `${Math.floor(m/60)} h ${String(Math.round(m % 60)).padStart(2,"0")} min` : `${Math.round(m)} min`;
+const kg = v => `${String(+(+v).toFixed(1)).replace(".", ",")} kg`;
+function lineChart(pts, unit, col){
+  if (pts.length < 2) return `<p class="sum">${pts.length ? "Registre mais um dia para ver o gráfico." : "Ainda sem registros."}</p>`;
+  const W = 320, Hh = 140, pad = 26, ys = pts.map(p => p.y), lo = Math.min(...ys), hi = Math.max(...ys), rg = (hi - lo) || 1;
+  const X = i => pad + i * (W - pad - 10) / (pts.length - 1), Y = v => Hh - 20 - (v - lo) / rg * (Hh - 40);
+  const path = pts.map((p,i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="lchart"><text x="2" y="${Y(hi)+4}" font-size="9" fill="#a8977f">${String(+hi.toFixed(1)).replace(".", ",")}</text><text x="2" y="${Y(lo)+4}" font-size="9" fill="#a8977f">${String(+lo.toFixed(1)).replace(".", ",")}</text><path d="${path}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>${pts.map((p,i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.2" fill="${col}"/>`).join("")}<text x="${X(0)}" y="${Hh-4}" font-size="9" fill="#a8977f">${brDate(pts[0].d).slice(0,5)}</text><text x="${X(pts.length-1)}" y="${Hh-4}" font-size="9" fill="#a8977f" text-anchor="end">${brDate(pts[pts.length-1].d).slice(0,5)}</text></svg>`;
+}
+function treinoHtml(){
+  const T = TR();
+  let h = `<datalist id="dl-exn">${EX_SUG.map(e => `<option>${e}</option>`).join("")}</datalist>`;
+  const sg = segBar("treino", [["hoje","Treino de hoje"],["fichas",`Fichas · ${T.plans.length}`],["hist","Histórico"],["evo","Evolução"],["aval","Avaliações"]]);
+  h += sg.html;
+  if (sg.cur === "hoje") h += T.live ? trLiveHtml() : trTodayHtml();
+  if (sg.cur === "fichas") h += trPlansHtml();
+  if (sg.cur === "hist") h += trHistHtml();
+  if (sg.cur === "evo") h += trEvoHtml();
+  if (sg.cur === "aval") h += trAvalHtml();
+  return h;
+}
+function trTodayHtml(){
+  const T = TR(), P = T.plans.filter(p => p.ex && p.ex.length);
+  if (!P.length) return `<div class="panel"><p style="margin:0 0 8px">Você ainda não tem fichas de treino.</p><p class="sum" style="margin:0 0 10px">Crie seus treinos (A, B, C…) com os exercícios, séries, repetições e descanso. O app sugere o próximo seguindo a ordem do último que você fez.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="seg" data-view="treino" data-v="fichas">Criar minhas fichas</button>${trImpBtn()}</div></div>`;
+  const nx = trNextPlan(), sel = P.find(p => p.id === ui.trPick) || nx;
+  const last = T.sessions.slice().sort((a,b) => (b.start || 0) - (a.start || 0))[0];
+  let h = `<div class="panel"><span class="lbl">Treino de hoje</span><h2 class="tr-h">${esc(sel.n || "Treino")}</h2><p class="sum" style="margin:0 0 10px">${sel.id === nx.id ? `Segue a ordem${last ? `: o último foi ${esc((T.plans.find(p => p.id === last.plan) || {}).n || "—")} em ${brDate(last.d)}` : ""}.` : "Você escolheu outro treino para hoje."}</p>`;
+  if (P.length > 1) h += `<div class="chips" style="margin-bottom:10px">${P.map(p => `<button class="chip ${p.id === sel.id ? "on" : ""}" style="--c:var(--terra)" data-act="trPick" data-id="${esc(p.id)}">${esc(p.n || "Treino")}</button>`).join("")}</div>`;
+  h += sel.ex.map(e => { const ls = trLastSets(e.n); return `<div class="tr-prev"><b>${esc(e.n || "Exercício")}</b><span class="sum">${e.series || "?"} × ${esc(e.reps || "?")}${e.obs ? ` · ${esc(e.obs)}` : ""} · descanso ${e.rest || 60}s${ls ? ` · última: ${ls.sets.map(x => String(trNum(x.w)).replace(".", ",")).join("/")} kg` : ""}</span></div>`; }).join("");
+  h += `<button class="bigbtn" data-act="trStart" data-id="${esc(sel.id)}" style="margin-top:12px;background:var(--terra);color:#fff;border-color:var(--terra)">▶ Começar treino</button></div>`;
+  return h;
+}
+function trLiveHtml(){
+  const T = TR(), L = T.live, done = L.list.reduce((a,e) => a + e.sets.filter(x => x.ok).length, 0), tot = L.list.reduce((a,e) => a + e.sets.length, 0);
+  let h = `<div class="panel tr-live"><div class="tr-lh"><div><span class="lbl">Treinando</span><h2 class="tr-h">${esc(L.pn || "Treino")}</h2></div><div class="tr-clock"><b data-elapsed="${L.start}">${fmtMS(Math.floor((Date.now() - L.start) / 1000))}</b><small>${done}/${tot} séries</small></div></div><div class="prog"><i style="width:${tot ? Math.round(done / tot * 100) : 0}%;background:var(--terra)"></i></div></div>`;
+  L.list.forEach((e, i) => {
+    const ls = trLastSets(e.n), hs = trHist(e.n), pr = hs.length ? Math.max(...hs.map(x => x.best)) : null;
+    h += `<div class="panel tr-ex ${e.sets.every(x => x.ok) ? "done" : ""}"><h3 style="text-transform:none;letter-spacing:0;font-size:1rem">${esc(e.n || "Exercício")}<span class="sum" style="font-weight:400">${esc(e.reps || "")} · ${e.rest || 60}s</span></h3>${e.obs ? `<p class="tr-obs">${esc(e.obs)}</p>` : ""}`;
+    if (ls || pr) h += `<p class="sum" style="margin:-4px 0 8px">${ls ? `Última vez (${brDate(ls.d).slice(0,5)}): ${ls.sets.map(x => `${String(trNum(x.w)).replace(".", ",")}×${x.r || "?"}`).join(", ")}` : ""}${pr !== null ? ` · recorde ${kg(pr)}` : ""}</p>`;
+    h += `<div class="tr-sets"><div class="tr-sh"><span>Série</span><span>Carga (kg)</span><span>Reps</span><span></span></div>`;
+    e.sets.forEach((x, j) => {
+      const q = `treino.live.list.${i}.sets.${j}`;
+      h += `<div class="tr-set ${x.ok ? "ok" : ""}"><span class="n">${j + 1}</span><input type="number" inputmode="decimal" step="0.5" data-k="${q}.w" value="${esc(x.w ?? "")}" placeholder="kg"><input type="number" inputmode="numeric" data-k="${q}.r" value="${esc(x.r ?? "")}" placeholder="${esc(e.reps || "reps")}"><button class="ck" data-act="trSet" data-i="${i}" data-j="${j}" aria-label="Série feita"></button></div>`;
+    });
+    h += `</div><div class="row" style="gap:8px;margin-top:6px"><button class="btn sm ghost" data-act="trSetAdd" data-i="${i}">+ série</button><button class="btn sm ghost" data-act="trRest" data-s="${e.rest || 60}">⏱ Descanso ${e.rest || 60}s</button></div></div>`;
+  });
+  h += `<div class="row" style="gap:8px;justify-content:space-between;margin:4px 0 12px"><button class="btn ghost" data-act="trCancel" style="color:var(--terra)">Cancelar treino</button><button class="btn pri" data-act="trFinish">✓ Finalizar treino</button></div>`;
+  return h;
+}
+function trPlansHtml(){
+  const T = TR();
+  let h = `<p class="hint" style="margin:0 2px 12px">Monte suas fichas na ordem em que você treina. O descanso de cada exercício vira o timer entre as séries.</p>`;
+  T.plans.forEach((p, i) => {
+    const q = `treino.plans.${i}`;
+    let b = hfield(`${q}.n`, "Nome do treino", "text", "ex.: Treino A · Peito e tríceps", 1, 'data-rr="1"');
+    b += (p.ex || []).map((e, j) => `<div class="tr-ee"><input type="search" list="dl-exn" data-k="${q}.ex.${j}.n" value="${esc(e.n || "")}" placeholder="Exercício"><div class="tr-ef"><label class="f"><span>Séries</span><input type="number" inputmode="numeric" min="1" data-k="${q}.ex.${j}.series" value="${esc(e.series ?? "")}"></label><label class="f"><span>Reps</span><input type="search" data-k="${q}.ex.${j}.reps" value="${esc(e.reps ?? "")}" placeholder="10-12"></label><label class="f"><span>Descanso (s)</span><input type="number" inputmode="numeric" min="0" step="5" data-k="${q}.ex.${j}.rest" value="${esc(e.rest ?? "")}" placeholder="60"></label></div><input type="search" data-k="${q}.ex.${j}.obs" value="${esc(e.obs ?? "")}" placeholder="Técnica / observação (drop, super slow…)" style="width:100%;font-size:.88rem"><div class="tr-eb"><button class="ed-x" data-act="trExMv" data-i="${i}" data-j="${j}" data-d="-1" aria-label="Subir">↑</button><button class="ed-x" data-act="trExMv" data-i="${i}" data-j="${j}" data-d="1" aria-label="Descer">↓</button><button class="ed-x" data-act="trExDel" data-i="${i}" data-j="${j}" aria-label="Excluir" style="color:var(--terra)">×</button></div></div>`).join("");
+    b += `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm pri" data-act="trExAdd" data-i="${i}">+ Exercício</button><button class="btn sm ghost" data-act="trPlanMv" data-i="${i}" data-d="-1">↑ ordem</button><button class="btn sm ghost" data-act="trPlanMv" data-i="${i}" data-d="1">↓ ordem</button><button class="btn sm ghost" data-act="trPlanDel" data-i="${i}" style="color:var(--terra);margin-left:auto">Excluir ficha</button></div>`;
+    h += card(`${esc(p.n || `Treino ${String.fromCharCode(65 + i)}`)} <span class="sum" style="flex:1;text-align:right;margin-right:8px">${(p.ex || []).length} exercícios</span>`, b, { c:"var(--terra)", id:"trp-" + p.id });
+  });
+  h += `<button class="bigbtn" data-act="trPlanAdd">+ Nova ficha</button><div class="row" style="justify-content:center;margin-top:10px">${trImpBtn()}</div>`;
+  return h;
+}
+function trHistHtml(){
+  const T = TR(), ss = T.sessions.slice().sort((a,b) => (b.start || 0) - (a.start || 0));
+  if (!ss.length) return `<p class="muted" style="text-align:center;margin:20px 0">Nenhum treino registrado ainda.</p>`;
+  const wk = ss.filter(s => s.d >= dkey(addDays(new Date(), -6))).length, m30 = ss.filter(s => s.d >= dkey(addDays(new Date(), -29)));
+  let h = `<div class="mgrid a3"><div class="money"><span class="lbl">Últimos 7 dias</span><b>${wk}</b></div><div class="money"><span class="lbl">Últimos 30</span><b>${m30.length}</b></div><div class="money"><span class="lbl">Tempo médio</span><b>${m30.length ? fmtDur(m30.reduce((a,s) => a + (s.dur || 0), 0) / m30.length) : "—"}</b></div></div>`;
+  h += ss.map(s => {
+    const vol = (s.list || []).reduce((a,e) => a + e.sets.filter(x => x.ok).reduce((b,x) => b + (trNum(x.w) || 0) * (trNum(x.r) || 0), 0), 0);
+    const b = (s.list || []).map(e => { const ok = e.sets.filter(x => x.ok); return `<p style="margin:0 0 6px"><b>${esc(e.n)}</b> <span class="sum">${ok.length ? ok.map(x => `${String(trNum(x.w) ?? "–").replace(".", ",")}×${x.r || "?"}`).join(", ") : "não feito"}</span></p>`; }).join("") + `<div class="row" style="justify-content:flex-end"><button class="btn sm ghost" data-act="trSesDel" data-id="${esc(s.id)}" style="color:var(--terra)">Excluir registro</button></div>`;
+    return card(`<span class="hd-d">${brDate(s.d).slice(0,5)}</span> ${esc(s.pn || "Treino")} <span class="sum" style="flex:1;text-align:right;margin-right:8px">${fmtDur(s.dur || 0)}${vol ? ` · ${Math.round(vol).toLocaleString("pt-BR")} kg` : ""}</span>`, b, { c:"var(--terra)" });
+  }).join("");
+  return h;
+}
+function trEvoHtml(){
+  const T = TR(), names = [...new Map(T.plans.flatMap(p => p.ex || []).concat(T.sessions.flatMap(s => s.list || [])).filter(e => e.n && e.n.trim()).map(e => [exKey(e.n), e.n.trim()])).values()];
+  if (!names.length) return `<p class="muted" style="text-align:center;margin:20px 0">Crie suas fichas e registre treinos para ver a evolução.</p>`;
+  const cur = names.find(n => exKey(n) === ui.trEvo) || names[0], hs = trHist(cur);
+  let h = `<label class="f"><span>Exercício</span><select data-trevo="1">${names.map(n => `<option value="${esc(exKey(n))}" ${exKey(n) === exKey(cur) ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>`;
+  if (hs.length){
+    const pr = hs.reduce((m,x) => x.best > m.best ? x : m, hs[0]), first = hs[0].best, lastB = hs[hs.length - 1].best;
+    h += `<div class="mgrid a3"><div class="money"><span class="lbl">Recorde</span><b>${kg(pr.best)}</b></div><div class="money"><span class="lbl">Atual</span><b>${kg(lastB)}</b></div><div class="money"><span class="lbl">Evolução</span><b>${lastB - first >= 0 ? "+" : ""}${kg(lastB - first)}</b></div></div>`;
+  }
+  h += `<div class="panel"><h3>Carga máxima por treino</h3>${lineChart(hs.map(x => ({ d:x.d, y:x.best })), "kg", "var(--terra)")}</div>`;
+  if (hs.length) h += `<div class="panel"><h3>Histórico</h3><table class="at">${hs.slice().reverse().map(x => `<tr><td>${brDate(x.d)}</td><td>${kg(x.best)} × ${x.top.r || "?"}</td><td class="sum">vol. ${Math.round(x.vol)} kg</td></tr>`).join("")}</table></div>`;
+  return h;
+}
+const AV_G = [["Composição",[["peso","Peso (kg)"],["alt","Altura (cm)"],["gord","Gordura (%)"],["magra","Massa magra (kg)"],["gordaKg","Massa gorda (kg)"],["dens","Densidade (g/cm³)"]]],
+ ["Tronco (cm)",[["torax","Tórax"],["escap","Escapular"],["cint","Cintura"],["abd","Abdômen"],["quad","Quadril"]]],
+ ["Membros (cm) · direito / esquerdo",[["bracoCD","Braço contraído D"],["bracoCE","Braço contraído E"],["bracoRD","Braço relaxado D"],["bracoRE","Braço relaxado E"],["anteD","Antebraço D"],["anteE","Antebraço E"],["coxaD","Coxa D"],["coxaE","Coxa E"],["pantD","Panturrilha D"],["pantE","Panturrilha E"]]],
+ ["Dobras cutâneas (mm)",[["dTri","Tricipital"],["dPeit","Peitoral"],["dAx","Axilar média"],["dSub","Subescapular"],["dSupra","Supra-ilíaca"],["dAbd","Abdominal"],["dCoxa","Coxa"],["dSoma","Soma das dobras"]]],
+ ["Outros",[["fc","FC repouso (bpm)"],["pa","Pressão (ex.: 12/8)"]]]];
+function trAvalHtml(){
+  const T = TR(), A = T.aval.map((a,i) => [a,i]).sort((x,y) => String(x[0].d || "").localeCompare(String(y[0].d || "")));
+  let h = `<button class="bigbtn" data-act="trAvAdd" style="margin:0 0 8px">+ Nova avaliação física</button><div class="row" style="justify-content:center;margin:0 0 12px">${trImpBtn()}</div>`;
+  const withP = A.filter(([a]) => trNum(a.peso) !== null && a.d), withG = A.filter(([a]) => trNum(a.gord) !== null && a.d);
+  if (withP.length){
+    const la = withP[withP.length - 1][0], alt = trNum(la.alt) || trNum((A.map(x => x[0]).filter(a => trNum(a.alt)).pop() || {}).alt);
+    const imc = alt ? trNum(la.peso) / Math.pow(alt / 100, 2) : null;
+    h += `<div class="mgrid a3"><div class="money"><span class="lbl">Peso atual</span><b>${kg(la.peso)}</b></div><div class="money"><span class="lbl">IMC</span><b>${imc ? imc.toFixed(1).replace(".", ",") : "—"}</b></div><div class="money"><span class="lbl">Gordura</span><b>${trNum(la.gord) !== null ? String(la.gord).replace(".", ",") + "%" : "—"}</b></div></div>`;
+    h += `<div class="panel"><h3>Peso</h3>${lineChart(withP.map(([a]) => ({ d:a.d, y:trNum(a.peso) })), "kg", "var(--salvia)")}</div>`;
+    if (withG.length > 1) h += `<div class="panel"><h3>Gordura (%)</h3>${lineChart(withG.map(([a]) => ({ d:a.d, y:trNum(a.gord) })), "%", "var(--ocre)")}</div>`;
+  }
+  h += A.slice().reverse().map(([a,i]) => {
+    const q = `treino.aval.${i}`;
+    let b = g2(hfield(`${q}.d`, "Data", "date", "", 1, 'data-rr="1"'), hfield(`${q}.quem`, "Avaliador(a)", "text", "personal, nutri…"));
+    b += AV_G.map(([gt, F]) => `<span class="lbl" style="display:block;margin:10px 0 2px">${gt}</span><div class="av-g">${F.map(([k,t]) => `<label class="f"><span>${t}</span><input type="${k === "pa" ? "search" : "number"}" inputmode="decimal" step="0.1" data-k="${q}.${k}" ${k === "peso" || k === "gord" ? 'data-rr="1"' : ""} value="${esc(a[k] ?? "")}"></label>`).join("")}</div>`).join("");
+    b += hfield(`${q}.obs`, "Observações / metas", "ta", "", 2);
+    b += `<div class="row" style="justify-content:flex-end"><button class="btn sm ghost" data-act="trAvDel" data-i="${i}" style="color:var(--terra)">Excluir avaliação</button></div>`;
+    return card(`<span class="hd-d">${a.d ? brDate(a.d) : "sem data"}</span> ${trNum(a.peso) !== null ? kg(a.peso) : ""}${trNum(a.gord) !== null ? ` · ${String(a.gord).replace(".", ",")}%` : ""}`, b, { c:"var(--salvia)", id:"av-" + a.id });
+  }).join("");
+  if (!A.length) h += `<p class="muted" style="text-align:center">Registre sua primeira avaliação para acompanhar peso, medidas e gordura.</p>`;
+  return h;
+}
+/* descanso entre séries: barra flutuante */
+const RK = KEY + "-rest";
+function restStart(sec){ const st = { end:Date.now() + sec * 1000, tot:sec }; try { localStorage.setItem(RK, JSON.stringify(st)); } catch (e){} restDraw(); }
+function restGet(){ try { return JSON.parse(localStorage.getItem(RK)); } catch (e){ return null; } }
+function restStop(){ try { localStorage.removeItem(RK); } catch (e){} restDraw(); }
+function restDraw(){
+  let el = document.getElementById("restbar"); const st = restGet();
+  if (!st){ if (el) el.remove(); return; }
+  if (!el){ el = document.createElement("div"); el.id = "restbar"; document.body.appendChild(el); }
+  const left = Math.max(0, Math.round((st.end - Date.now()) / 1000));
+  el.innerHTML = `<div class="rb-p" style="width:${Math.round((1 - left / st.tot) * 100)}%"></div><span class="lbl">Descanso</span><b>${fmtMS(left)}</b><button class="btn sm" data-act="restAdd">+15s</button><button class="btn sm pri" data-act="restSkip">Pular</button>`;
+}
+function restStep(){
+  const st = restGet(); if (st){ const left = Math.round((st.end - Date.now()) / 1000); if (left <= 0){ restStop(); pomoBeep(); if (navigator.vibrate) navigator.vibrate([250, 120, 250]); toast("Descanso terminado. Próxima série!"); } else restDraw(); }
+  document.querySelectorAll("[data-elapsed]").forEach(el => { el.textContent = fmtMS(Math.floor((Date.now() - +el.dataset.elapsed) / 1000)); });
+}
+setInterval(restStep, 500);
+function trAct(act, a){
+  const T = TR(), ch = () => { save(); markDirty("treino"); render(); };
+  switch (act){
+    case "trPick": ui.trPick = a.dataset.id; render(); break;
+    case "trStart": { const p = T.plans.find(x => x.id === a.dataset.id); if (!p) break;
+      T.live = { id:newId(), plan:p.id, pn:p.n || "Treino", d:todayKey(), start:Date.now(), list:(p.ex || []).filter(e => e.n && e.n.trim()).map(e => { const ls = trLastSets(e.n), n = Math.max(1, +e.series || 3); return { n:e.n.trim(), rest:+e.rest || 60, reps:e.reps || "", obs:e.obs || "", sets:Array.from({ length:n }, (_, j) => ({ w:ls ? (ls.sets[j] || ls.sets[ls.sets.length - 1]).w : "", r:"" })) }; }) };
+      ui.trPick = null; ch(); scrollTo(0, 0); break; }
+    case "trSet": { const e = T.live && T.live.list[+a.dataset.i]; if (!e) break; const x = e.sets[+a.dataset.j]; x.ok = !x.ok;
+      if (x.ok && !x.r){ const m = String(e.reps || "").match(/\d+/g); if (m) x.r = m[m.length - 1]; }
+      if (x.ok && trNum(x.w) === null && j0(e, +a.dataset.j) !== null) x.w = j0(e, +a.dataset.j);
+      if (x.ok && e.sets.some(z => !z.ok)) restStart(e.rest || 60); else if (x.ok && T.live.list.some(z => z.sets.some(y => !y.ok))) restStart(e.rest || 60);
+      ch(); break; }
+    case "trSetAdd": { const e = T.live.list[+a.dataset.i], l = e.sets[e.sets.length - 1] || {}; e.sets.push({ w:l.w || "", r:"" }); ch(); break; }
+    case "trRest": restStart(+a.dataset.s || 60); break;
+    case "restAdd": { const st = restGet(); if (st){ st.end += 15000; st.tot += 15; localStorage.setItem(RK, JSON.stringify(st)); restDraw(); } break; }
+    case "restSkip": restStop(); break;
+    case "trCancel": ask("Cancelar este treino? O que foi registrado nele será descartado.", "Cancelar treino").then(ok => { if (!ok) return; delete T.live; restStop(); ch(); }); break;
+    case "trFinish": { const L = T.live; if (!L) break; const done = L.list.some(e => e.sets.some(x => x.ok));
+      const fin = () => { L.end = Date.now(); L.dur = Math.max(1, Math.round((L.end - L.start) / 60000)); T.sessions.push(L); delete T.live; restStop(); save(); markDirty("treino"); ui.seg = ui.seg || {}; ui.seg.treino = "hist"; saveUI(); render(); scrollTo(0,0); toast(`Treino registrado: ${fmtDur(L.dur)}. Parabéns!`); };
+      if (!done) ask("Nenhuma série foi marcada. Registrar mesmo assim?", "Registrar").then(ok => ok && fin()); else fin(); break; }
+    case "trPlanAdd": T.plans.push({ id:newId(), n:`Treino ${String.fromCharCode(65 + T.plans.length)}`, ex:[{ id:newId(), n:"", series:3, reps:"10-12", rest:60 }] }); save(); markDirty("treino"); render(); { const c = document.querySelector(`#app details.card[data-id="trp-${T.plans[T.plans.length-1].id}"]`); if (c){ c.open = true; c.scrollIntoView({ block:"start" }); } } break;
+    case "trPlanDel": ask("Excluir esta ficha? O histórico dos treinos feitos continua guardado.", "Excluir").then(ok => { if (!ok) return; T.plans.splice(+a.dataset.i, 1); ch(); }); break;
+    case "trPlanMv": { const i = +a.dataset.i, j = i + +a.dataset.d; if (j < 0 || j >= T.plans.length) break; [T.plans[i], T.plans[j]] = [T.plans[j], T.plans[i]]; ch(); break; }
+    case "trExAdd": { const p = T.plans[+a.dataset.i]; p.ex = p.ex || []; const l = p.ex[p.ex.length - 1] || {}; p.ex.push({ id:newId(), n:"", series:l.series || 3, reps:l.reps || "10-12", rest:l.rest || 60 }); save(); markDirty("treino"); render(); { const c = document.querySelector(`#app details.card[data-id="trp-${p.id}"]`); if (c){ c.open = true; const ins = c.querySelectorAll('input[list="dl-exn"]'); if (ins.length) ins[ins.length-1].focus(); } } break; }
+    case "trExDel": { const p = T.plans[+a.dataset.i]; p.ex.splice(+a.dataset.j, 1); ch(); break; }
+    case "trExMv": { const p = T.plans[+a.dataset.i], i = +a.dataset.j, j = i + +a.dataset.d; if (j < 0 || j >= p.ex.length) break; [p.ex[i], p.ex[j]] = [p.ex[j], p.ex[i]]; ch(); break; }
+    case "trSesDel": ask("Excluir este treino do histórico?", "Excluir").then(ok => { if (!ok) return; T.sessions = T.sessions.filter(s => s.id !== a.dataset.id); ch(); }); break;
+    case "trAvAdd": { const id = newId(), last = T.aval.slice().sort((x,y) => String(y.d || "").localeCompare(String(x.d || "")))[0]; T.aval.push({ id, d:todayKey(), alt:last ? last.alt : "" }); save(); markDirty("treino"); render(); const c = document.querySelector(`#app details.card[data-id="av-${id}"]`); if (c){ c.open = true; c.scrollIntoView({ block:"start" }); } break; }
+    case "trAvDel": ask("Excluir esta avaliação?", "Excluir").then(ok => { if (!ok) return; T.aval.splice(+a.dataset.i, 1); ch(); }); break;
+    default: return false;
+  }
+  return true;
+}
+function j0(e, j){ for (let k = j - 1; k >= 0; k--) if (trNum(e.sets[k].w) !== null) return e.sets[k].w; return null; }
+
+const trImpBtn = () => `<label class="btn sm filebtn">Importar arquivo de treino<input type="file" accept=".json,application/json" data-trimp="1"></label>`;
+async function trImport(file){
+  let o; try { o = JSON.parse(await file.text()); } catch (e){ toast("Esse arquivo não é válido."); return; }
+  if (!o || o.tipo !== "meu-planner-treino"){ toast("Esse arquivo não é de treino do planner."); return; }
+  const T = TR(); let np = 0, na = 0;
+  for (const p of (o.plans || [])){ if (T.plans.some(x => exKey(x.n) === exKey(p.n))) continue; T.plans.push(Object.assign({}, p, { id:newId(), ex:(p.ex || []).map(e => Object.assign({}, e, { id:newId() })) })); np++; }
+  for (const a of (o.aval || [])){ if (T.aval.some(x => x.d === a.d && x.peso == a.peso)) continue; T.aval.push(Object.assign({}, a, { id:newId() })); na++; }
+  save(); markDirty("treino"); render();
+  toast(`Importado: ${np} ficha${np === 1 ? "" : "s"} e ${na} avaliaç${na === 1 ? "ão" : "ões"}.`);
+}
+
+function viewFn(v){ if (VIEWS[v]) return VIEWS[v]; if (String(v).startsWith("cs_") && CU().sections.some(x => "cs_" + x.id === v)) return () => csView(v); return null; }
+/* ===== Abas: reordenar, mover entre seções, abas e seções personalizadas ===== */
+function CU(){
+  if (!S.custom || typeof S.custom !== "object") S.custom = {};
+  const C = S.custom; if (!C.pages || typeof C.pages !== "object") C.pages = {}; if (!Array.isArray(C.sections)) C.sections = [];
+  return C;
+}
+const CS_ICONS = ["star","heart","book","list","pen","flame","lamp","ball","moon","spirit","chat","clock","home","wallet","week","month","bed"];
+const isNavView = v => NAV.some(n => n[0] === v) || String(v).startsWith("cs_");
+const viewName = v => (navAll().find(x => x[0] === v) || [, v])[1];
+let segForce = null, segPend = null;
+function segItems(view, opts){
+  const L = LAY(), home = L.tabHome || {}, C = CU();
+  let items = opts.filter(([k]) => !home[`${view}.${k}`] || home[`${view}.${k}`] === view).map(([k,t]) => ({ ref:k, lk:`seg:${view}.${k}`, t }));
+  for (const [ref, dest] of Object.entries(home)){
+    if (dest !== view || ref.startsWith(view + ".")) continue;
+    if (ref.startsWith("c.")){ const pg = C.pages[ref.slice(2)]; if (pg) items.push({ ref, lk:`seg:${ref}`, t:pg.n || "Nova aba", custom:true }); }
+    else { const [src, k] = ref.split("."); if (!TAB_DEF[src] && VIEWS[src]){ const sf = segForce; segForce = { view:src, k:"__" }; try { VIEWS[src](); } catch (e){} segForce = sf; } if (VIEWS[src] || src.startsWith("cs_")) items.push({ ref, lk:`seg:${ref}`, t:tabDefault(src, k) || k, from:src }); }
+  }
+  const o = (L.tabOrder || {})[view] || [];
+  const rank = it => { const i = o.indexOf(it.ref); return i < 0 ? 500 + items.indexOf(it) : i; };
+  return items.slice().sort((a,b) => rank(a) - rank(b));
+}
+const TAB_DEF = {};
+function tabDefault(src, k){ return (TAB_DEF[src] || {})[k]; }
+function segBar(view, opts){
+  TAB_DEF[view] = Object.fromEntries(opts.map(([k,t]) => [k, t]));
+  if (segForce && segForce.view === view) return { cur:segForce.k, html:"" };
+  const L = LAY();
+  let items = isNavView(view) ? segItems(view, opts) : opts.map(([k,t]) => ({ ref:k, lk:`seg:${view}.${k}`, t }));
+  items = items.map(it => Object.assign(it, { t:L.labels[it.lk] || it.t, t0:it.t }));
+  const saved = ui.seg && ui.seg[view], cur = items.some(it => it.ref === saved) ? saved : (items[0] || {}).ref || "";
+  const it = items.find(x => x.ref === cur);
+  if (it && (it.custom || it.from) && view === ui.view) segPend = it.ref;
+  let html = items.length > 1 || ui.edit || (it && (it.custom || it.from)) ? `<div class="seg" role="tablist">${items.map(x => `<button role="tab" data-act="seg" data-view="${view}" data-v="${esc(x.ref)}" class="${cur === x.ref ? "on" : ""}${ui.edit ? " ed-t" : ""}" data-lk="${esc(x.lk)}" data-lo="${esc(String(x.t0).replace(/<[^>]+>/g, "").trim())}">${x.t}</button>`).join("")}</div>` : "";
+  if (ui.edit && isNavView(view) && view === ui.view) html += tabManager(view, items);
+  return { cur, html };
+}
+function tabManager(view, items){
+  if (!ui.tabMgr) return `<div class="row" style="gap:8px;margin:-4px 0 12px"><button class="btn sm" data-act="tabMgr">⇅ Organizar abas</button><button class="btn sm" data-act="tabNew" data-view="${view}">+ Nova aba</button></div>`;
+  const views = navAll().filter(([k]) => k !== view && !["hoje","config","agenda"].includes(k));
+  return `<div class="panel tabmgr"><h3>Abas desta seção <span><button class="btn sm pri" data-act="tabMgr">Pronto</button></span></h3>${items.map((x, i) => `<div class="tm-r"><span class="tm-n">${x.t}${x.from ? ` <small class="sum">de ${esc(viewName(x.from))}</small>` : x.custom ? ` <small class="sum">personalizada</small>` : ""}</span><button class="ed-x" data-act="tabMv" data-view="${view}" data-ref="${esc(x.ref)}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="tabMv" data-view="${view}" data-ref="${esc(x.ref)}" data-d="1" ${i === items.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button><select class="tm-s" data-tabmove="${esc(x.ref)}" data-from="${view}"><option value="">Mover para…</option>${views.map(([k,t]) => `<option value="${k}">${esc(t)}</option>`).join("")}</select>${x.custom ? `<button class="ed-x" data-act="tabDel" data-ref="${esc(x.ref)}" style="color:var(--terra)" aria-label="Excluir">×</button>` : ""}</div>`).join("")}<button class="btn sm" data-act="tabNew" data-view="${view}" style="margin-top:8px">+ Nova aba</button></div>`;
+}
+function renderRef(ref){
+  if (ref.startsWith("c.")) return customPage(ref.slice(2));
+  const [src, k] = ref.split("."); const fn = VIEWS[src] || (src.startsWith("cs_") ? () => csView(src) : null); if (!fn) return "";
+  segForce = { view:src, k }; let h = "";
+  try { h = fn(); } finally { segForce = null; }
+  return h.replace(/<div class="hello">[\s\S]*?<\/div>/, "");
+}
+/* página personalizada (blocos) */
+const BLK = [["txt","Texto livre"],["list","Lista com caixinhas"],["daily","Diário (um texto por dia)"],["track","Registro de números (com gráfico)"],["imgs","Imagens"],["links","Links e vídeos"]];
+function customPage(id){
+  const C = CU(), pg = C.pages[id]; if (!pg) return `<p class="muted">Esta aba foi excluída.</p>`;
+  if (!Array.isArray(pg.blocks)) pg.blocks = [];
+  const P = `custom.pages.${id}.blocks`, tk = todayKey();
+  let h = pg.blocks.map((b, i) => {
+    const q = `${P}.${i}`; let body = "";
+    if (b.type === "txt") body = hfield(`${q}.v`, "", "ta", "Escreva aqui…", 4);
+    if (b.type === "list") body = dynList(`${q}.items`, "", "Novo item");
+    if (b.type === "daily"){ body = hfield(`${q}.days.${tk}`, `Hoje · ${brDate(tk)}`, "ta", "Como foi hoje?", 3); const past = Object.entries(b.days || {}).filter(([d,v]) => d !== tk && v && String(v).trim()).sort((x,y) => y[0].localeCompare(x[0])).slice(0, 30); if (past.length) body += `<details class="sky-more"><summary>Dias anteriores (${past.length})</summary>${past.map(([d,v]) => `<p><b>${brDate(d)}</b><br>${esc(v).replace(/\n/g, "<br>")}</p>`).join("")}</details>`; }
+    if (b.type === "track"){ const R = (b.rows || []).map((r,j) => [r,j]).sort((x,y) => String(x[0].d).localeCompare(String(y[0].d))); body = `${b.unit ? "" : ""}<div class="g2">${hfield(`${q}.unit`, "Unidade", "text", "ex.: kg, páginas, km")}</div>`; const pts = R.filter(([r]) => r.d && trNum(r.v) !== null).map(([r]) => ({ d:r.d, y:trNum(r.v) })); body += lineChart(pts, b.unit || "", "var(--roxo)"); body += R.slice().reverse().map(([r,j]) => `<div class="cp-tr"><input type="date" data-k="${q}.rows.${j}.d" data-rr="1" value="${esc(r.d || "")}"><input type="number" inputmode="decimal" step="any" data-k="${q}.rows.${j}.v" data-rr="1" value="${esc(r.v ?? "")}" placeholder="${esc(b.unit || "valor")}"><input type="search" data-k="${q}.rows.${j}.n" value="${esc(r.n || "")}" placeholder="nota"><button class="del" data-act="cpRowDel" data-id="${id}" data-i="${i}" data-j="${j}">×</button></div>`).join("") + `<button class="btn sm" data-act="cpRowAdd" data-id="${id}" data-i="${i}" style="margin-top:6px">+ registro de hoje</button>`; }
+    if (b.type === "imgs"){ if (!Array.isArray(b.files)) b.files = []; body = hfGrid(`${q}.files`, b.files, false); }
+    if (b.type === "links") body = (b.items || []).map((x,j) => `<div class="cp-ln">${linkEmbed(x.u || "") ? `<div class="pr-media">${linkEmbed(x.u)}</div>` : x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t || x.u)} ↗</a>` : ""}<div class="g2"><input type="search" data-k="${q}.items.${j}.t" value="${esc(x.t || "")}" placeholder="Título"><input type="url" data-k="${q}.items.${j}.u" data-rr="1" value="${esc(x.u || "")}" placeholder="https://…"></div><button class="btn sm ghost" data-act="cpLnDel" data-id="${id}" data-i="${i}" data-j="${j}" style="color:var(--terra)">remover</button></div>`).join("") + `<button class="btn sm" data-act="cpLnAdd" data-id="${id}" data-i="${i}">+ link ou vídeo</button>`;
+    const tools = ui.edit ? `<div class="row" style="gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap"><input type="search" data-k="${q}.t" data-rr="1" value="${esc(b.t || "")}" placeholder="Título do bloco" style="flex:1;min-width:120px"><button class="ed-x" data-act="cpMv" data-id="${id}" data-i="${i}" data-d="-1">↑</button><button class="ed-x" data-act="cpMv" data-id="${id}" data-i="${i}" data-d="1">↓</button><button class="ed-x" data-act="cpDel" data-id="${id}" data-i="${i}" style="color:var(--terra)">Excluir</button></div>` : "";
+    return `<div class="panel"><h3>${esc(b.t || (BLK.find(x => x[0] === b.type) || [,""])[1])}</h3>${body}${tools}</div>`;
+  }).join("");
+  if (!pg.blocks.length) h += `<p class="muted" style="text-align:center;margin:10px 0">Esta aba ainda está vazia. Escolha o que você quer colocar nela.</p>`;
+  h += `<div class="panel cp-add"><span class="lbl">Adicionar bloco</span><div class="chips" style="margin-top:6px">${BLK.map(([t,n]) => `<button class="chip" style="--c:var(--roxo)" data-act="cpAdd" data-id="${id}" data-t="${t}">+ ${n}</button>`).join("")}</div></div>`;
+  return h;
+}
+function csView(v){
+  const C = CU(), sec = C.sections.find(s => "cs_" + s.id === v);
+  let h = `<div class="hello">${esc(sec ? sec.n : "Seção")}</div>`;
+  const sg = segBar(v, []);
+  h += sg.html;
+  if (!sg.cur) h += `<p class="muted" style="text-align:center;margin:20px 0">Esta seção não tem abas. Ligue o modo editor e toque em “+ Nova aba”.</p>`;
+  return h;
+}
+function newCustomTab(view, name){
+  const C = CU(), id = newId(); C.pages[id] = { n:name || "Nova aba", blocks:[] };
+  const L = LAY(); L.tabHome = L.tabHome || {}; L.tabHome["c." + id] = view;
+  ui.seg = ui.seg || {}; ui.seg[view] = "c." + id; saveUI();
+  save(); markDirty("custom"); markDirty("settings");
+  return id;
+}
+function tabAct(act, a){
+  const L = LAY(), C = CU(), ch = (c = ["settings"]) => { save(); c.forEach(markDirty); render(); };
+  switch (act){
+    case "tabMgr": ui.tabMgr = !ui.tabMgr; render(); break;
+    case "tabNew": newCustomTab(a.dataset.view); ui.tabMgr = false; render(); toast("Aba criada. Toque no nome dela para renomear."); break;
+    case "tabMv": { const v = a.dataset.view, items = segItems(v, Object.entries(TAB_DEF[v] || {})), o = items.map(x => x.ref), i = o.indexOf(a.dataset.ref), j = i + +a.dataset.d; if (j < 0 || j >= o.length) break; [o[i], o[j]] = [o[j], o[i]]; L.tabOrder = L.tabOrder || {}; L.tabOrder[v] = o; ch(); break; }
+    case "tabDel": ask("Excluir esta aba personalizada e o que está nela?", "Excluir").then(ok => { if (!ok) return; const ref = a.dataset.ref; delete C.pages[ref.slice(2)]; if (L.tabHome) delete L.tabHome[ref]; ch(["settings","custom"]); }); break;
+    case "csNew": { const id = newId(); C.sections.push({ id, n:"Nova seção", icon:"star" }); const pid = newCustomTab("cs_" + id, "Geral"); ui.view = "cs_" + id; saveUI(); ch(["settings","custom"]); toast("Seção criada. Renomeie no menu."); break; }
+    case "csIcon": { const s = C.sections.find(x => x.id === a.dataset.id); if (!s) break; s.icon = CS_ICONS[(CS_ICONS.indexOf(s.icon) + 1) % CS_ICONS.length]; ch(["custom"]); break; }
+    case "csDel": ask("Excluir esta seção e todas as abas personalizadas dela?", "Excluir").then(ok => { if (!ok) return; const v = "cs_" + a.dataset.id; for (const [ref, dest] of Object.entries(L.tabHome || {})) if (dest === v){ if (ref.startsWith("c.")) delete C.pages[ref.slice(2)]; delete L.tabHome[ref]; } C.sections = C.sections.filter(x => x.id !== a.dataset.id); if (ui.view === v) ui.view = "hoje"; ch(["settings","custom"]); }); break;
+    case "cpAdd": { const pg = C.pages[a.dataset.id]; pg.blocks = pg.blocks || []; pg.blocks.push({ id:newId(), type:a.dataset.t, t:"" }); ch(["custom"]); break; }
+    case "cpDel": ask("Excluir este bloco?", "Excluir").then(ok => { if (!ok) return; C.pages[a.dataset.id].blocks.splice(+a.dataset.i, 1); ch(["custom"]); }); break;
+    case "cpMv": { const B = C.pages[a.dataset.id].blocks, i = +a.dataset.i, j = i + +a.dataset.d; if (j < 0 || j >= B.length) break; [B[i], B[j]] = [B[j], B[i]]; ch(["custom"]); break; }
+    case "cpRowAdd": { const b = C.pages[a.dataset.id].blocks[+a.dataset.i]; b.rows = b.rows || []; b.rows.push({ d:todayKey(), v:"" }); ch(["custom"]); break; }
+    case "cpRowDel": { C.pages[a.dataset.id].blocks[+a.dataset.i].rows.splice(+a.dataset.j, 1); ch(["custom"]); break; }
+    case "cpLnAdd": { const b = C.pages[a.dataset.id].blocks[+a.dataset.i]; b.items = b.items || []; b.items.push({ t:"", u:"" }); ch(["custom"]); break; }
+    case "cpLnDel": { C.pages[a.dataset.id].blocks[+a.dataset.i].items.splice(+a.dataset.j, 1); ch(["custom"]); break; }
+    default: return false;
+  }
+  return true;
+}
+function tabMove(ref, from, to){
+  const L = LAY(); L.tabHome = L.tabHome || {};
+  const key = ref.includes(".") ? ref : `${from}.${ref}`;
+  const origin = key.startsWith("c.") ? null : key.split(".")[0];
+  if (origin === to) delete L.tabHome[key]; else L.tabHome[key] = to;
+  save(); markDirty("settings");
+  ui.seg = ui.seg || {}; ui.seg[to] = origin === to ? key.split(".")[1] : key; ui.view = to; saveUI(); render(); scrollTo(0,0);
+  toast(`Aba movida para ${viewName(to)}.`);
+}
+
+/* ===== Love: contador e registro ===== */
+function CNT(){ const L = LV(); if (!L.cnt || typeof L.cnt !== "object") L.cnt = {}; if (!Array.isArray(L.cnt.resets)) L.cnt.resets = []; return L.cnt; }
+function RLOG(){ const L = LV(); if (!L.rlog || typeof L.rlog !== "object") L.rlog = {}; ["bounds","log"].forEach(k => { if (!Array.isArray(L.rlog[k])) L.rlog[k] = []; }); if (!L.rlog.opts || typeof L.rlog.opts !== "object") L.rlog.opts = {}; return L.rlog; }
+const CNT_M = [[1,"24 horas"],[7,"1 semana"],[30,"30 dias"],[60,"60 dias"],[90,"90 dias"],[182,"6 meses"],[273,"9 meses"],[365,"1 ano"],[548,"18 meses"],[730,"2 anos"],[1095,"3 anos"],[1460,"4 anos"],[1825,"5 anos"],[3650,"10 anos"]];
+function ymd(a, b){ let y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate(); if (d < 0){ m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); } if (m < 0){ y--; m += 12; } return { y, m, d }; }
+function cntHtml(){
+  const S0 = CNT();
+  if (!S0.start) return `<div class="panel"><h3>Contador</h3><p class="sum" style="margin:0 0 8px">Escolha a data de início da contagem.</p>${hfield("love.cnt.start", "Início", "date", "", 1, 'data-rr="1"')}</div>${loveImpBtn()}`;
+  const st = parse(S0.start), now = new Date(), days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - st) / 864e5), t = ymd(st, now);
+  const nx = CNT_M.find(([d]) => d > days), past = CNT_M.filter(([d]) => d <= days);
+  const part = (n, s, p) => n ? `<div><b>${n}</b><small>${n === 1 ? s : p}</small></div>` : "";
+  let h = `<div class="panel sob"><span class="lbl">Desde ${brDate(S0.start)}</span><div class="sob-c">${part(t.y,"ano","anos")}${part(t.m,"mês","meses")}${part(t.d,"dia","dias") || (!t.y && !t.m ? `<div><b>0</b><small>dias</small></div>` : "")}</div><p class="sob-t">${days.toLocaleString("pt-BR")} dias, um de cada vez.</p>`;
+  if (nx){ const pct = Math.round((days - (past.length ? past[past.length-1][0] : 0)) / (nx[0] - (past.length ? past[past.length-1][0] : 0)) * 100); h += `<div class="prog"><i style="width:${pct}%;background:var(--rosa)"></i></div><p class="sum" style="margin:6px 0 0">Próximo marco: <b>${nx[1]}</b> em ${nx[0] - days} dia${nx[0] - days === 1 ? "" : "s"} (${brDate(dkey(addDays(st, nx[0])))})</p>`; }
+  h += `</div>`;
+  if (past.length) h += `<div class="panel"><h3>Marcos</h3><div class="chips">${past.map(([d,n]) => `<span class="chip on" style="--c:var(--rosa)">✓ ${n}</span>`).join("")}</div></div>`;
+  h += card("Ajustar", `${hfield("love.cnt.start", "Data de início", "date", "", 1, 'data-rr="1"')}<p class="sum">Se precisar recomeçar, a data antiga fica guardada no histórico.</p><button class="btn sm ghost" data-act="cntReset" style="color:var(--terra)">Recomeçar a partir de hoje</button>${S0.resets.length ? `<p class="sum" style="margin-top:8px">Antes: ${S0.resets.map(r => `${brDate(r.from)} → ${brDate(r.to)}`).join(" · ")}</p>` : ""}`, { c:"var(--rosa)" });
+  return h;
+}
+const SF_PRE = ["calmo","cansado","ansioso","estressado","sozinho","entediado","triste"];
+const SF_INT = ["relaxar","dormir","autocuidado"];
+const SF_POST = ["em paz","relaxado","sonolento","presente","culpa","vazio","agitado"];
+const SF_CARE = ["banho","respiração","alongar","chá/água","diário","dormir"];
+const chipsK = (p, opts, c) => `<div class="chips">${opts.map(o => { const k = o.replace(/\W+/g, "_"), on = get(`${p}.${k}`); return `<label class="chip ${on ? "on" : ""}" style="--c:${c}"><input type="checkbox" data-k="${p}.${k}" data-rr="1" ${on ? "checked" : ""}>${o}</label>`; }).join("")}</div>`;
+function rlogHtml(){
+  const F = RLOG(), log = F.log.map((x,i) => [x,i]).sort((a,b) => (b[0].ts || 0) - (a[0].ts || 0));
+  const last = log[0] && log[0][0], now = Date.now();
+  const gap = last ? Math.floor((now - last.ts) / 864e5) : null, freeAt = last ? last.ts + 7 * 864e5 : 0, free = !last || now >= freeAt;
+  let h = `<div class="panel sf-st" style="--c:${free ? "var(--salvia)" : "var(--ocre)"}"><div><span class="lbl">${last ? `Última vez há ${gap} dia${gap === 1 ? "" : "s"}` : "Nenhum registro"}</span><b>${free ? "Dentro do seu combinado" : `Próximo a partir de ${brDate(dkey(new Date(freeAt)))}`}</b></div><button class="btn pri" data-act="sfAdd">+ Registrar</button></div>`;
+  // 8 semanas
+  const mon0 = monday(new Date()), wk = Array.from({ length:8 }, (_, i) => { const a = addDays(mon0, -7 * (7 - i)), b = addDays(a, 7); return F.log.filter(x => x.ts >= +a && x.ts < +b).length; });
+  h += `<div class="sf-wk">${wk.map((n,i) => `<div class="${n > 1 ? "over" : n ? "one" : ""}" title="${n}"><i></i><small>${i === 7 ? "agora" : ""}</small></div>`).join("")}</div><p class="sum" style="text-align:center;margin:2px 0 12px">Últimas 8 semanas · verde = 1, laranja = mais de 1</p>`;
+  h += card(`Meus limites <span class="sum" style="flex:1;text-align:right;margin-right:8px">${F.bounds.filter(Boolean).length}</span>`, strList("love.rlog.bounds", "", "escreva um limite"), { c:"var(--rosa)", open:!F.bounds.length });
+  log.forEach(([x,i]) => {
+    const p = `love.rlog.log.${i}`, B = F.bounds.map((t,j) => [t,j]).filter(([t]) => t && t.trim()), ok = B.filter(([,j]) => x.ok && x.ok[j]).length;
+    const prev = F.log.filter(y => y.ts < x.ts).sort((a,b) => b.ts - a.ts)[0], dg = prev ? Math.floor((x.ts - prev.ts) / 864e5) : null;
+    let b = `${dg !== null && dg < 7 ? `<p class="sf-warn">${dg} dia${dg === 1 ? "" : "s"} depois do registro anterior.</p>` : ""}`;
+    b += `<span class="lbl">Antes · como estou</span>${chipsK(`${p}.pre`, F.opts.pre || SF_PRE, "var(--azul, #4f8fc0)")}<span class="lbl" style="display:block;margin-top:8px">Intenção</span>${chipsK(`${p}.int`, F.opts.int || SF_INT, "var(--salvia)")}`;
+    if (B.length) b += `<span class="lbl" style="display:block;margin-top:10px">Limites respeitados · ${ok}/${B.length}</span>${B.map(([t,j]) => `<label class="sf-b ${x.ok && x.ok[j] ? "on" : ""}"><input type="checkbox" data-k="${p}.ok.${j}" data-rr="1" ${x.ok && x.ok[j] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}`;
+    b += `<span class="lbl" style="display:block;margin-top:10px">Depois · como me sinto</span>${chipsK(`${p}.post`, F.opts.post || SF_POST, "var(--roxo)")}<span class="lbl" style="display:block;margin-top:8px">Cuidado depois</span>${chipsK(`${p}.care`, F.opts.care || SF_CARE, "var(--ocre)")}`;
+    b += hfield(`${p}.n`, "Nota", "ta", "algo que percebi", 2);
+    b += `<div class="row" style="justify-content:flex-end"><button class="btn sm ghost" data-act="sfDel" data-i="${i}" style="color:var(--terra)">Excluir</button></div>`;
+    const d = new Date(x.ts), post = Object.keys(x.post || {}).filter(k => x.post[k]).map(k => k.replace(/_/g, " ")).slice(0, 2).join(", ");
+    h += card(`<span class="hd-d">${brDate(dkey(d)).slice(0,5)}</span> ${B.length ? `<span class="rk" style="--c:${ok === B.length ? "var(--salvia)" : "var(--ocre)"};margin-left:0">${ok}/${B.length}</span>` : ""} <span class="sum" style="flex:1;margin-left:6px">${esc(post)}</span>`, b, { c:dg !== null && dg < 7 ? "var(--ocre)" : "var(--rosa)", id:"sf-" + x.id });
+  });
+  h += `<p class="sum" style="text-align:center;margin-top:12px">Privado: não entra no resumo de saúde nem em imagens compartilhadas.</p>`;
+  return h;
+}
+const loveImpBtn = () => `<div class="row" style="justify-content:center;margin:8px 0"><label class="btn sm filebtn">Importar arquivo (Love)<input type="file" accept=".json,application/json" data-loveimp="1"></label></div>`;
+async function loveImport(file){
+  let o; try { o = JSON.parse(await file.text()); } catch (e){ toast("Arquivo inválido."); return; }
+  if (!o || o.tipo !== "meu-planner-love"){ toast("Esse arquivo não é do Love."); return; }
+  if (o.start && !CNT().start) CNT().start = o.start;
+  const F = RLOG(); (o.bounds || []).forEach(t => { if (!F.bounds.includes(t)) F.bounds.push(t); });
+  if (o.opts) Object.assign(F.opts, o.opts);
+  if (o.labels){ const L = LAY(); Object.assign(L.labels, o.labels); markDirty("settings"); }
+  save(); markDirty("love"); render(); toast("Importado.");
+}
+
 /* ===== aviso de sono na página do dia ===== */
 const SPK = KEY + "-sleeppop";
 const hm = s => { const [a,b] = String(s || "").split(":").map(Number); return isNaN(a) ? null : a*60 + (b||0); };
@@ -2589,14 +2993,14 @@ function render(keepScroll=true){
   document.querySelectorAll("#app details.card").forEach((el,i) => openState[i] = el.open);
   const segKey = JSON.stringify(ui.seg || {});
   const sameView = render._last === ui.view + ui.day + ui.area + segKey;
-  if (ui.view === "mais" || !VIEWS[ui.view]) ui.view = "hoje";
+  if (ui.view === "mais" || !viewFn(ui.view)) ui.view = "hoje";
   const navOn = ui.view;
   const bn = document.getElementById("bnav");
   bn.innerHTML = (ui.edit ? navEditHtml() : navShown().map(([k,t,icn]) => `<button data-act="tab" data-v="${k}" class="${navOn===k?"on":""}" aria-label="${esc(t)}">${ic(icn)}<span>${esc(t)}</span></button>`).join("")) + `<button data-act="edToggle" class="dr-ed">✎<span>${ui.edit ? "Sair do modo editor" : "Modo editor"}</span></button>` + (lockOn() ? `<button data-act="pwLock" style="margin-top:8px;border-top:1px solid var(--line);border-radius:0">🔒<span>Bloquear agora</span></button>` : "");
   const onB = bn.querySelector(".on"); if (onB && bn.scrollWidth > bn.clientWidth){ const l = onB.offsetLeft - (bn.clientWidth - onB.offsetWidth) / 2; bn.scrollLeft = Math.max(0, l); }
   const back = "";
   const app = document.getElementById("app");
-  app.innerHTML = (ui.edit ? `<div class="ed-ban"><span>✎ <b>Modo editor</b>: toque num título ou aba para renomear.${ui.view === "hoje" ? " Use as setas para mover as seções." : ""} O menu se edita na Lua.</span><button class="btn sm pri" data-act="edToggle">Concluir</button></div>` : "") + back + (VIEWS[ui.view] || vHoje)();
+  app.innerHTML = (ui.edit ? `<div class="ed-ban"><span>✎ <b>Modo editor</b>: toque num título ou aba para renomear.${ui.view === "hoje" ? " Use as setas para mover as seções." : ""} O menu se edita na Lua.</span><button class="btn sm pri" data-act="edToggle">Concluir</button></div>` : "") + back + (() => { segPend = null; let bd = (viewFn(ui.view) || vHoje)(); if (segPend){ bd += renderRef(segPend); segPend = null; } return bd; })();
   applyLabels();
   const cards = app.querySelectorAll("details.card");
   if (!sameView && ui.view !== "hoje" && cards.length === 1) cards[0].open = true;
@@ -2607,7 +3011,7 @@ function render(keepScroll=true){
   fillHealthFiles();
   fillImgs();
   fillMH();
-  if (["saude","love","vision","astro","hoje"].includes(ui.view)) hfUpload();
+  if (["saude","love","vision","astro","hoje"].includes(ui.view) || segPend !== undefined) hfUpload();
   if (keepScroll) scrollTo(0, y);
   fillEvents();
   if (ui.view === "hoje") setTimeout(sleepCheck, 500);
@@ -2642,6 +3046,10 @@ document.addEventListener("change", e => {
   const t = e.target, k = t.dataset && t.dataset.k;
   if (t.dataset && t.dataset.vbadd !== undefined && t.files && t.files.length){ vbAdd(+t.dataset.vbadd, [...t.files]); t.value = ""; return; }
   if (t.dataset && t.dataset.navname){ const L = LAY(), v = t.value.trim(), d0 = (NAV.find(x => x[0] === t.dataset.navname) || [])[1]; if (v && v !== d0) L.names[t.dataset.navname] = v; else delete L.names[t.dataset.navname]; save(); markDirty("settings"); render(); return; }
+  if (t.dataset && t.dataset.tabmove !== undefined && t.value){ tabMove(t.dataset.tabmove, t.dataset.from, t.value); return; }
+  if (t.dataset && t.dataset.loveimp && t.files && t.files.length){ loveImport(t.files[0]); t.value = ""; return; }
+  if (t.dataset && t.dataset.trevo){ ui.trEvo = t.value; render(); return; }
+  if (t.dataset && t.dataset.trimp && t.files && t.files.length){ trImport(t.files[0]); t.value = ""; return; }
   if (t.dataset && t.dataset.mhfile !== undefined && t.files && t.files.length){ mhAttach(+t.dataset.mhfile, t.files[0]); t.value = ""; return; }
   if (t.dataset && t.dataset.pomocfg){ const c = Object.assign({}, S.settings.pomo || {}); c[t.dataset.pomocfg] = Math.max(1, +t.value || 1); set("settings.pomo", c); const st = pomoGet(); if (st && !st.run){ const cc = pomoCfg(); st.left = (st.mode === "w" ? cc.w : st.mode === "s" ? cc.s : cc.l) * 60; pomoSet(st); } pomoDraw(); return; }
   if (t.dataset && t.dataset.astroimp && t.files && t.files.length){ astroImport(t.files[0]); t.value = ""; return; }
@@ -2678,6 +3086,8 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-act]"); if (!a) return;
   e.preventDefault();
   const act = a.dataset.act, d = parse(ui.day);
+  if (/^(tr[A-Z]|rest[A-Z])/.test(act) && trAct(act, a)) return;
+  if (/^(tab[A-Z]|cs[A-Z]|cp[A-Z])/.test(act) && tabAct(act, a)) return;
   switch (act){
     case "pwSet": pwSet(); break;
     case "pwOff": pwOff(); break;
@@ -2796,6 +3206,9 @@ document.addEventListener("click", e => {
     case "secMv": { const o = hojeOrder(), i = o.indexOf(a.dataset.id), j = i + +a.dataset.d; if (j < 0 || j >= o.length) break; [o[i], o[j]] = [o[j], o[i]]; LAY().hojeOrder = o; save(); markDirty("settings"); render(); break; }
     case "secHid": { const L = LAY(), hs = new Set(L.hojeHide), id = a.dataset.id; hs.has(id) ? hs.delete(id) : hs.add(id); L.hojeHide = [...hs]; save(); markDirty("settings"); render(); break; }
     case "labReset": ask("Voltar todos os nomes, a ordem do menu e as seções de Hoje ao padrão?", "Restaurar").then(ok => { if (!ok) return; S.settings.lay = {}; save(); markDirty("settings"); render(); }); break;
+    case "sfAdd": { const id = newId(); RLOG().log.push({ id, ts:Date.now() }); save(); markDirty("love"); render(); const c = document.querySelector(`#app details.card[data-id="sf-${id}"]`); if (c){ c.open = true; c.scrollIntoView({ block:"start" }); } break; }
+    case "sfDel": ask("Excluir este registro?", "Excluir").then(ok => { if (!ok) return; RLOG().log.splice(+a.dataset.i, 1); save(); markDirty("love"); render(); }); break;
+    case "cntReset": ask("Recomeçar a contagem a partir de hoje? A data anterior fica no histórico.", "Recomeçar").then(ok => { if (!ok) return; const S0 = CNT(); if (S0.start) S0.resets.push({ from:S0.start, to:todayKey() }); S0.start = todayKey(); save(); markDirty("love"); render(); }); break;
     case "skyTog": { const dt = a.closest("details"); dt.open = !dt.open; ui.skyOpen = dt.open; break; }
     case "astroParse": { const t = document.getElementById("astroTxt"); const n = astroParse(t ? t.value : ""); if (n){ save(); markDirty("astro"); ui.seg.astro = "mapa"; render(); toast(`${n} posições preenchidas.`); } else toast("Não reconheci posições nesse texto."); break; }
     case "moonShare": shareMandala(); break;
