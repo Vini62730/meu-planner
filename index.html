@@ -1123,6 +1123,9 @@ function vHoje(){
   else if (!G.connected && hasContent(S.days) && (lb === null || lb >= 7)) h += `<div class="banner"><span>${lb===null?"Você ainda não fez nenhum backup.":`Último backup há ${lb} dias.`}</span><button class="btn sm" data-act="export">Fazer backup</button></div>`;
 
   h += `<div class="hello">${saudacao()}${S.settings.name ? ", " + esc(S.settings.name.trim()) : ""}</div>`;
+  const sgH = segBar("hoje", [["dia","Meu dia"]]);
+  h += sgH.html;
+  if (sgH.cur !== "dia") return h;
   h += weekStrip();
 
   h += "\u0001sky\u0002";
@@ -1438,7 +1441,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 33</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 34</p>`;
   return h;
 }
 
@@ -2795,7 +2798,7 @@ function segBar(view, opts){
 }
 function tabManager(view, items){
   if (!ui.tabMgr) return `<div class="row" style="gap:8px;margin:-4px 0 12px"><button class="btn sm" data-act="tabMgr">⇅ Organizar abas</button><button class="btn sm" data-act="tabNew" data-view="${view}">+ Nova aba</button></div>`;
-  const views = navAll().filter(([k]) => k !== view && !["hoje","config","agenda"].includes(k));
+  const views = navAll().filter(([k]) => k !== view && !["config","agenda"].includes(k));
   return `<div class="panel tabmgr"><h3>Abas desta seção <span><button class="btn sm pri" data-act="tabMgr">Pronto</button></span></h3>${items.map((x, i) => `<div class="tm-r"><span class="tm-n">${x.t}${x.from ? ` <small class="sum">de ${esc(viewName(x.from))}</small>` : x.custom ? ` <small class="sum">personalizada</small>` : ""}</span><button class="ed-x" data-act="tabMv" data-view="${view}" data-ref="${esc(x.ref)}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="tabMv" data-view="${view}" data-ref="${esc(x.ref)}" data-d="1" ${i === items.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button><select class="tm-s" data-tabmove="${esc(x.ref)}" data-from="${view}"><option value="">Mover para…</option>${views.map(([k,t]) => `<option value="${k}">${esc(t)}</option>`).join("")}</select>${x.custom ? `<button class="ed-x" data-act="tabDel" data-ref="${esc(x.ref)}" style="color:var(--terra)" aria-label="Excluir">×</button>` : ""}</div>`).join("")}<button class="btn sm" data-act="tabNew" data-view="${view}" style="margin-top:8px">+ Nova aba</button></div>`;
 }
 function renderRef(ref){
