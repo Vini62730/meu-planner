@@ -1,5 +1,5 @@
 // Meu Planner: funciona sem internet. Troque a versão para forçar atualização.
-const CACHE = "meu-planner-v35";
+const CACHE = "meu-planner-v36";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./lua-192.png", "./lua-512.png", "./lua-apple.png", "./astronomy.js"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
