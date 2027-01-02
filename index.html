@@ -90,6 +90,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--salvia);flex:none
 .step input[type=number]{width:58px;flex:none;text-align:right}
 .step .u{font-size:.75rem;color:var(--faint);flex:none}
 .remind{background:#eadcc0;border-left:4px solid var(--ink);border-radius:12px;padding:16px;text-align:center;margin:4px 0 14px}
+.remind.top{margin:0 0 12px;background:linear-gradient(135deg,var(--roxo-l),var(--rosa-l));border-left-color:var(--roxo)}.remind.top p{font-family:var(--serif);font-size:1.08rem;font-style:italic;margin:6px 0 0}
+.mh-prom{margin:2px 0 10px 36px;padding:8px 12px;border-left:3px solid var(--rosa);background:var(--rosa-l);border-radius:0 10px 10px 0;font-family:var(--serif);font-style:italic;color:var(--ink)}
 .remind .lbl{margin-bottom:6px}
 .remind p{font-family:var(--serif);font-style:italic;font-size:1.1rem;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -188,9 +190,9 @@ body.dr-open #drawer{pointer-events:auto}body.dr-open #drawer .dr-back{opacity:1
 #bnav button svg{width:22px;height:22px;color:var(--soft)}#bnav button.on{background:var(--ocre-l);font-weight:600}#bnav button.on svg{color:var(--ink)}
 svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card{border-radius:18px;box-shadow:0 1px 2px rgba(47,42,38,.04)}
-.seg{display:flex;background:#ece4d6;border-radius:14px;padding:4px;gap:4px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+.seg{display:flex;background:#ece4d6;border-radius:14px;padding:4px;gap:4px;margin:0 0 14px;flex-wrap:wrap}
 .seg::-webkit-scrollbar{display:none}
-.seg button{flex:1;white-space:nowrap;border:0;background:none;font:inherit;font-size:.86rem;color:var(--soft);padding:9px 10px;border-radius:11px;cursor:pointer}
+.seg button{flex:1 1 auto;white-space:nowrap;border:0;background:none;font:inherit;font-size:.86rem;color:var(--soft);padding:9px 10px;border-radius:11px;cursor:pointer}
 .seg button.on{background:linear-gradient(135deg,var(--roxo),var(--rosa));color:#fff;box-shadow:0 2px 6px rgba(122,94,168,.25);font-weight:600}
 .hello{font-family:var(--serif);font-size:1.55rem;margin:4px 2px 12px}
 .wk-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;gap:8px}
@@ -217,7 +219,10 @@ details.card.tint{border-left:4px solid var(--pc)}details.card.tint[open]>summar
 .vm [data-k]:not([type=checkbox]):not([type=radio]){display:none!important}
 .vmv{font-family:var(--serif);font-size:1.05rem;line-height:1.45;color:var(--ink);padding:2px 0 6px;white-space:normal;word-break:break-word}
 .vmv.long{background:var(--pcl,#f6f1e9);border-radius:12px;padding:10px 12px}
-.vm .vm-e{display:none!important}.vm-none{color:var(--faint);font-style:italic;margin:4px 0}
+.vm .vm-e{display:none!important}
+.vm .del,.vm [data-act=addItem],.vm [data-act=addStr],.vm [data-act=delStr],.vm [data-act=delItem]{display:none!important}
+.vm .list-item{padding:2px 0}.vm .list-item .vmv::before{content:"•";color:var(--c,var(--pc,var(--faint)));margin-right:8px}.vm .list-item .vmv{flex:1;padding:4px 0}
+.circ>h4{display:flex;align-items:center;gap:8px}.circ>h4>span:not(.lab){margin-left:auto}.vm-none{color:var(--faint);font-style:italic;margin:4px 0}
 .vm-top{display:flex;justify-content:flex-end;margin:-4px 0 6px}.vm-b{text-transform:none;letter-spacing:0;font-weight:500}
 .vm .g2,.vm .g3{gap:4px 14px}
 .mh-wt{width:100%;margin:2px 0 8px;font:inherit;font-family:var(--serif);font-size:1.02rem;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;resize:vertical}
@@ -327,6 +332,12 @@ body.editing .ed-t::after{content:" ✎";color:var(--ocre);font-style:normal}bod
 .dr-er{display:flex;align-items:center;gap:6px;padding:4px 6px}.dr-er svg{width:20px;height:20px;color:var(--soft);flex:none}.dr-er input{flex:1;min-width:0;font-family:var(--serif)!important;font-size:1rem!important;padding:6px 8px!important}.dr-er.off{opacity:.5}.dr-er span.ed-x{border:0;background:none}
 #bnav .dr-er button.ed-x{width:auto;min-width:32px;height:32px;padding:0 6px;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--sans);font-size:.9rem;gap:0;flex:none}#bnav .dr-er span.ed-x{width:32px;flex:none}#bnav .dr-er input{flex:1 1 auto;width:10px;border:1px solid var(--line)!important;border-radius:8px;background:#fff}
 #bnav .dr-ed{margin-top:8px;border-top:1px solid var(--line);border-radius:0;color:var(--ocre)}
+#drawer .dr-panel{background:linear-gradient(180deg,#fbf6ff 0,#fffaf3 45%,#fff5ef 100%)}
+#bnav button[data-act=tab]:nth-child(6n+1){--mc:var(--roxo);--ml:var(--roxo-l)}#bnav button[data-act=tab]:nth-child(6n+2){--mc:var(--salvia);--ml:var(--salvia-l)}#bnav button[data-act=tab]:nth-child(6n+3){--mc:var(--ocre);--ml:var(--ocre-l)}#bnav button[data-act=tab]:nth-child(6n+4){--mc:var(--azul);--ml:var(--azul-l)}#bnav button[data-act=tab]:nth-child(6n+5){--mc:var(--rosa);--ml:var(--rosa-l)}#bnav button[data-act=tab]:nth-child(6n+6){--mc:var(--terra);--ml:var(--terra-l)}
+#bnav button[data-act=tab] svg{color:var(--mc);background:var(--ml);border-radius:10px;padding:6px;width:34px;height:34px;box-sizing:border-box;flex:none}
+#bnav button[data-act=tab]:hover{background:var(--ml)}
+#bnav button[data-act=tab].on{background:linear-gradient(90deg,var(--ml),transparent);color:var(--mc);font-weight:600;font-style:normal;box-shadow:inset 4px 0 0 var(--mc)}
+#bnav button[data-act=tab].on svg{background:var(--mc);color:#fff}
 .tr-h{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:2px 0 4px}.tr-obs{margin:-4px 0 8px;font-size:.85rem;color:var(--terra);font-style:italic}
 .tr-prev{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px solid var(--line)}.tr-prev:last-of-type{border:0}
 .tr-lh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.tr-clock{text-align:right}.tr-clock b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem}.tr-clock small{color:var(--soft)}
@@ -1147,6 +1158,7 @@ function vHoje(){
   const sgH = segBar("hoje", [["dia","Meu dia"]]);
   h += sgH.html;
   if (sgH.cur !== "dia") return h;
+  h += `<div class="remind top"><span class="lbl">Para lembrar</span><p>${HOJE_Q}</p></div>`;
   h += weekStrip();
 
   h += "\u0001sky\u0002";
@@ -1189,12 +1201,11 @@ function vHoje(){
   h += "\u0001livre\u0002";
   h += card("Anotações", ta(`${p}.livre`, "", "", 3, "Escreva o que quiser"), {c:"var(--salvia)", id:"livre"});
 
-  const li = LEMBRETES[(d.getDate() + d.getMonth()) % LEMBRETES.length];
-  h += "\u0001remind\u0002";
-  h += `<div class="remind"><span class="lbl">Para lembrar</span><p>${li}</p></div>`;
   hojeBlocks().forEach(([sid, b, i]) => { h += `\u0001${sid}\u0002` + cpBlock("x_hoje__dia", b, i, { noMv:true }); });
   return hojeArrange(h) + (ui.edit ? cpAddPanel("x_hoje__dia") : "");
 }
+function promOfDay(k){ const pr = ((LV().prom) || []).filter(x => x && String(x).trim()); return pr.length ? pr[parse(k).getDate() % pr.length] : ""; }
+const HOJE_Q = "Given my current attention and working memory, what is the most sensible task to undertake right now?";
 function SHOP(){ const h = H(); if (!Array.isArray(h.shop)) h.shop = []; return h.shop; }
 function shopHtml(){
   const L = SHOP(), idx = L.map((x,i) => i).sort((a,b) => (!!L[a].ok - !!L[b].ok) || String(L[a].d || "9").localeCompare(String(L[b].d || "9")));
@@ -1249,7 +1260,7 @@ function vSemana(){
       ref += `<div class="meal"><b>${wd.charAt(0).toUpperCase()+wd.slice(1)}</b><div class="meal g4">${MEALS.map(([m,n])=>`<input type="text" data-k="${p}.ref.${i}.${m}" value="${val(`${p}.ref.${i}.${m}`)}" placeholder="${n}">`).join("")}</div></div>`;
     }
     h += card("Cardápio", ref, {c:"var(--terra)"});
-    h += card("Lista de compras", dynList(`${p}.compras`, "", "Item"), {c:"var(--terra)"});
+    h += shopHtml();
   }
   if (sg.cur === "bal") h += `<div class="panel">` + ta(`${p}.rv.funcionou`, "O que deu certo?", "", 2) + ta(`${p}.rv.diferente`, "O que vou mudar?", "", 2) + scale(`${p}.rv.nota`, "Nota da semana", 10, "", "", "var(--roxo)") + `</div>`;
   return h;
@@ -1491,7 +1502,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 36</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 37</p>`;
   return h;
 }
 
@@ -2069,7 +2080,7 @@ function vLove(){
   if (sg.cur === "rlog") h += rlogHtml() + (RLOG().bounds.length ? "" : loveImpBtn());
   if (sg.cur === "prom"){
     const pr = (L.prom || []).filter(x => x && x.trim());
-    if (pr.length){ const a = pr[(new Date().getDate()) % pr.length]; h += `<div class="remind"><span class="lbl">Promessa do dia</span><p>${esc(a)}</p></div>`; }
+    if (pr.length){ const a = promOfDay(todayKey()); h += `<div class="remind"><span class="lbl">Promessa do dia</span><p>${esc(a)}</p></div>`; }
     h += `<div class="panel"><h3>My promises</h3><p class="sum" style="margin:0 0 8px">Escreva aqui as promessas do 9º passo, uma por linha.</p>${strList("love.prom", "", "Escreva uma promessa")}</div>`;
     h += card("Onde vejo as promessas se cumprindo", hfield("love.promNota", "", "ta", "datas, situações, pequenos milagres", 4), { c:"var(--rosa)", open:!!L.promNota });
   }
@@ -2422,9 +2433,10 @@ function mhPanel(k){
   if (!ed) b += L.map(x => {
     if (x.cat === "esc"){ const on = mhDone(x); return `<div class="mh-it mh-w ${on ? "on" : ""}"><div class="hrow ${on ? "on" : ""}" style="margin:0;cursor:default"><span class="ck"></span><span class="nm" style="flex:1">${esc(x.t || "Escrever")}${x.text && x.text.trim() ? `<small style="display:block;color:var(--soft)">${esc(x.text)}</small>` : ""}</span></div><textarea class="mh-wt" rows="2" data-k="days.${k}.mhw.${esc(x.id)}" data-rr="1" placeholder="Escreva aqui…">${esc(get(`days.${k}.mhw.${x.id}`) || "")}</textarea></div>`; }
     const c = MH_CAT.find(z => z[0] === x.cat) || MH_CAT[4], on = !!get(`${p}.${x.id}`), emb = linkEmbed(x.link || "");
+    const pd = /promis|promess/i.test(x.t || "") ? promOfDay(k) : "";
     const has = emb || x.media || (x.text && x.text.trim()) || (x.link && !emb);
     const body = has ? `<div class="mh-b">${x.text && x.text.trim() ? `<p class="mh-txt">${esc(x.text).replace(/\n/g, "<br>")}</p>` : ""}${emb ? `<div class="pr-media">${emb}</div>` : x.link ? `<p><a href="${esc(x.link)}" target="_blank" rel="noopener">Abrir link ↗</a></p>` : ""}${x.media ? `<div class="pr-media" data-mhm="${esc(x.media.id)}" data-t="${esc(x.media.type || "")}"><p class="sum">Carregando…</p></div>` : ""}</div>` : "";
-    return `<div class="mh-it ${on ? "on" : ""}"><div class="hrow ${on ? "on" : ""}" style="margin:0"><button class="ck" data-act="mhCk" data-id="${esc(x.id)}" aria-label="Marcar como feito"></button><span class="nm" ${has ? `data-act="mhOpen" data-id="${esc(x.id)}" role="button" style="cursor:pointer;flex:1"` : 'style="flex:1"'}>${esc(x.t || "Sem título")}${x.dur ? ` <span class="sum">· ${esc(x.dur)} min</span>` : ""}<small style="display:block;color:${c[2]}">${c[1]}${has ? ` · ${ui.mhOpen === x.id ? "fechar" : "ver"}` : ""}</small></span></div>${ui.mhOpen === x.id ? body : ""}</div>`;
+    return `<div class="mh-it ${on ? "on" : ""}"><div class="hrow ${on ? "on" : ""}" style="margin:0"><button class="ck" data-act="mhCk" data-id="${esc(x.id)}" aria-label="Marcar como feito"></button><span class="nm" ${has ? `data-act="mhOpen" data-id="${esc(x.id)}" role="button" style="cursor:pointer;flex:1"` : 'style="flex:1"'}>${esc(x.t || "Sem título")}${x.dur ? ` <span class="sum">· ${esc(x.dur)} min</span>` : ""}<small style="display:block;color:${c[2]}">${c[1]}${has ? ` · ${ui.mhOpen === x.id ? "fechar" : "ver"}` : ""}</small></span></div>${/promis|promess/i.test(x.t || "") ? (pd ? `<p class="mh-prom">“${esc(pd)}”</p>` : `<p class="sum" style="margin:2px 0 8px 36px">Escreva suas promessas em Love → My promises.</p>`) : ""}${ui.mhOpen === x.id ? body : ""}</div>`;
   }).join("");
   if (ed){
     b += L.map((x,i) => {
@@ -2548,7 +2560,7 @@ function navEditHtml(){
     return `<div class="dr-er ${off ? "off" : ""}">${ic(icn)}<input type="search" data-navname="${k}" value="${esc(t)}" aria-label="Nome"><button class="ed-x" data-act="navMv" data-k="${k}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="navMv" data-k="${k}" data-d="1" ${i === all.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button>${k.startsWith("cs_") ? `<button class="ed-x" data-act="csIcon" data-id="${k.slice(3)}" title="Trocar ícone">◐</button><button class="ed-x" data-act="csDel" data-id="${k.slice(3)}" style="color:var(--terra)" title="Excluir seção">×</button>` : k === "hoje" || k === "config" ? `<span class="ed-x"></span>` : `<button class="ed-x" data-act="navHid" data-k="${k}" aria-label="${off ? "Mostrar" : "Ocultar"}" title="${off ? "Mostrar" : "Ocultar"}">${off ? "◌" : "👁"}</button>`}</div>`;
   }).join("") + `<button class="btn sm" data-act="csNew" style="margin:8px 12px">+ Nova seção</button>`;
 }
-const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["compras","Compras"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"],["remind","Para lembrar"]];
+const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["compras","Compras"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"]];
 function hojeBlocks(){ const pg = CU().pages.x_hoje__dia, B = pg && Array.isArray(pg.blocks) ? pg.blocks : []; B.forEach(b => { if (!b.id) b.id = newId(); }); return B.map((b, i) => ["b_" + b.id, b, i]); }
 function hojeOrder(){
   const ids = HOJE_SECS.map(x => x[0]).concat(hojeBlocks().map(x => x[0]));
@@ -2572,7 +2584,8 @@ function hojeArrange(h){
 const PAL = [["var(--roxo)","var(--roxo-l)"],["var(--salvia)","var(--salvia-l)"],["var(--ocre)","var(--ocre-l)"],["var(--azul)","var(--azul-l)"],["var(--rosa)","var(--rosa-l)"],["var(--terra)","var(--terra-l)"]];
 ui.openP = ui.openP || {}; ui.editP = ui.editP || {};
 function boxKey(el){
-  const t = el.matches("details.card") ? el.querySelector(":scope>summary") : el.querySelector(":scope>h3");
+  if (el.dataset.vmk) return `${ui.view}|${(ui.seg || {})[ui.view] || ""}|#${el.dataset.vmk}`;
+  const t = el.matches("details.card") ? el.querySelector(":scope>summary") : el.querySelector(":scope>h3, :scope>h4");
   let tx = "";
   if (t){ const c = t.cloneNode(true); const lab = t.querySelector(".lab"); if (lab) tx = lab.dataset.lo || lab.textContent.trim(); else { c.querySelectorAll("b, span, button, small, .dot").forEach(x => x.remove()); tx = c.textContent.trim() || t.textContent.trim(); } }
   return `${ui.view}|${(ui.seg || {})[ui.view] || ""}|${tx}`;
@@ -2602,14 +2615,20 @@ function decorate(app){
     if (!ui.openP[boxKey(el)]) el.classList.add("fold");
   });
   // modo visualização
-  app.querySelectorAll(".panel, details.card>.cb").forEach(box => {
+  const BOX = ".panel, details.card>.cb, .circ", groups = new Map(); let fb = 0;
+  app.querySelectorAll("[data-k]").forEach(f => {
+    if (!f.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")) return;
+    if (f.closest(".nov, .tabmgr, .cp-add, .tr-live, .tr-ex, .ed-ban")) return;
+    let box = f.closest(BOX);
+    if (!box){ box = f; while (box.parentElement && box.parentElement !== app) box = box.parentElement; if (box === f) return; if (!box.dataset.vmk) box.dataset.vmk = "b" + (fb++); }
+    if (!groups.has(box)) groups.set(box, []); groups.get(box).push(f);
+  });
+  app.querySelectorAll("[data-act=addItem], [data-act=addStr]").forEach(bt => { if (bt.closest(".nov, .tr-live, .ed-ban")) return; const box = bt.closest(BOX); if (box && !groups.has(box)) groups.set(box, []); });
+  groups.forEach((fs, box) => {
     const host = box.matches(".cb") ? box.parentElement : box;
-    if (host.matches(".nov, .tabmgr, .cp-add, .tr-live, .tr-ex") || host.closest(".tr-live, .nov")) return;
-    const fs = [...box.querySelectorAll("[data-k]")].filter(f => f.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select") && f.closest(".panel, details.card>.cb") === box);
-    if (!fs.length) return;
     const key = boxKey(host), on = !!ui.editP[key];
     const btn = `<button class="btn sm vm-b ${on ? "pri" : ""}" data-vmed="${esc(key)}">${on ? "✓ Pronto" : "✎ Editar"}</button>`;
-    const h3 = box.matches(".panel") ? box.querySelector(":scope>h3") : null;
+    const h3 = box.matches(".panel") ? box.querySelector(":scope>h3") : box.matches(".circ") ? box.querySelector(":scope>h4") : null;
     if (h3){ let sp = h3.querySelector(":scope>span:not(.lab)"); if (!sp){ sp = document.createElement("span"); h3.appendChild(sp); } sp.insertAdjacentHTML("afterbegin", btn + " "); }
     else box.insertAdjacentHTML("afterbegin", `<div class="vm-top">${btn}</div>`);
     if (on) return;
@@ -2621,9 +2640,9 @@ function decorate(app){
       d.innerHTML = t ? esc(t).replace(/\n/g, "<br>") : "";
       f.after(d);
       if (t) any = true;
-      else { const lb = f.closest("label.f"); if (lb) lb.classList.add("vm-e"); else d.classList.add("vm-e"); }
+      else { const lb = f.closest("label.f, .list-item, .cp-tr, .cp-ln"); if (lb && !(lb.matches(".cp-tr, .cp-ln") && lb.querySelector("[data-k]") !== f)) lb.classList.add("vm-e"); else d.classList.add("vm-e"); }
     });
-    if (!any) box.insertAdjacentHTML("beforeend", `<p class="vm-none">Nada preenchido ainda. Toque em ✎ Editar.</p>`);
+    if (!any) box.insertAdjacentHTML("beforeend", `<p class="vm-none">Nada aqui ainda. Toque em ✎ Editar.</p>`);
   });
 }
 document.addEventListener("click", e => {
@@ -3120,6 +3139,17 @@ setInterval(sleepCheck, 60000);
 
 /* ================= RENDER ================= */
 const VIEWS = { hoje:vHoje, semana:vSemana, mes:vMes, saude:vSaude, lua:vLua, love:vLove, vision:vVision, astro:vAstro, track:vTrack, fin:vFin, agenda:vAgenda, config:vConfig, mais:vMais, terapia:vTerapia, spirit:vSpirit };
+function mig37(){
+  if (!S.settings || S.settings.mig37) return;
+  const L = SHOP(), tk = todayKey();
+  for (const [wk, w] of Object.entries(S.weeks || {})){
+    const arr = w && Array.isArray(w.compras) ? w.compras : [];
+    const keep = arr.filter(it => it && it.t && String(it.t).trim());
+    keep.forEach(it => L.push({ id:newId(), n:String(it.t).trim(), q:"", d:tk, ok:!!it.d }));
+    if (arr.length) set(`weeks.${wk}.compras`, []);
+  }
+  S.settings.mig37 = 1; save(); markDirty("settings"); markDirty("health");
+}
 function mig36(){
   if (!S.settings || S.settings.mig36) return;
   const st = S.settings, hid = new Set(st.navHide || []); hid.add("semana"); hid.add("track"); st.navHide = [...hid];
@@ -3129,7 +3159,7 @@ function mig36(){
   st.mig36 = 1; save(); markDirty("settings"); markDirty("toolkit");
 }
 function render(keepScroll=true){
-  mig36();
+  mig36(); mig37();
   const y = scrollY;
   // lembra quais cards estão abertos/fechados
   const openState = {};
