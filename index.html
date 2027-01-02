@@ -238,7 +238,7 @@ details.card.tint{border-left:4px solid var(--pc)}details.card.tint[open]>summar
 .prog{height:8px;background:#f1eadf;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--salvia);border-radius:8px}
 .hrow{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer;font-size:1rem;border-bottom:1px solid #f1eadf;user-select:none}.hrow:last-child{border-bottom:0}
 .hrow input{display:none}.hrow .ck{width:24px;height:24px;border-radius:50%;border:2px solid #cbbfae;flex:none;display:flex;align-items:center;justify-content:center}
-.hrow.on .ck{background:var(--salvia);border-color:var(--salvia)}.hrow.on .ck::after{content:"✓";color:#fff;font-size:14px;font-weight:700}
+.hrow .nm{flex:1;min-width:0}.hrow.on .ck{background:var(--salvia);border-color:var(--salvia)}.hrow.on .ck::after{content:"✓";color:#fff;font-size:14px;font-weight:700}
 .hrow.on .nm{color:var(--soft);text-decoration:line-through}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 16px}
 .tile{border:0;border-radius:18px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);background:var(--b,#f3ece1);min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
@@ -282,7 +282,7 @@ details.card.tint{border-left:4px solid var(--pc)}details.card.tint[open]>summar
 .tadd{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
 .tadd textarea{flex:1}
 div.hrow{cursor:pointer}
-.hrow small.at{margin-left:auto;font-size:.75rem;color:var(--faint);flex:none}
+.hrow small.at{margin-left:auto;font-size:.75rem;color:var(--faint);flex:none;width:auto}
 .medc{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .medc.off{opacity:.6}
 .medc .times{font-size:.82rem;color:var(--soft);margin:2px 0 8px}
@@ -1184,6 +1184,8 @@ function vHoje(){
   h += `<p class="sum" style="margin:8px 0 0">O que não for concluído passa sozinho para o dia seguinte.</p></div>`;
 
 
+  h += "\u0001med\u0002";
+  if (dosesFor(k).length) h += sonoHoje(k, "m");
   h += "\u0001compras\u0002";
   h += shopHoje(k);
 
@@ -1231,7 +1233,8 @@ function sonoHoje(k, part = ""){
     else sr += `<p class="muted" style="margin:0">Adicione seus remédios em Saúde → Remédios. Eles aparecem aqui todo dia, nos horários certos.</p>`;
   }
   const t = part === "s" ? "Sono" : part === "m" ? "Remédios" : "Sono e remédios";
-  return `<div class="panel"><h3>${t} · ${k === todayKey() ? "hoje" : brDate(k).slice(0,5)}</h3>${sr}</div>`;
+  const dn2 = part !== "s" && doses.length ? ` <b>${doses.filter(({m,key}) => (get(`${p}.dose.${m.id}.${key}`) || {}).ok).length}/${doses.length}</b>` : "";
+  return `<div class="panel"><h3>${t} · ${k === todayKey() ? "hoje" : brDate(k).slice(0,5)}${dn2}</h3>${sr}</div>`;
 }
 function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
 
@@ -1502,7 +1505,7 @@ function vConfig(){
   h += card("Como funciona",
     `<div class="muted"><p><b>Hoje</b>: prioridade do dia, tarefas (o que não for feito passa para o dia seguinte), sono, remédios, agenda, um fechamento rápido e o aviso de sono.</p><p><b>Semana</b>: três prioridades, a prioridade de cada dia, refeições, compras e um balanço curto.</p><p><b>Hábitos</b>: seus hábitos do mês, sono e remédios.</p><p><b>Finanças</b>: renda, gastos com as categorias da sua planilha, a cópia para a planilha e a pausa antes de comprar.</p><p><b>Saúde</b>: consultas, exames, sintomas, sua ficha médica e fotos de receitas e laudos, com resumo para levar ao médico.</p><p><b>Lua</b>: a mandala de cada lunação do ano, com os anéis e símbolos da sua legenda.</p><p><b>Mês, Espiritual, Terapia e Agenda</b>: todos na barra de baixo. Tudo fica no menu da Lua, no canto de cima. Você pode esconder o que não usa em Ajustes → Menu.</p><p>Tudo é salvo enquanto você digita, mesmo sem internet.</p></div>`, {open:false});
   h += card("Apagar tudo", `<p class="muted">Apaga todos os dados do planner em todos os aparelhos conectados. Faça um backup antes.</p><button class="btn" data-act="wipe" style="color:var(--terra)">Apagar todos os dados</button>`, {open:false});
-  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 37</p>`;
+  h += `<p class="sum" style="text-align:center;margin-top:16px">Meu Planner · versão 38</p>`;
   return h;
 }
 
@@ -2560,11 +2563,12 @@ function navEditHtml(){
     return `<div class="dr-er ${off ? "off" : ""}">${ic(icn)}<input type="search" data-navname="${k}" value="${esc(t)}" aria-label="Nome"><button class="ed-x" data-act="navMv" data-k="${k}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Subir">↑</button><button class="ed-x" data-act="navMv" data-k="${k}" data-d="1" ${i === all.length - 1 ? "disabled" : ""} aria-label="Descer">↓</button>${k.startsWith("cs_") ? `<button class="ed-x" data-act="csIcon" data-id="${k.slice(3)}" title="Trocar ícone">◐</button><button class="ed-x" data-act="csDel" data-id="${k.slice(3)}" style="color:var(--terra)" title="Excluir seção">×</button>` : k === "hoje" || k === "config" ? `<span class="ed-x"></span>` : `<button class="ed-x" data-act="navHid" data-k="${k}" aria-label="${off ? "Mostrar" : "Ocultar"}" title="${off ? "Mostrar" : "Ocultar"}">${off ? "◌" : "👁"}</button>`}</div>`;
   }).join("") + `<button class="btn sm" data-act="csNew" style="margin:8px 12px">+ Nova seção</button>`;
 }
-const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["compras","Compras"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"]];
+const HOJE_SECS = [["sky","Céu de hoje"],["foco","Foco"],["mh","Morning Hygiene"],["tasks","Tarefas"],["med","Remédios do dia"],["compras","Compras"],["sono","Sono e remédios"],["agenda","Agenda"],["read","Leitura do dia"],["livre","Anotações"]];
 function hojeBlocks(){ const pg = CU().pages.x_hoje__dia, B = pg && Array.isArray(pg.blocks) ? pg.blocks : []; B.forEach(b => { if (!b.id) b.id = newId(); }); return B.map((b, i) => ["b_" + b.id, b, i]); }
 function hojeOrder(){
   const ids = HOJE_SECS.map(x => x[0]).concat(hojeBlocks().map(x => x[0]));
   const o = (LAY().hojeOrder || []).filter(id => ids.includes(id));
+  if (!o.includes("med") && o.includes("tasks")) o.splice(o.indexOf("tasks") + 1, 0, "med");
   ids.forEach(id => { if (!o.includes(id)) o.push(id); });
   return o;
 }
@@ -2583,6 +2587,15 @@ function hojeArrange(h){
 /* ===== visual: seções fechadas, modo visualização e cores ===== */
 const PAL = [["var(--roxo)","var(--roxo-l)"],["var(--salvia)","var(--salvia-l)"],["var(--ocre)","var(--ocre-l)"],["var(--azul)","var(--azul-l)"],["var(--rosa)","var(--rosa-l)"],["var(--terra)","var(--terra-l)"]];
 ui.openP = ui.openP || {}; ui.editP = ui.editP || {};
+const HOJE_OPEN = ["Tarefas","Agenda","Anotações"];
+function boxDefOpen(el){
+  if (el.dataset.open) return true;
+  if (ui.view !== "hoje") return false;
+  const t = el.matches("details.card") ? el.querySelector(":scope>summary") : el.querySelector(":scope>h3");
+  if (!t) return false;
+  const lab = t.querySelector(".lab"), o = lab ? (lab.dataset.lo || "") : "", tx = t.textContent;
+  return HOJE_OPEN.some(n => o === n || tx.trim().startsWith(n)) || /dumb|dump/i.test(tx);
+}
 function boxKey(el){
   if (el.dataset.vmk) return `${ui.view}|${(ui.seg || {})[ui.view] || ""}|#${el.dataset.vmk}`;
   const t = el.matches("details.card") ? el.querySelector(":scope>summary") : el.querySelector(":scope>h3, :scope>h4");
@@ -2601,7 +2614,7 @@ function vmText(f){
 }
 function decorate(app){
   let ci = 0;
-  app.querySelectorAll(".panel, details.card").forEach(el => {
+  if (ui.view !== "hoje" || (ui.seg || {}).hoje && ui.seg.hoje !== "dia") app.querySelectorAll(".panel, details.card").forEach(el => {
     if (el.matches(".tabmgr, .cp-add, .tr-live, .tr-ex, .ed-ban") || el.closest(".tr-live")) return;
     const c = el.dataset.pc ? +el.dataset.pc : ci++ % PAL.length;
     el.style.setProperty("--pc", PAL[c][0]); el.style.setProperty("--pcl", PAL[c][1]); el.classList.add("tint");
@@ -2612,13 +2625,14 @@ function decorate(app){
     const h = el.querySelector(":scope>h3");
     if (!h || el.matches(".tabmgr, .cp-add, .tr-live, .tr-ex, .shop") || el.closest(".tr-live")) return;
     el.classList.add("fz");
-    if (!ui.openP[boxKey(el)]) el.classList.add("fold");
+    const k = boxKey(el), op = k in ui.openP ? !!ui.openP[k] : boxDefOpen(el);
+    if (!op) el.classList.add("fold");
   });
   // modo visualização
   const BOX = ".panel, details.card>.cb, .circ", groups = new Map(); let fb = 0;
   app.querySelectorAll("[data-k]").forEach(f => {
     if (!f.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")) return;
-    if (f.closest(".nov, .tabmgr, .cp-add, .tr-live, .tr-ex, .ed-ban")) return;
+    if (f.closest(".nov, .tabmgr, .cp-add, .tr-live, .tr-ex, .ed-ban, details.card[data-id=livre]")) return;
     let box = f.closest(BOX);
     if (!box){ box = f; while (box.parentElement && box.parentElement !== app) box = box.parentElement; if (box === f) return; if (!box.dataset.vmk) box.dataset.vmk = "b" + (fb++); }
     if (!groups.has(box)) groups.set(box, []); groups.get(box).push(f);
@@ -2649,7 +2663,7 @@ document.addEventListener("click", e => {
   const vb = e.target.closest("[data-vmed]");
   if (vb){ e.preventDefault(); e.stopPropagation(); const k = vb.dataset.vmed; if (ui.editP[k]) delete ui.editP[k]; else { ui.editP[k] = 1; ui.openP[k] = 1; } render(); return; }
   const h = e.target.closest("#app .panel.fz>h3");
-  if (h && !e.target.closest("button, a, input, select, textarea, label")){ const el = h.parentElement, k = boxKey(el); if (ui.openP[k]) delete ui.openP[k]; else ui.openP[k] = 1; el.classList.toggle("fold"); }
+  if (h && !e.target.closest("button, a, input, select, textarea, label")){ const el = h.parentElement, k = boxKey(el); ui.openP[k] = el.classList.contains("fold") ? 1 : 0; el.classList.toggle("fold"); }
 }, true);
 function firstText(el){ for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return n; return null; }
 function applyLabels(){
@@ -3177,6 +3191,8 @@ function render(keepScroll=true){
   applyLabels();
   const cards = app.querySelectorAll("details.card");
   if (sameView) document.querySelectorAll("#app details.card").forEach((el,i) => { if (i in openState) el.open = openState[i]; });
+  else document.querySelectorAll("#app details.card").forEach(el => { const k = boxKey(el); if (k in ui.openP ? ui.openP[k] : boxDefOpen(el)) el.open = true; });
+  document.querySelectorAll("#app details.card").forEach(el => el.addEventListener("toggle", () => { ui.openP[boxKey(el)] = el.open ? 1 : 0; }));
   render._last = ui.view + ui.day + ui.area + segKey;
   upgradeInputs(app);
   decorate(app);
